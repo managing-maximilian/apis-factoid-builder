@@ -34,48 +34,16 @@ const StatementForm: Component<{
   };
 
   const onSetFieldValue = (fieldName, value) => {
-    props.statementData[fieldName] = value;
-    props.setStatementData(props.statementData);
+    props.setStatementData(value, fieldName);
   };
 
   const onSetRelationValue = (fieldName, value) => {
-    const newStatementData = { ...props.statementData, [fieldName]: value };
-    props.setStatementData(newStatementData);
+    props.setStatementData(value, fieldName);
   };
 
-  const setSubstatementValue = (fieldName, index, statementData) => {
-    console.log(
-      "calling setSubstatementValue",
-      fieldName,
-      index,
-      statementData
-    );
-
-    let newStatementData;
-
-    if (index <= props.statementData[fieldName].length) {
-      newStatementData = [statementData];
-    } else {
-      newStatementData = props.statementData[fieldName].map((item, idx) =>
-        idx === index ? statementData : item
-      );
-    }
-    console.log("newStatementData", newStatementData);
-
-    const updatedData = {
-      ...props.statementData,
-      [fieldName]: newStatementData,
-    };
-    console.log("updatedDate", updatedData);
-
-    props.setStatementData(updatedData);
+  const setSubstatementValue = (value, fieldName, index, ...path) => {
+    props.setStatementData(value, fieldName, index, ...path);
   };
-
-  createEffect(() =>
-    console.log("modifying statement data", props.statementData)
-  );
-
-  console.log("STATEMENTDATA", props.statementData);
 
   return (
     <Show
@@ -102,7 +70,7 @@ const StatementForm: Component<{
         <div class="uppercase font-semibold mb-8">
           {getVerboseName(props.statementData.__object_type__)}
         </div>
-        <div>
+        <div class="grid grid-cols-12">
           <For each={getFields(props.statementData.__object_type__)}>
             {([fieldName, fieldDefinition]) => (
               <>
@@ -140,18 +108,18 @@ const StatementForm: Component<{
             each={getRelationsToStatements(props.statementData.__object_type__)}
           >
             {([fieldName, fieldDefinition], index) => (
-              <div class="grid grid-cols-12 mt-12">
+              <div class="col-span-12 grid grid-cols-12">
                 <div class="col-span-2 uppercase text-sm font-semibold">
                   {fieldName.replaceAll("_", " ")}
                 </div>
-                <div class="col-span-10 grid grid-cols-12 relative rounded-md border shadow-xl p-4">
+                <div class="col-span-10 relative rounded-md border shadow-xl p-4">
                   <StatementForm
                     allowedTypes={fieldDefinition.allowed_types}
                     statementData={
                       props.statementData[fieldName][index()] || {}
                     }
-                    setStatementData={(statementData) =>
-                      setSubstatementValue(fieldName, index(), statementData)
+                    setStatementData={(value, ...path) =>
+                      setSubstatementValue(value, fieldName, index(), ...path)
                     }
                   />
                 </div>
