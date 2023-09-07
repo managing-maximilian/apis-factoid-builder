@@ -1,0 +1,50 @@
+import * as R from 'ramda';
+import modelConfig from "./modelConfig.json";
+
+const groupBySubproject = R.groupBy(function([modelName, modelDefinition]) {
+    return modelDefinition.entity_group;
+  });
+
+export const statementTypes = (selectBy = null, group = false) => {
+    let statementDefinitions = Object.entries(modelConfig).filter(([modelName, modelDefinition]) => modelDefinition.entity_type == "Statements");
+    if (selectBy) {
+        const selectBySet = new Set(selectBy);
+        statementDefinitions = statementDefinitions.filter(([modelName, modelDefinition]) => selectBySet.has(modelName))
+    }
+    if (group) {
+        statementDefinitions = groupBySubproject(statementDefinitions)
+    }
+    //console.log(statementDefinitions)
+    return statementDefinitions
+};
+
+export const getVerboseName = (modelName) => {
+    return modelConfig[modelName].verbose_name
+}
+
+const FIELDS_TO_EXCLUDE = new Set(["notes", "start_date", "end_date", "start_start_date", "end_start_date", "start_end_date", "end_end_date", "head_statement"])
+
+export const getFields = (modelName) => {
+    return Object.entries(modelConfig[modelName].fields).filter(([fieldName, fieldDefinition]) => !FIELDS_TO_EXCLUDE.has(fieldName))
+}
+
+export const getRelationsToEntities = (modelName) => {
+    //console.log(modelConfig[modelName].relations)
+    return Object.entries(modelConfig[modelName].relations_to_entities)
+}
+
+export const getRelationsToStatements = (modelName) => {
+    //console.log(modelConfig[modelName].relations)
+    return Object.entries(modelConfig[modelName].relations_to_statements)
+}
+
+
+
+export const getBlankModel = (modelName) => {
+    //console.log(modelName, "get blank model")
+    return Object.fromEntries([...getFields(modelName).map(([fieldName, fieldDefinition]) => [fieldName, null]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []]), ...getRelationsToStatements(modelName).map(([relName, relDefinition]) => [relName, []])])
+}
+
+export { modelConfig };
+
+
