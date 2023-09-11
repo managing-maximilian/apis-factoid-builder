@@ -28,6 +28,12 @@ export const getFields = (modelName) => {
     return Object.entries(modelConfig[modelName].fields).filter(([fieldName, fieldDefinition]) => !FIELDS_TO_EXCLUDE.has(fieldName))
 }
 
+const ENTITY_FIELDS_TO_EXCLUDE = new Set([...FIELDS_TO_EXCLUDE, "id", "start_date_written", "end_date_written"])
+
+export const getFieldsForEntities = (modelName) => {
+    return Object.entries(modelConfig[modelName].fields).filter(([fieldName, fieldDefinition]) => !ENTITY_FIELDS_TO_EXCLUDE.has(fieldName))
+}
+
 export const getRelationsToEntities = (modelName) => {
     //console.log(modelConfig[modelName].relations)
     return Object.entries(modelConfig[modelName].relations_to_entities)
@@ -43,6 +49,10 @@ export const getRelationsToStatements = (modelName) => {
 export const getBlankModel = (modelName) => {
     //console.log(modelName, "get blank model")
     return Object.fromEntries([...getFields(modelName).map(([fieldName, fieldDefinition]) => [fieldName, null]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []]), ...getRelationsToStatements(modelName).map(([relName, relDefinition]) => [relName, []])])
+}
+
+export const getBlankEntityModel = (modelName) => {
+    return Object.fromEntries([...getFieldsForEntities(modelName).map(([fieldName, fieldDefinition]) => [fieldName, ""])]);
 }
 
 export { modelConfig };

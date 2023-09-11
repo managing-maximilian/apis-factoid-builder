@@ -20,17 +20,21 @@ type statementDataType = {
 const StatementForm: Component<{
   statementData: statementDataType;
   setStatementData: any;
+  deleteStatement: () => null;
 }> = (props) => {
   const onSelectStatementType = (statementType) => {
     console.log("Setting statement type", statementType);
     props.setStatementData({
       __object_type__: statementType,
       ...getBlankModel(statementType),
+      name: `[${getVerboseName(statementType).toUpperCase()}] ${
+        props.factoidLabel
+      }`,
     });
   };
 
   const onDeselectStatementType = () => {
-    props.setStatementData({});
+    props.deleteStatement();
   };
 
   const onSetFieldValue = (fieldName, value) => {
@@ -50,9 +54,18 @@ const StatementForm: Component<{
       when={props.statementData.__object_type__}
       fallback={
         <>
+          <Show when={props.index !== 0}>
+            <button
+              class="btn btn-square btn-secondary btn-sm absolute top-0  rounded-t-none rounded-r-none right-0"
+              onclick={props.deleteStatement}
+            >
+              <X color="white" weight="bold" />
+            </button>
+          </Show>
           <h1 class="mb-3 absolute -top-9 text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md">
             Select a statement type to add...
           </h1>
+          <div class="mb-4" />
           <StatementMenu
             selectType={onSelectStatementType}
             allowedTypes={props.allowedTypes}
@@ -63,7 +76,7 @@ const StatementForm: Component<{
       <div class="relative">
         <button
           class="btn btn-square btn-secondary btn-sm absolute -top-3  rounded-t-none rounded-r-none -right-3"
-          onclick={onDeselectStatementType}
+          onclick={props.deleteStatement}
         >
           <X color="white" weight="bold" />
         </button>
@@ -121,6 +134,9 @@ const StatementForm: Component<{
                     setStatementData={(value, ...path) =>
                       setSubstatementValue(value, fieldName, index(), ...path)
                     }
+                    factoidLabel={`←[${getVerboseName(
+                      props.statementData.__object_type__
+                    ).toUpperCase()}] ${props.factoidLabel}`}
                   />
                 </div>
                 <div class=" border-b mt-3 mb-4 col-span-12" />

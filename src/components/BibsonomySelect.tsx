@@ -152,7 +152,9 @@ const BibsonomySelect: Component = (props) => {
               <input
                 type="number"
                 class="input input-bordered w-fit font-normal"
-                oninput={(e) => setDetails("page_start", e.currentTarget.value)}
+                oninput={(e) =>
+                  setDetails("pages_start", e.currentTarget.value)
+                }
               />
             </div>
             <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
@@ -162,7 +164,7 @@ const BibsonomySelect: Component = (props) => {
               <input
                 type="number"
                 class="input input-bordered w-fit font-normal"
-                oninput={(e) => setDetails("page_end", e.currentTarget.value)}
+                oninput={(e) => setDetails("page_ends", e.currentTarget.value)}
               />
             </div>
             <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
@@ -185,7 +187,7 @@ const BibsonomySelect: Component = (props) => {
                 "-top-14": sourcesMostRecentSignal().length > 0,
               }}
             >
-              Select a source to begin...
+              Select a source...
             </h1>
             <Show when={sourcesMostRecentSignal().length > 0}>
               <div class="uppercase font-semibold mb-4 mt-2 flex items-center">
