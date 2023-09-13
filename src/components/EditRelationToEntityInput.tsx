@@ -22,8 +22,6 @@ const EditRelationToEntityInput: Component = (props) => {
   const [currentText, setCurrentText] = createSignal("");
   const [options, setOptions] = createSignal([]);
 
-  const OPTIONS = [{ id: 1, label: "John Smith", __entity_type__: "Person" }];
-
   const onChangeInputText = (text) => {
     setCurrentText(text);
     fetchAndSetOptions();
@@ -41,8 +39,6 @@ const EditRelationToEntityInput: Component = (props) => {
 
   const fetchAndSetOptions = debounce(async () => {
     if (currentText().length > 0) {
-      console.log("searching...", currentText());
-
       const data = await fetchRoute(
         `manmax/autocomplete/${props.sourceType}/${
           props.fieldName
@@ -67,7 +63,6 @@ const EditRelationToEntityInput: Component = (props) => {
   let unfocusedElement;
 
   const onInputKeyDown = (e) => {
-    console.log(e.key);
     if (e.key === "ArrowUp") {
       if (focusedItem() !== 0) {
         setFocusedItem(focusedItem() - 1);
@@ -140,8 +135,6 @@ const EditRelationToEntityInput: Component = (props) => {
   createEffect(() => console.log("modalFormData", modalFormData()));
 
   const onSetFieldValue = (fieldName, value) => {
-    console.log("setting", fieldName, value);
-
     setModalFormData({ ...modalFormData(), [fieldName]: value });
   };
 

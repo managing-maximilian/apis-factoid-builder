@@ -1,4 +1,11 @@
-import { Component, createEffect, createSignal, Show, For } from "solid-js";
+import {
+  Component,
+  createEffect,
+  createSignal,
+  Show,
+  For,
+  onMount,
+} from "solid-js";
 import { createStore, unwrap } from "solid-js/store";
 import { StatementForm } from "./StatementForm";
 import { Select, createOptions } from "@thisbeyond/solid-select";
@@ -6,14 +13,11 @@ import { Select, createOptions } from "@thisbeyond/solid-select";
 import "@thisbeyond/solid-select/style.css";
 import { BibsonomySelect } from "./BibsonomySelect";
 
-import { fetchRoute } from "../utils/fetchRoute";
+import { Grid } from "solid-spinner";
 
-const FactoidForm: Component = () => {
-  const [formData, setFormData] = createStore({
-    name: "",
-    source: null,
-    has_statements: [{}],
-  });
+const FactoidForm: Component = (props) => {
+  const formData = props.formData;
+  const setFormData = props.setFormData;
 
   const setData = (value, ...path) => {
     setFormData(...path, value);
@@ -27,8 +31,7 @@ const FactoidForm: Component = () => {
   };
 
   const deleteStatement = (index) => {
-    console.log("delete statement", index);
-    if (index === 0) {
+    if (formData.has_statements.length === 1) {
       const newStatements = formData.has_statements.map((item, idx) =>
         idx === index ? {} : item
       );
@@ -48,17 +51,15 @@ const FactoidForm: Component = () => {
   const [factoidTextInputFocused, setFactoidTextInputFocused] =
     createSignal(false);
 
-  const submitData = async () => {
-    const data = fetchRoute("manmax/factoids/create", "post", unwrap(formData));
-  };
-
   return (
     <>
+      <button onclick={() => console.log(unwrap(formData))}>CLDATA</button>
       <button
-        onclick={submitData}
-        class="ml-4 btn btn-secondary fixed top-4 right-8 z-50"
+        disabled={props.disableSave}
+        onclick={props.submitData}
+        class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-20"
       >
-        Save
+        {props.disableSave ? <Grid height={12} width={12} /> : "Save"}
       </button>
       <div class="grid grid-cols-12 gap-y-12 mx-3 ">
         <div class="mb-12 col-span-1 uppercase font-semibold flex items-center">

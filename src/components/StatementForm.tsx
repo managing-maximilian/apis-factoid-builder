@@ -124,6 +124,7 @@ const StatementForm: Component<{
               <div class="col-span-12 grid grid-cols-12">
                 <div class="col-span-2 uppercase text-sm font-semibold">
                   {fieldName.replaceAll("_", " ")}
+                  {console.log(fieldName)}
                 </div>
                 <div class="col-span-10 relative rounded-md border shadow-xl p-4">
                   <StatementForm
@@ -139,6 +140,13 @@ const StatementForm: Component<{
                     ).toUpperCase()}] ${props.factoidLabel}`}
                   />
                 </div>
+                <div class="col-span-2"></div>
+                <div class="col-span-10 mt-4 flex justify-center">
+                  <button class="btn btn-neutral">
+                    + Additional {fieldName.replaceAll("_", " ")}
+                  </button>
+                </div>
+
                 <div class=" border-b mt-3 mb-4 col-span-12" />
               </div>
             )}

@@ -1,10 +1,37 @@
-import { Component, Switch, Match } from "solid-js";
+import { Component, Switch, Match, For } from "solid-js";
 
 const EditFieldInput: Component = (props) => {
   return (
     <>
       <Switch>
-        <Match when={props.fieldName === "id"}>{props.value.toString()}</Match>
+        <Match when={props.fieldDefinition.choices}>
+          <fieldset
+            onchange={(e) => props.setValue(e.target.value)}
+            class="flex items-center"
+          >
+            <For each={props.fieldDefinition.choices}>
+              {([choiceValue, choiceLabel]) =>
+                choiceValue.length > 0 && (
+                  <>
+                    <input
+                      type="radio"
+                      id={choiceValue}
+                      name={props.fieldName}
+                      class="radio mr-1"
+                      value={choiceValue}
+                    />
+                    <label class="mr-4" for={choiceValue}>
+                      {choiceLabel}
+                    </label>
+                  </>
+                )
+              }
+            </For>
+          </fieldset>
+        </Match>
+        <Match when={props.fieldName === "id" && props.value}>
+          {props.value.toString()}
+        </Match>
         <Match when={props.fieldName === "internal_notes"}>
           <textarea
             oninput={(e) => props.setValue(e.currentTarget.value)}
