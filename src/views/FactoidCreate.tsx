@@ -1,8 +1,9 @@
 import { Component } from "solid-js";
-import { FactoidForm } from "./FactoidForm";
+import { FactoidForm } from "../components/FactoidForm";
 import { createStore, unwrap } from "solid-js/store";
 import { fetchRoute } from "../utils/fetchRoute";
 import { useNavigate } from "@solidjs/router";
+import { toastMessage } from "../App";
 
 const FactoidCreate = () => {
   const navigate = useNavigate();
@@ -20,6 +21,7 @@ const FactoidCreate = () => {
     );
     if (data) {
       navigate(`/edit/${data["id"]}`, { replace: true });
+      toastMessage("Saved successfully!");
     }
   };
 

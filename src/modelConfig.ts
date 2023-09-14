@@ -48,7 +48,7 @@ export const getRelationsToStatements = (modelName) => {
 
 export const getBlankModel = (modelName) => {
     //console.log(modelName, "get blank model")
-    return Object.fromEntries([...getFields(modelName).map(([fieldName, fieldDefinition]) => [fieldName, null]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []]), ...getRelationsToStatements(modelName).map(([relName, relDefinition]) => [relName, []])])
+    return Object.fromEntries([...getFields(modelName).map(([fieldName, fieldDefinition]) => [fieldName, null]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []]), ...getRelationsToStatements(modelName).map(([relName, relDefinition]) => [relName, [{}]])])
 }
 
 export const getBlankEntityModel = (modelName) => {

@@ -150,6 +150,7 @@ const BibsonomySelect: Component = (props) => {
             </div>
             <div class="col-span-3">
               <input
+                value={props.value.pages_start}
                 type="number"
                 class="input input-bordered w-fit font-normal"
                 oninput={(e) =>
@@ -162,9 +163,10 @@ const BibsonomySelect: Component = (props) => {
             </div>
             <div class="col-span-3">
               <input
+                value={props.value.pages_end}
                 type="number"
                 class="input input-bordered w-fit font-normal"
-                oninput={(e) => setDetails("page_ends", e.currentTarget.value)}
+                oninput={(e) => setDetails("pages_end", e.currentTarget.value)}
               />
             </div>
             <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
@@ -172,6 +174,7 @@ const BibsonomySelect: Component = (props) => {
             </div>
             <div class="col-span-3">
               <input
+                value={props.value.folio || ""}
                 type="text"
                 class="input input-bordered w-fit font-normal"
                 oninput={(e) => setDetails("folio", e.currentTarget.value)}

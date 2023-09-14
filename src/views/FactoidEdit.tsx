@@ -1,8 +1,9 @@
 import { Component, createEffect, createSignal, Show } from "solid-js";
-import { FactoidForm } from "./FactoidForm";
+import { FactoidForm } from "../components/FactoidForm";
 import { createStore, unwrap } from "solid-js/store";
 import { useRouteData, useIsRouting } from "@solidjs/router";
 import { fetchRoute } from "../utils/fetchRoute";
+import { toastMessage } from "../App";
 
 const FactoidEdit = () => {
   const isRouting = useIsRouting();
@@ -26,6 +27,7 @@ const FactoidEdit = () => {
     if (data) {
       console.log("Updated ok!");
       setFormData(data);
+      toastMessage("Saved successfully!");
     }
     setSaveInProgress(false);
   };

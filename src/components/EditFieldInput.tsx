@@ -19,6 +19,7 @@ const EditFieldInput: Component = (props) => {
                       name={props.fieldName}
                       class="radio mr-1"
                       value={choiceValue}
+                      checked={props.value === choiceValue}
                     />
                     <label class="mr-4" for={choiceValue}>
                       {choiceLabel}
@@ -45,6 +46,17 @@ const EditFieldInput: Component = (props) => {
             class="input input-bordered w-full"
             value={props.value}
           />
+          <Show
+            when={
+              props.fieldName === "start_date_written" ||
+              props.fieldName === "end_date_written"
+            }
+          >
+            <div class="text-xs text-gray-500 mt-1">
+              Enter dates in format YYYY-MM-DD. For date ranges: "ab YYYY-MM-DD
+              bis YYYY-MM-DD
+            </div>
+          </Show>
         </Match>
       </Switch>
     </>

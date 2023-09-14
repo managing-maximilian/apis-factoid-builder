@@ -30,6 +30,8 @@ const StatementForm: Component<{
       name: `[${getVerboseName(statementType).toUpperCase()}] ${
         props.factoidLabel
       }`,
+      start_date_written: props.startDate || "",
+      end_date_written: props.endDate || "",
     });
   };
 
@@ -49,6 +51,27 @@ const StatementForm: Component<{
     props.setStatementData(value, fieldName, index, ...path);
   };
 
+  const deleteStatement = (fieldName, index) => {
+    console.log("del Inner statement", fieldName, index);
+    if (props.statementData[fieldName].length === 1) {
+      const newStatements = props.statementData[fieldName].map((item, idx) =>
+        idx === index ? {} : item
+      );
+      props.setStatementData(newStatements, fieldName);
+      ///setFormData({ ...formData, has_statements: newStatements });
+    } else {
+      const newStatements = props.statementData[fieldName].filter(
+        (item, idx) => idx !== index
+      );
+      props.setStatementData(newStatements, fieldName);
+    }
+  };
+
+  const addStatement = (fieldName) => {
+    console.log(props.statementData);
+    props.setStatementData([...props.statementData[fieldName], {}], fieldName);
+  };
+
   return (
     <Show
       when={props.statementData.__object_type__}
@@ -65,25 +88,27 @@ const StatementForm: Component<{
           <h1 class="mb-3 absolute -top-9 text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md">
             Select a statement type to add...
           </h1>
-          <div class="mb-4" />
-          <StatementMenu
-            selectType={onSelectStatementType}
-            allowedTypes={props.allowedTypes}
-          />
+          <div class="mb-12" />
+          <div class="p-3">
+            <StatementMenu
+              selectType={onSelectStatementType}
+              allowedTypes={props.allowedTypes}
+            />
+          </div>
         </>
       }
     >
       <div class="relative">
         <button
-          class="btn btn-square btn-secondary btn-sm absolute -top-3  rounded-t-none rounded-r-none -right-3"
+          class="btn btn-square btn-secondary absolute rounded-tr-md rounded-none right-0"
           onclick={props.deleteStatement}
         >
           <X color="white" weight="bold" />
         </button>
-        <div class="uppercase font-semibold mb-8">
+        <div class="uppercase font-semibold mb-8 bg-accent p-3 text-accent-content rounded-t-md">
           {getVerboseName(props.statementData.__object_type__)}
         </div>
-        <div class="grid grid-cols-12">
+        <div class="grid grid-cols-12 p-3">
           <For each={getFields(props.statementData.__object_type__)}>
             {([fieldName, fieldDefinition]) => (
               <>
@@ -120,29 +145,56 @@ const StatementForm: Component<{
           <For
             each={getRelationsToStatements(props.statementData.__object_type__)}
           >
-            {([fieldName, fieldDefinition], index) => (
+            {([fieldName, fieldDefinition]) => (
               <div class="col-span-12 grid grid-cols-12">
                 <div class="col-span-2 uppercase text-sm font-semibold">
                   {fieldName.replaceAll("_", " ")}
                   {console.log(fieldName)}
                 </div>
-                <div class="col-span-10 relative rounded-md border shadow-xl p-4">
-                  <StatementForm
-                    allowedTypes={fieldDefinition.allowed_types}
-                    statementData={
-                      props.statementData[fieldName][index()] || {}
-                    }
-                    setStatementData={(value, ...path) =>
-                      setSubstatementValue(value, fieldName, index(), ...path)
-                    }
-                    factoidLabel={`←[${getVerboseName(
-                      props.statementData.__object_type__
-                    ).toUpperCase()}] ${props.factoidLabel}`}
-                  />
+                <div class="col-span-10 relative">
+                  <For each={props.statementData[fieldName]}>
+                    {(statement, index) => (
+                      <div
+                        class="relative rounded-md border shadow-xl"
+                        classList={{
+                          "mb-16":
+                            index() < props.statementData[fieldName].length - 1,
+                          "mt-8": index() === 0,
+                        }}
+                      >
+                        <StatementForm
+                          index={index()}
+                          allowedTypes={fieldDefinition.allowed_types}
+                          statementData={
+                            props.statementData[fieldName][index()] || {}
+                          }
+                          setStatementData={(value, ...path) =>
+                            setSubstatementValue(
+                              value,
+                              fieldName,
+                              index(),
+                              ...path
+                            )
+                          }
+                          factoidLabel={`←[${getVerboseName(
+                            props.statementData.__object_type__
+                          ).toUpperCase()}] ${props.factoidLabel}`}
+                          startDate={props.statementData.start_date_written}
+                          endDate={props.statementData.end_date_written}
+                          deleteStatement={() =>
+                            deleteStatement(fieldName, index())
+                          }
+                        />
+                      </div>
+                    )}
+                  </For>
                 </div>
                 <div class="col-span-2"></div>
-                <div class="col-span-10 mt-4 flex justify-center">
-                  <button class="btn btn-neutral">
+                <div class="col-span-10 mt-8 mb-8 flex justify-center">
+                  <button
+                    class="btn btn-neutral"
+                    onclick={() => addStatement(fieldName)}
+                  >
                     + Additional {fieldName.replaceAll("_", " ")}
                   </button>
                 </div>

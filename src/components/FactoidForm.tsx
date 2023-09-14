@@ -14,6 +14,7 @@ import "@thisbeyond/solid-select/style.css";
 import { BibsonomySelect } from "./BibsonomySelect";
 
 import { Grid } from "solid-spinner";
+import { Plus, FloppyDisk } from "phosphor-solid";
 
 const FactoidForm: Component = (props) => {
   const formData = props.formData;
@@ -53,13 +54,19 @@ const FactoidForm: Component = (props) => {
 
   return (
     <>
-      <button onclick={() => console.log(unwrap(formData))}>CLDATA</button>
+      {/*<button onclick={() => console.log(unwrap(formData))}>CLDATA</button>*/}
       <button
         disabled={props.disableSave}
         onclick={props.submitData}
         class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-20"
       >
-        {props.disableSave ? <Grid height={12} width={12} /> : "Save"}
+        {props.disableSave ? (
+          <Grid height={12} width={12} />
+        ) : (
+          <div class="flex px-2 justify-center items-center">
+            <FloppyDisk weight="bold" size={20} class="mr-2" /> Save
+          </div>
+        )}
       </button>
       <div class="grid grid-cols-12 gap-y-12 mx-3 ">
         <div class="mb-12 col-span-1 uppercase font-semibold flex items-center">
@@ -97,7 +104,12 @@ const FactoidForm: Component = (props) => {
           <div class="col-span-11">
             <For each={formData.has_statements}>
               {(statement, index) => (
-                <div class="mb-20 p-3 rounded-md border border-slate-300 shadow-2xl relative">
+                <div
+                  class="rounded-md border border-slate-300 shadow-2xl relative"
+                  classList={{
+                    "mb-16": index() < formData.has_statements.length - 1,
+                  }}
+                >
                   <StatementForm
                     index={index()}
                     statementData={statement}
@@ -111,9 +123,9 @@ const FactoidForm: Component = (props) => {
               )}
             </For>
           </div>
-          <div>
+          <div class="col-span-12 flex justify-center mb-20">
             <button onclick={addStatement} class="btn btn-neutral">
-              Add statement
+              <Plus /> Add statement
             </button>
           </div>
         </Show>

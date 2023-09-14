@@ -1,13 +1,22 @@
 import type { Component } from "solid-js";
-import { For, Suspense, createResource } from "solid-js";
+import {
+  For,
+  Suspense,
+  createResource,
+  createSignal,
+  Show,
+  createEffect,
+} from "solid-js";
 
-import { Route, Routes } from "@solidjs/router";
+import { Route, Routes, A, useLocation } from "@solidjs/router";
 
 import { StatementMenu } from "./components/StatementMenu";
 import { getCookies } from "./utils/cookies";
-import { FactoidEdit } from "./components/FactoidEdit";
-import { FactoidCreate } from "./components/FactoidCreate";
+import { FactoidEdit } from "./views/FactoidEdit";
+import { FactoidCreate } from "./views/FactoidCreate";
 import { fetchRoute } from "./utils/fetchRoute";
+import { FactoidList } from "./views/FactoidList";
+import { Plus } from "phosphor-solid";
 
 const fetchExistingFactoid = async (id) => {
   console.log("fetching", id);
@@ -24,22 +33,53 @@ const existingFactoidData = ({ params, location, navigate, data }) => {
   return existingFactoid;
 };
 
+const [showToast, setShowToast] = createSignal(false);
+const [toastContent, setToastContent] = createSignal("");
+
+export const toastMessage = (message) => {
+  setToastContent(message);
+  setShowToast(true);
+  setTimeout(() => {
+    setShowToast(false);
+    setToastContent("");
+  }, 3000);
+};
+
 const App: Component = () => {
+  const location = useLocation();
+
   return (
-    <div class="pb-10 pr-4">
-      <h1 class="mb-16 uppercase text-2xl ml-3 mt-3 font-semibold">
-        Factoid Editor
-      </h1>
-      <Routes>
-        <Route
-          path="/edit/:id"
-          component={FactoidEdit}
-          data={existingFactoidData}
-        />
-        <Route path="/create" component={FactoidCreate} />
-        <Route path="/" element={<h1>Yo</h1>} />
-      </Routes>
-    </div>
+    <>
+      <div class="pb-10 pr-4">
+        <div class="mt-4 ml-4 mb-16 flex items-center h-fit">
+          <h1 class="uppercase text-2xl mr-2 font-semibold">
+            <A href="/">Factoid Editor</A>
+          </h1>
+          <Show when={!location.pathname.includes("create")}>
+            <A class="btn btn-accent join-item" href="/create">
+              <Plus width={16} height={16} />
+              Create new Factoid
+            </A>
+          </Show>
+        </div>
+        <Routes>
+          <Route
+            path="/edit/:id"
+            component={FactoidEdit}
+            data={existingFactoidData}
+          />
+          <Route path="/create" component={FactoidCreate} />
+          <Route path="/" element={FactoidList} />
+        </Routes>
+      </div>
+      <Show when={showToast()}>
+        <div class="toast toast-bottom toast-end">
+          <div class="alert alert-success text-success-content flex justify-center">
+            <span>{toastContent()}</span>
+          </div>
+        </div>
+      </Show>
+    </>
   );
 };
 
