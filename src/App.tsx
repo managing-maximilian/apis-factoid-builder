@@ -8,6 +8,8 @@ import {
   createEffect,
 } from "solid-js";
 
+import { basePath } from "./utils/basePath";
+
 import { Route, Routes, A, useLocation } from "@solidjs/router";
 
 import { StatementMenu } from "./components/StatementMenu";
@@ -17,6 +19,8 @@ import { FactoidCreate } from "./views/FactoidCreate";
 import { fetchRoute } from "./utils/fetchRoute";
 import { FactoidList } from "./views/FactoidList";
 import { Plus } from "phosphor-solid";
+
+import logo from "./assets/csm_ManMax_logo_4c_c9cbcd8ef1.jpg";
 
 const fetchExistingFactoid = async (id) => {
   console.log("fetching", id);
@@ -53,10 +57,19 @@ const App: Component = () => {
       <div class="pb-10 pr-4">
         <div class="mt-4 ml-4 mb-16 flex items-center h-fit">
           <h1 class="uppercase text-2xl mr-2 font-semibold">
-            <A href="/">Factoid Editor</A>
+            <A
+              href={basePath + "/"}
+              class="flex items-center hover:text-accent-focus"
+            >
+              <img src={logo} class="h-20 w-20 rounded-xl mr-2" /> Factoid
+              Editor
+            </A>
           </h1>
           <Show when={!location.pathname.includes("create")}>
-            <A class="btn btn-accent join-item" href="/create">
+            <A
+              class="btn btn-accent join-item ml-8"
+              href={basePath + "/create"}
+            >
               <Plus width={16} height={16} />
               Create new Factoid
             </A>
@@ -64,12 +77,12 @@ const App: Component = () => {
         </div>
         <Routes>
           <Route
-            path="/edit/:id"
+            path={basePath + "/edit/:id"}
             component={FactoidEdit}
             data={existingFactoidData}
           />
-          <Route path="/create" component={FactoidCreate} />
-          <Route path="/" element={FactoidList} />
+          <Route path={basePath + "/create"} component={FactoidCreate} />
+          <Route path={basePath + "/"} element={FactoidList} />
         </Routes>
       </div>
       <Show when={showToast()}>

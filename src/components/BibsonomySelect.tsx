@@ -146,7 +146,7 @@ const BibsonomySelect: Component = (props) => {
               </button>
             </div>
             <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
-              Page Start
+              Seitenanfang
             </div>
             <div class="col-span-3">
               <input
@@ -159,7 +159,7 @@ const BibsonomySelect: Component = (props) => {
               />
             </div>
             <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
-              Page End
+              Seitenende
             </div>
             <div class="col-span-3">
               <input
@@ -190,16 +190,16 @@ const BibsonomySelect: Component = (props) => {
                 "-top-14": sourcesMostRecentSignal().length > 0,
               }}
             >
-              Select a source...
+              Quelle auswählen...
             </h1>
             <Show when={sourcesMostRecentSignal().length > 0}>
               <div class="uppercase font-semibold mb-4 mt-2 flex items-center">
-                Recently used
+                Zuletzt verwendet
                 <button
                   onclick={clearSourcesMostRecent}
                   class="ml-4 btn-xs btn btn-secondary"
                 >
-                  Clear
+                  Löschen
                 </button>
               </div>
               <ul>
@@ -216,7 +216,7 @@ const BibsonomySelect: Component = (props) => {
               <div class=" border-b mt-3 mb-4 col-span-12" />
             </Show>
           </div>
-          <div class="uppercase font-semibold mb-4">Search </div>
+          <div class="uppercase font-semibold mb-4">Suche </div>
 
           <div class="flex">
             <Show when={loadingSearches()}>

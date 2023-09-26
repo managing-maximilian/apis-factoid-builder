@@ -53,12 +53,15 @@ const EditFieldInput: Component = (props) => {
             }
           >
             <div class="text-xs text-gray-500 mt-1">
-              Enter dates in format YYYY-MM-DD. For date ranges: "ab YYYY-MM-DD
-              bis YYYY-MM-DD
+              Daten im Format JJJJ-MM-TT eingeben. Für Zeitspannen: "ab
+              JJJJ-MM-TT bis JJJJ-MM-TT"
             </div>
           </Show>
         </Match>
       </Switch>
+      <label class="text-xs text-gray-500 mt-1">
+        {props.fieldDefinition.help_text}
+      </label>
     </>
   );
 };

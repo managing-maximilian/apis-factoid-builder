@@ -1,6 +1,7 @@
 import { Component, For, createSignal, Switch, Match } from "solid-js";
 import { fetchRoute } from "../utils/fetchRoute";
 import { A } from "@solidjs/router";
+import { basePath } from "../utils/basePath";
 
 const FactoidList: Component = () => {
   const [searchText, setSearchText] = createSignal("");
@@ -61,7 +62,7 @@ const FactoidList: Component = () => {
                 <For each={factoidList()}>
                   {(factoid) => (
                     <A
-                      href={`/edit/${factoid.id}`}
+                      href={`${basePath}/edit/${factoid.id}`}
                       class="grid grid-cols-12 bg-primary hover:bg-primary-focus text-primary-content p-2 mt-2 rounded-md cursor-pointer"
                     >
                       <div class="col-span-8">{factoid.name}</div>

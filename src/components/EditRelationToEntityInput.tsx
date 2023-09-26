@@ -14,13 +14,18 @@ import {
   modelConfig,
   getFieldsForEntities,
   getBlankEntityModel,
+  getRelationsToEntities,
 } from "../modelConfig";
 import * as R from "ramda";
 import { EditFieldRow } from "./EditFieldRow";
+import { EditRelationRow } from "./EditRelationRow";
+import { unwrap } from "solid-js/store";
 
 const EditRelationToEntityInput: Component = (props) => {
   const [currentText, setCurrentText] = createSignal("");
   const [options, setOptions] = createSignal([]);
+
+  //createEffect(() => console.log(props.fieldName, "PROPSVALUE", props.value));
 
   const onChangeInputText = (text) => {
     setCurrentText(text);
@@ -50,9 +55,15 @@ const EditRelationToEntityInput: Component = (props) => {
   });
 
   const onSelectOption = (option) => {
-    props.setValue([...props.value, option]);
+    if (props.value) {
+      props.setValue([...props.value, option]);
+    } else {
+      props.setValue([option]);
+    }
     setOptions([]);
     setCurrentText("");
+    setModalFormData({});
+    setSelectedTypeForCreation(undefined);
   };
 
   const [showMenu, setShowMenu] = createSignal(false);
@@ -97,7 +108,15 @@ const EditRelationToEntityInput: Component = (props) => {
 
   let modalDialog;
 
+  const [showingModalDialog, setShowingModalDialog] = createSignal(false);
+
+  const closeModalDialog = () => {
+    setShowingModalDialog(false);
+    modalDialog.close();
+  };
+
   const onClickAdd = () => {
+    setShowingModalDialog(true);
     modalDialog.showModal();
   };
 
@@ -122,20 +141,57 @@ const EditRelationToEntityInput: Component = (props) => {
   );
 
   const onSetSelectedTypeForCreation = (selectedType) => {
+    setModalFormData(createBlankModalFormData(selectedType));
     setSelectedTypeForCreation(selectedType);
-    setModalFormData(getBlankEntityModel(selectedType));
+  };
+
+  const createBlankModalFormData = (selectedType) => {
+    const blankFormData = getBlankEntityModel(selectedType);
+    if (
+      selectedType === "person" &&
+      (props.sourceType !== "gendering" || props.sourceType == "naming")
+    ) {
+      blankFormData.source = unwrap(props.currentSource);
+    }
+    if (selectedType === "person" && props.sourceType !== "gendering") {
+      blankFormData.gendering = { gender: null };
+    }
+    if (selectedType === "person" && props.sourceType !== "naming") {
+      blankFormData.naming = {
+        forename: "",
+        surname: "",
+        role_name: "",
+        add_name: "",
+      };
+    }
+
+    return blankFormData;
+  };
+
+  const createInitialModalFormData = () => {
+    //console.log("callingCreateItinialModalFormDAta");
+    if (selectedTypeForCreation()) {
+      return createBlankModalFormData(selectedTypeForCreation());
+    } else {
+      return {};
+    }
   };
 
   const [modalFormData, setModalFormData] = createSignal(
-    selectedTypeForCreation()
-      ? getBlankEntityModel(selectedTypeForCreation())
-      : {}
+    createInitialModalFormData()
   );
 
-  createEffect(() => console.log("modalFormData", modalFormData()));
+  //createEffect(() => console.log("modalFormData", modalFormData()));
 
   const onSetFieldValue = (fieldName, value) => {
     setModalFormData({ ...modalFormData(), [fieldName]: value });
+  };
+
+  const onSetRelationValue = (fieldName, value) => {
+    setModalFormData({
+      ...modalFormData(),
+      [fieldName]: value,
+    });
   };
 
   const onClickCreate = async () => {
@@ -145,95 +201,219 @@ const EditRelationToEntityInput: Component = (props) => {
       modalFormData()
     );
     if (data.id) {
+      setModalFormData(createInitialModalFormData());
       onSelectOption(data);
       modalDialog.close();
+      setShowingModalDialog(false);
     }
   };
+
+  //createEffect(() => console.log("from ertoei", props.currentSource));
 
   return (
     <>
       <dialog ref={modalDialog} class="modal">
-        <div class="modal-box border-none w-11/12 max-w-full rounded-md p-0 relative bg-transparent">
-          <Show
-            when={selectedTypeForCreation()}
-            fallback={
-              <>
-                <h1 class="w-fit ml-4 text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md z-50">
-                  Select a type to create...
-                </h1>
-                <div class="bg-white rounded-md p-3 relative">
-                  <div class="absolute top-0 right-0">
-                    <form method="dialog">
-                      {/* if there is a button, it will close the modal */}
-                      <button class="btn btn-secondary btn-sm btn-square rounded-t-none rounded-r-none">
-                        <X />
-                      </button>
-                    </form>
+        <Show when={showingModalDialog()}>
+          <div class="modal-box border-none w-11/12 max-w-full rounded-md p-0 relative bg-transparent">
+            <Show
+              when={selectedTypeForCreation()}
+              fallback={
+                <>
+                  <h1 class="w-fit ml-4 text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md z-50">
+                    Select a type to create...
+                  </h1>
+                  <div class="bg-white rounded-md p-3 relative">
+                    <div class="absolute top-0 right-0">
+                      <form method="dialog">
+                        {/* if there is a button, it will close the modal */}
+                        <button class="btn btn-secondary btn-sm btn-square rounded-t-none rounded-r-none">
+                          <X />
+                        </button>
+                      </form>
+                    </div>
+                    <div class="flex">
+                      <For each={Object.entries(groupedPossibleTypes)}>
+                        {([groupName, possibleTypes]) => (
+                          <div class="mr-4">
+                            <div class="uppercase font-semibold">
+                              {groupName}
+                            </div>
+                            <ul class="join join-vertical flex flex-col">
+                              <For each={possibleTypes}>
+                                {([typeName, typeDefinition]) => (
+                                  <li
+                                    class="join-item btn btn-nav odd:bg-slate-400 even:bg-slate-300"
+                                    onclick={() =>
+                                      onSetSelectedTypeForCreation(typeName)
+                                    }
+                                  >
+                                    {typeDefinition.verbose_name}
+                                  </li>
+                                )}
+                              </For>
+                            </ul>
+                          </div>
+                        )}
+                      </For>
+                    </div>
                   </div>
-                  <div class="flex">
-                    <For each={Object.entries(groupedPossibleTypes)}>
-                      {([groupName, possibleTypes]) => (
-                        <div class="mr-4">
-                          <div class="uppercase font-semibold">{groupName}</div>
-                          <ul class="join join-vertical flex flex-col">
-                            <For each={possibleTypes}>
-                              {([typeName, typeDefinition]) => (
-                                <li
-                                  class="join-item btn btn-nav odd:bg-slate-400 even:bg-slate-300"
-                                  onclick={() =>
-                                    onSetSelectedTypeForCreation(typeName)
-                                  }
-                                >
-                                  {typeDefinition.verbose_name}
-                                </li>
+                </>
+              }
+            >
+              <div class="bg-white rounded-md p-3 pt-6">
+                <div class="absolute top-0 right-0">
+                  <form method="dialog">
+                    {/* if there is a button, it will close the modal */}
+                    <button
+                      class="btn btn-secondary btn-sm btn-square rounded-t-none rounded-r-none"
+                      onclick={closeModalDialog}
+                    >
+                      <X />
+                    </button>
+                  </form>
+                </div>
+                <span class="uppercase font-semibold">Create New</span>{" "}
+                <span class="ml-1 rounded-md bg-accent text-accent-content p-3 uppercase font-semibold">
+                  {modelConfig[selectedTypeForCreation()].verbose_name}
+                </span>
+                <div class="grid grid-cols-12 mt-12">
+                  <For each={getFieldsForEntities(selectedTypeForCreation())}>
+                    {([fieldName, fieldDefinition]) => (
+                      <>
+                        <EditFieldRow
+                          type="field"
+                          fieldName={fieldName}
+                          fieldDefinition={fieldDefinition}
+                          setValue={(value) =>
+                            onSetFieldValue(fieldName, value)
+                          }
+                          value={modalFormData()[fieldName]}
+                        />
+                        <div class=" border-b mt-3 mb-4 col-span-12" />
+                      </>
+                    )}
+                  </For>
+
+                  <For each={getRelationsToEntities(selectedTypeForCreation())}>
+                    {([fieldName, fieldDefinition]) => (
+                      <>
+                        <EditRelationRow
+                          fieldName={fieldName}
+                          sourceType={selectedTypeForCreation()}
+                          fieldDefinition={fieldDefinition}
+                          setValue={(value) =>
+                            onSetRelationValue(fieldName, value)
+                          }
+                          value={modalFormData()[fieldName]}
+                        />
+                        <div class=" border-b mt-3 mb-4 col-span-12" />
+                      </>
+                    )}
+                  </For>
+                </div>
+                <Show
+                  when={
+                    selectedTypeForCreation() === "person" &&
+                    (props.sourceType !== "gendering" ||
+                      props.sourceType !== "naming")
+                  }
+                >
+                  <div class="rounded-md border shadow-xl w-full mb-6">
+                    <div class="flex rounded-md">
+                      <div class="bg-accent text-accent-content uppercase text-sm font-semibold flex flex-col justify-center px-2 rounded-tl-md">
+                        aus der Quelle
+                      </div>
+                      <div
+                        class="bg-primary text-primary-content p-2 flex-grow rounded-tr-md"
+                        innerHTML={props.currentSource.text}
+                      />
+                    </div>
+                    <div class="p-5 pt-6">
+                      <Show
+                        when={
+                          selectedTypeForCreation() === "person" &&
+                          props.sourceType !== "gendering"
+                        }
+                      >
+                        <div class="rounded-md border border-slate-300 shadow-2xl relative mb-6">
+                          <div class="bg-accent text-accent-content uppercase font-semibold text-sm p-2">
+                            Gendering
+                          </div>
+                          <div class="grid grid-cols-12 p-4">
+                            <EditFieldRow
+                              type="field"
+                              fieldName={"gender"}
+                              fieldDefinition={
+                                modelConfig["gendering"]["fields"]["gender"]
+                              }
+                              setValue={(value) =>
+                                setModalFormData({
+                                  ...modalFormData(),
+                                  gendering: { gender: value },
+                                })
+                              }
+                              value={modalFormData().gendering?.gender || ""}
+                            />
+                          </div>
+                        </div>
+                      </Show>
+                      <Show
+                        when={
+                          selectedTypeForCreation() === "person" &&
+                          props.sourceType !== "naming"
+                        }
+                      >
+                        <div class="rounded-md border border-slate-300 shadow-2xl relative mb-6">
+                          <div class="bg-accent text-accent-content uppercase font-semibold text-sm p-2">
+                            Nennung
+                          </div>
+                          <div class="grid grid-cols-12 p-4">
+                            <For
+                              each={[
+                                "forename",
+                                "surname",
+                                "role_name",
+                                "add_name",
+                              ]}
+                            >
+                              {(fieldName) => (
+                                <>
+                                  <EditFieldRow
+                                    type="field"
+                                    fieldName={fieldName}
+                                    fieldDefinition={
+                                      modelConfig["naming"]["fields"][fieldName]
+                                    }
+                                    setValue={(value) =>
+                                      setModalFormData({
+                                        ...modalFormData(),
+                                        naming: {
+                                          ...modalFormData().naming,
+                                          [fieldName]: value,
+                                        },
+                                      })
+                                    }
+                                    value={modalFormData().naming?.[fieldName]}
+                                  />
+                                  <div class="mb-2 col-span-12"></div>
+                                </>
                               )}
                             </For>
-                          </ul>
+                          </div>
                         </div>
-                      )}
-                    </For>
+                      </Show>
+                    </div>
+                  </div>
+                </Show>
+                <div class="flex justify-center">
+                  <div class="btn btn-secondary" onclick={onClickCreate}>
+                    Erstellen
                   </div>
                 </div>
-              </>
-            }
-          >
-            <div class="bg-white rounded-md p-3 pt-6">
-              <div class="absolute top-0 right-0">
-                <form method="dialog">
-                  {/* if there is a button, it will close the modal */}
-                  <button class="btn btn-secondary btn-sm btn-square rounded-t-none rounded-r-none">
-                    <X />
-                  </button>
-                </form>
               </div>
-              <span class="uppercase font-semibold">Create New</span>{" "}
-              <span class="ml-1 rounded-md bg-accent text-accent-content p-3 uppercase font-semibold">
-                {modelConfig[selectedTypeForCreation()].verbose_name}
-              </span>
-              <div class="grid grid-cols-12 mt-12">
-                <For each={getFieldsForEntities(selectedTypeForCreation())}>
-                  {([fieldName, fieldDefinition]) => (
-                    <>
-                      <EditFieldRow
-                        type="field"
-                        fieldName={fieldName}
-                        fieldDefinition={fieldDefinition}
-                        setValue={(value) => onSetFieldValue(fieldName, value)}
-                        value={modalFormData()[fieldName]}
-                      />
-                      <div class=" border-b mt-3 mb-4 col-span-12" />
-                    </>
-                  )}
-                </For>
-              </div>
-              <div class="flex justify-center">
-                <div class="btn btn-accent" onclick={onClickCreate}>
-                  Create
-                </div>
-              </div>
-            </div>
-          </Show>
-        </div>
+            </Show>
+          </div>
+        </Show>
       </dialog>
       <div class="w-full">
         <ul>
@@ -248,10 +428,10 @@ const EditRelationToEntityInput: Component = (props) => {
                     {item.label}
                   </div>
                   <button
-                    class="join-item btn btn-secondary btn-sm"
+                    class="join-item btn btn-secondary btn-sm btn-square"
                     onclick={() => removeSelection(index())}
                   >
-                    X
+                    <X color="white" />
                   </button>
                 </div>
               </li>
@@ -272,9 +452,9 @@ const EditRelationToEntityInput: Component = (props) => {
           />
           <button
             onclick={onClickAdd}
-            class="btn btn-secondary btn btn-square join-item"
+            class="btn btn-secondary btn-square join-item"
           >
-            <Plus />
+            <Plus weight="bold" color="white" />
           </button>
         </div>
         <Show when={options().length > 0 && showMenu()}>
@@ -299,7 +479,7 @@ const EditRelationToEntityInput: Component = (props) => {
                           "bg-accent": index() !== focusedItem(),
                         }}
                       >
-                        {option.__object_type__}
+                        {modelConfig[option.__object_type__].verbose_name}
                       </span>
                       <span
                         class="join-item max-w-fit p-3 text-xs text-primary-content"
@@ -324,7 +504,7 @@ const EditRelationToEntityInput: Component = (props) => {
                           "bg-accent": index() !== focusedItem(),
                         }}
                       >
-                        {option.__object_type__}
+                        {modelConfig[option.__object_type__].verbose_name}
                       </span>
                       <span
                         class="join-item max-w-full p-3 text-xs text-primary-content"

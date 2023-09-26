@@ -1,4 +1,4 @@
-import { getCookies } from "./cookies";
+import { getCookie, getCookies } from "./cookies";
 
 export const fetchRoute = async (route, method, data) => {
   let url = "";
@@ -26,7 +26,7 @@ export const fetchRoute = async (route, method, data) => {
       headers: {
         cookie: getCookies(),
         'Content-Type': 'application/json',
-        
+        "X-CSRFToken": getCookie("csrftoken")
       },
       body: data,
       mode: 'cors',

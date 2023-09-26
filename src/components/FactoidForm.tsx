@@ -22,6 +22,8 @@ const FactoidForm: Component = (props) => {
 
   const setData = (value, ...path) => {
     setFormData(...path, value);
+
+    //("SETTING DATA", unwrap(formData));
   };
 
   const addStatement = () => {
@@ -54,17 +56,16 @@ const FactoidForm: Component = (props) => {
 
   return (
     <>
-      {/*<button onclick={() => console.log(unwrap(formData))}>CLDATA</button>*/}
       <button
         disabled={props.disableSave}
         onclick={props.submitData}
-        class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-20"
+        class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-32"
       >
         {props.disableSave ? (
           <Grid height={12} width={12} />
         ) : (
           <div class="flex px-2 justify-center items-center">
-            <FloppyDisk weight="bold" size={20} class="mr-2" /> Save
+            <FloppyDisk weight="bold" size={20} class="mr-2" /> Speichern
           </div>
         )}
       </button>
@@ -75,7 +76,7 @@ const FactoidForm: Component = (props) => {
         <div class="mb-12 col-span-11 relative">
           <Show when={!factoidTextInputFocused() && !formData.name.length > 0}>
             <h1 class="mb-3 absolute text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md -top-9 left-3">
-              Enter text for the Factoid...
+              Factoid Text eingeben...
             </h1>
           </Show>
 
@@ -89,7 +90,7 @@ const FactoidForm: Component = (props) => {
           />
         </div>
         <div class="col-span-1 uppercase font-semibold flex items-center">
-          Source
+          Quelle
         </div>
         <div class="col-span-11  border border-slate-300 shadow-xl rounded-md p-3">
           <BibsonomySelect
@@ -118,6 +119,7 @@ const FactoidForm: Component = (props) => {
                     }
                     deleteStatement={() => deleteStatement(index())}
                     factoidLabel={formData.name}
+                    currentSource={formData.source}
                   />
                 </div>
               )}
@@ -125,7 +127,7 @@ const FactoidForm: Component = (props) => {
           </div>
           <div class="col-span-12 flex justify-center mb-20">
             <button onclick={addStatement} class="btn btn-neutral">
-              <Plus /> Add statement
+              <Plus /> Statement hinzufügen
             </button>
           </div>
         </Show>

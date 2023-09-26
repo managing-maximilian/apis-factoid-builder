@@ -5,6 +5,8 @@ import { fetchRoute } from "../utils/fetchRoute";
 import { useNavigate } from "@solidjs/router";
 import { toastMessage } from "../App";
 
+import { basePath } from "../utils/basePath";
+
 const FactoidCreate = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = createStore({
@@ -20,7 +22,7 @@ const FactoidCreate = () => {
       unwrap(formData)
     );
     if (data) {
-      navigate(`/edit/${data["id"]}`, { replace: true });
+      navigate(`${basePath}/edit/${data["id"]}`, { replace: true });
       toastMessage("Saved successfully!");
     }
   };

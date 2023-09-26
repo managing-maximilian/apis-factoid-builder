@@ -1,4 +1,11 @@
-import { Component, createSignal, Show, createEffect, For } from "solid-js";
+import {
+  Component,
+  createSignal,
+  Show,
+  createEffect,
+  For,
+  onMount,
+} from "solid-js";
 import {
   modelConfig,
   getVerboseName,
@@ -23,7 +30,7 @@ const StatementForm: Component<{
   deleteStatement: () => null;
 }> = (props) => {
   const onSelectStatementType = (statementType) => {
-    console.log("Setting statement type", statementType);
+    //console.log("Setting statement type", statementType);
     props.setStatementData({
       __object_type__: statementType,
       ...getBlankModel(statementType),
@@ -34,6 +41,12 @@ const StatementForm: Component<{
       end_date_written: props.endDate || "",
     });
   };
+
+  onMount(() => {
+    if (props.allowedTypes && props.allowedTypes.length === 1) {
+      onSelectStatementType(props.allowedTypes[0]);
+    }
+  });
 
   const onDeselectStatementType = () => {
     props.deleteStatement();
@@ -52,7 +65,7 @@ const StatementForm: Component<{
   };
 
   const deleteStatement = (fieldName, index) => {
-    console.log("del Inner statement", fieldName, index);
+    //console.log("del Inner statement", fieldName, index);
     if (props.statementData[fieldName].length === 1) {
       const newStatements = props.statementData[fieldName].map((item, idx) =>
         idx === index ? {} : item
@@ -68,7 +81,6 @@ const StatementForm: Component<{
   };
 
   const addStatement = (fieldName) => {
-    console.log(props.statementData);
     props.setStatementData([...props.statementData[fieldName], {}], fieldName);
   };
 
@@ -86,9 +98,9 @@ const StatementForm: Component<{
             </button>
           </Show>
           <h1 class="mb-3 absolute -top-9 text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md">
-            Select a statement type to add...
+            Statement-Typ auswählen...
           </h1>
-          <div class="mb-12" />
+
           <div class="p-3">
             <StatementMenu
               selectType={onSelectStatementType}
@@ -136,6 +148,7 @@ const StatementForm: Component<{
                   fieldDefinition={fieldDefinition}
                   setValue={(value) => onSetRelationValue(fieldName, value)}
                   value={props.statementData[fieldName]}
+                  currentSource={props.currentSource}
                 />
                 <div class=" border-b mt-3 mb-4 col-span-12" />
               </>
@@ -149,7 +162,6 @@ const StatementForm: Component<{
               <div class="col-span-12 grid grid-cols-12">
                 <div class="col-span-2 uppercase text-sm font-semibold">
                   {fieldName.replaceAll("_", " ")}
-                  {console.log(fieldName)}
                 </div>
                 <div class="col-span-10 relative">
                   <For each={props.statementData[fieldName]}>
@@ -184,6 +196,7 @@ const StatementForm: Component<{
                           deleteStatement={() =>
                             deleteStatement(fieldName, index())
                           }
+                          currentSource={props.currentSource}
                         />
                       </div>
                     )}
@@ -195,7 +208,7 @@ const StatementForm: Component<{
                     class="btn btn-neutral"
                     onclick={() => addStatement(fieldName)}
                   >
-                    + Additional {fieldName.replaceAll("_", " ")}
+                    + {fieldName.replaceAll("_", " ")} Hinzufügen
                   </button>
                 </div>
 

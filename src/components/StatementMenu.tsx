@@ -9,7 +9,7 @@ const StatementMenu: Component = (props) => {
         <For each={Object.entries(statementTypes(props.allowedTypes, true))}>
           {([modelGroupName, modelGroupItems]) => (
             <div>
-              <div class="text-center uppercase text-sm font-semibold">
+              <div class="text-center uppercase text-sm font-semibold mb-2">
                 {modelGroupName}
               </div>
               <ul class="join join-vertical">
@@ -17,7 +17,7 @@ const StatementMenu: Component = (props) => {
                   {([modelName, modelDefinition]) => (
                     <button
                       onClick={() => props.selectType(modelName)}
-                      class="btn btn-nav even:bg-slate-400 odd:bg-slate-300 join-item text-xs"
+                      class="btn btn-nav even:bg-slate-400 odd:bg-slate-300 text-slate-900 join-item text-xs"
                     >
                       {modelDefinition.verbose_name}
                     </button>

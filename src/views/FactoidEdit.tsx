@@ -25,7 +25,7 @@ const FactoidEdit = () => {
       unwrap(formData)
     );
     if (data) {
-      console.log("Updated ok!");
+      //console.log("Updated ok!");
       setFormData(data);
       toastMessage("Saved successfully!");
     }

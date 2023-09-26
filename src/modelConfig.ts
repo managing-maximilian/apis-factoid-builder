@@ -35,7 +35,9 @@ export const getFieldsForEntities = (modelName) => {
 }
 
 export const getRelationsToEntities = (modelName) => {
-    //console.log(modelConfig[modelName].relations)
+    if (modelName === "role") {
+    console.log("getting relation to entities def for", modelName,  modelConfig[modelName].relations_to_entities)
+    }
     return Object.entries(modelConfig[modelName].relations_to_entities)
 }
 
@@ -52,7 +54,7 @@ export const getBlankModel = (modelName) => {
 }
 
 export const getBlankEntityModel = (modelName) => {
-    return Object.fromEntries([...getFieldsForEntities(modelName).map(([fieldName, fieldDefinition]) => [fieldName, ""])]);
+    return Object.fromEntries([...getFieldsForEntities(modelName).map(([fieldName, fieldDefinition]) => [fieldName, ""]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []])]);
 }
 
 export { modelConfig };
