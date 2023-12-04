@@ -7,6 +7,7 @@ const FactoidList: Component = () => {
   const [searchText, setSearchText] = createSignal("");
   const [factoidList, setFactoidList] = createSignal([]);
   const [searchInProgress, setSearchInProgress] = createSignal(false);
+  const [currentUserFactoids, setCurrentUserFactoids] = createSignal(true);
 
   function debounce(func, timeout = 300) {
     let timer;
@@ -20,7 +21,11 @@ const FactoidList: Component = () => {
 
   const fetchAndSetFactoids = debounce(async () => {
     if (searchText().length > 0) {
-      const data = await fetchRoute(`manmax/factoids?q=${searchText()}`);
+      let route = `manmax/factoids?q=${searchText()}`;
+      if (currentUserFactoids()) {
+        route += `&currentUser=true`;
+      }
+      const data = await fetchRoute(route);
       if (data) {
         setFactoidList(data);
       }
@@ -40,7 +45,19 @@ const FactoidList: Component = () => {
     <>
       <div class="px-4">
         <input
-          oninput={(e) => onChangeSearchText(e.currentTarget.value)}
+          type="checkbox"
+          checked={currentUserFactoids()}
+          class="checkbox"
+          oninput={(e) => {
+            setCurrentUserFactoids(!currentUserFactoids());
+            fetchAndSetFactoids();
+          }}
+        />{" "}
+        Show only my Factoids
+        <input
+          oninput={(e) => {
+            onChangeSearchText(e.currentTarget.value);
+          }}
           type="text"
           class="input input-bordered w-full join-item"
           value={searchText()}

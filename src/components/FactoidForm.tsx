@@ -22,7 +22,7 @@ const FactoidForm: Component = (props) => {
 
   const setData = (value, ...path) => {
     setFormData(...path, value);
-
+    console.log("FormData", formData);
     //("SETTING DATA", unwrap(formData));
   };
 
@@ -57,7 +57,9 @@ const FactoidForm: Component = (props) => {
   return (
     <>
       <button
-        disabled={props.disableSave}
+        disabled={
+          props.disableSave || !formData.has_statements[0].__object_type__
+        }
         onclick={props.submitData}
         class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-32"
       >

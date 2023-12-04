@@ -21,11 +21,13 @@
     "vite-plugin-solid": "^2.7.0"
   },
   "dependencies": {
+    "@solid-primitives/keyboard": "^1.2.5",
     "@solid-primitives/keyed": "^1.2.0",
     "@solidjs/router": "^0.8.3",
     "@thisbeyond/solid-select": "^0.14.0",
     "phosphor-solid": "^1.1.5",
     "ramda": "^0.29.0",
+    "showdown": "^2.1.0",
     "solid-js": "^1.7.6",
     "solid-spinner": "^0.1.9"
   }

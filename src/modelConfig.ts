@@ -5,21 +5,41 @@ const groupBySubproject = R.groupBy(function([modelName, modelDefinition]) {
     return modelDefinition.entity_group;
   });
 
-export const statementTypes = (selectBy = null, group = false) => {
+export const statementTypes = (selectBy = null, group = false, textFilter = null) => {
     let statementDefinitions = Object.entries(modelConfig).filter(([modelName, modelDefinition]) => modelDefinition.entity_type == "Statements");
+  
     if (selectBy) {
         const selectBySet = new Set(selectBy);
         statementDefinitions = statementDefinitions.filter(([modelName, modelDefinition]) => selectBySet.has(modelName))
     }
+    if (textFilter && textFilter.length > 0) {
+        statementDefinitions = statementDefinitions.filter(([modelName, modelDefinition]) => modelDefinition.verbose_name.toLowerCase().includes(textFilter.toLowerCase()) || modelDefinition.description.toLowerCase().includes(textFilter.toLowerCase()))
+    }
+    statementDefinitions = statementDefinitions.sort(function (a, b) {
+        if (a[1].verbose_name < b[1].verbose_name) {
+          return -1;
+        }
+        if (a[1].verbose_name > b[1].verbose_name) {
+          return 1;
+        }
+        return 0;
+      });
+
+
     if (group) {
         statementDefinitions = groupBySubproject(statementDefinitions)
     }
+
     //console.log(statementDefinitions)
     return statementDefinitions
 };
 
 export const getVerboseName = (modelName) => {
     return modelConfig[modelName].verbose_name
+}
+
+export const getDefinition = (modelName) => {
+    return modelConfig[modelName].description
 }
 
 const FIELDS_TO_EXCLUDE = new Set(["notes", "start_date", "end_date", "start_start_date", "end_start_date", "start_end_date", "end_end_date", "head_statement"])

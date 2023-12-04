@@ -8,6 +8,7 @@ import {
 } from "solid-js";
 import {
   modelConfig,
+  getDefinition,
   getVerboseName,
   getFields,
   getBlankModel,
@@ -97,8 +98,14 @@ const StatementForm: Component<{
               <X color="white" weight="bold" />
             </button>
           </Show>
-          <h1 class="mb-3 absolute -top-9 text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md">
-            Statement-Typ auswählen...
+          <h1 class="mb-3 absolute -top-10 left-2 text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md">
+            Statement-Typ auswählen{" "}
+            <span class="ml-4 text-xs font-normal text-accent-content normal-case bg-accent-focus px-1 py-1 rounded-sm">
+              Bewegen Sie den Mauszeiger über die Statement-TypenHalten und
+              Halten Sie <span class="kbd kbd-sm">Alt</span> oder{" "}
+              <span class="kbd kbd-sm">⌥</span> gedrückt, um die Dokumentation
+              anzuzeigen
+            </span>
           </h1>
 
           <div class="p-3">
@@ -117,8 +124,11 @@ const StatementForm: Component<{
         >
           <X color="white" weight="bold" />
         </button>
-        <div class="uppercase font-semibold mb-8 bg-accent p-3 text-accent-content rounded-t-md">
+        <div class="uppercase font-semibold mb-2 bg-accent p-3 text-accent-content rounded-t-md">
           {getVerboseName(props.statementData.__object_type__)}
+        </div>
+        <div class="mb-6 text-xs text-gray-500 px-4">
+          {getDefinition(props.statementData.__object_type__)}
         </div>
         <div class="grid grid-cols-12 p-3">
           <For each={getFields(props.statementData.__object_type__)}>

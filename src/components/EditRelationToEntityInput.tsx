@@ -20,6 +20,7 @@ import * as R from "ramda";
 import { EditFieldRow } from "./EditFieldRow";
 import { EditRelationRow } from "./EditRelationRow";
 import { unwrap } from "solid-js/store";
+import { BibsonomySelect } from "./BibsonomySelect";
 
 const EditRelationToEntityInput: Component = (props) => {
   const [currentText, setCurrentText] = createSignal("");
@@ -147,6 +148,9 @@ const EditRelationToEntityInput: Component = (props) => {
 
   const createBlankModalFormData = (selectedType) => {
     const blankFormData = getBlankEntityModel(selectedType);
+    if (modelConfig[selectedType].zotero_reference) {
+      blankFormData.source = null;
+    }
     if (
       selectedType === "person" &&
       (props.sourceType !== "gendering" || props.sourceType == "naming")
@@ -312,6 +316,28 @@ const EditRelationToEntityInput: Component = (props) => {
                   </For>
                 </div>
                 <Show
+                  when={modelConfig[selectedTypeForCreation()].zotero_reference}
+                >
+                  <div class="mt-3">
+                    <h2 class="mb-6 text-sm">
+                      Eine Zotero-Referenz zu diesem Objekt hinzufügen
+                      (optional)
+                    </h2>
+                    <div class="p-3 border border-slate-300 shadow-xl rounded-md mb-3 pt-6">
+                      <BibsonomySelect
+                        value={modalFormData().source}
+                        setValue={(value) =>
+                          setModalFormData({
+                            ...modalFormData(),
+                            source: value,
+                          })
+                        }
+                        referenceOnly={true}
+                      />
+                    </div>
+                  </div>
+                </Show>
+                <Show
                   when={
                     selectedTypeForCreation() === "person" &&
                     (props.sourceType !== "gendering" ||
@@ -422,7 +448,7 @@ const EditRelationToEntityInput: Component = (props) => {
               <li>
                 <div class="join mb-2">
                   <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs">
-                    {item.__object_type__}
+                    {modelConfig[item.__object_type__].verbose_name}
                   </div>
                   <div class="join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary">
                     {item.label}

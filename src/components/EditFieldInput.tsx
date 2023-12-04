@@ -30,8 +30,8 @@ const EditFieldInput: Component = (props) => {
             </For>
           </fieldset>
         </Match>
-        <Match when={props.fieldName === "id" && props.value}>
-          {props.value.toString()}
+        <Match when={props.fieldName === "id"}>
+          {props.value?.toString() || "[Neue Erklärung]"}
         </Match>
         <Match when={props.fieldName === "internal_notes"}>
           <textarea
@@ -53,8 +53,8 @@ const EditFieldInput: Component = (props) => {
             }
           >
             <div class="text-xs text-gray-500 mt-1">
-              Daten im Format JJJJ-MM-TT eingeben. Für Zeitspannen: "ab
-              JJJJ-MM-TT bis JJJJ-MM-TT"
+              Daten im Format JJJJ-MM-TT, JJJJ-MM oder JJJJ eingeben. Für
+              Zeitspannen: "ab JJJJ-MM-TT bis JJJJ-MM-TT"
             </div>
           </Show>
         </Match>

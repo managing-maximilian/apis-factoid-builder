@@ -145,53 +145,33 @@ const BibsonomySelect: Component = (props) => {
                 <X color="white" weight="bold" />
               </button>
             </div>
-            <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
-              Seitenanfang
-            </div>
-            <div class="col-span-3">
-              <input
-                value={props.value.pages_start}
-                type="number"
-                class="input input-bordered w-fit font-normal"
-                oninput={(e) =>
-                  setDetails("pages_start", e.currentTarget.value)
-                }
-              />
-            </div>
-            <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
-              Seitenende
-            </div>
-            <div class="col-span-3">
-              <input
-                value={props.value.pages_end}
-                type="number"
-                class="input input-bordered w-fit font-normal"
-                oninput={(e) => setDetails("pages_end", e.currentTarget.value)}
-              />
-            </div>
-            <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
-              Folio
-            </div>
-            <div class="col-span-3">
-              <input
-                value={props.value.folio || ""}
-                type="text"
-                class="input input-bordered w-fit font-normal"
-                oninput={(e) => setDetails("folio", e.currentTarget.value)}
-              />
-            </div>
+            <Show when={!props.referenceOnly}>
+              <div class="col-span-1 uppercase font-semibold text-sm flex items-center">
+                Scope
+              </div>
+              <div class="col-span-11">
+                <input
+                  value={props.value.folio || ""}
+                  type="text"
+                  class="input input-bordered w-full font-normal"
+                  oninput={(e) => setDetails("folio", e.currentTarget.value)}
+                />
+              </div>
+            </Show>
           </div>
         </Match>
         <Match when={!props.value}>
           <div class="relative">
-            <h1
-              class="mb-3 absolute text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md -top-12"
-              classList={{
-                "-top-14": sourcesMostRecentSignal().length > 0,
-              }}
-            >
-              Quelle auswählen...
-            </h1>
+            <Show when={!props.referenceOnly}>
+              <h1
+                class="mb-3 absolute text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md -top-12"
+                classList={{
+                  "-top-14": sourcesMostRecentSignal().length > 0,
+                }}
+              >
+                Quelle auswählen...
+              </h1>
+            </Show>
             <Show when={sourcesMostRecentSignal().length > 0}>
               <div class="uppercase font-semibold mb-4 mt-2 flex items-center">
                 Zuletzt verwendet

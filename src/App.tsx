@@ -6,6 +6,7 @@ import {
   createSignal,
   Show,
   createEffect,
+  ErrorBoundary,
 } from "solid-js";
 
 import { basePath } from "./utils/basePath";
@@ -36,13 +37,19 @@ const existingFactoidData = ({ params, location, navigate, data }) => {
   //existingFactoid["source"] = {id: existingFactoid["id"], text: }
   return existingFactoid;
 };
-
+export const [documentationEntity, setDocumentationEntity] = createSignal("");
 const [showToast, setShowToast] = createSignal(false);
 const [toastContent, setToastContent] = createSignal("");
+const [toastSuccess, setToastSuccess] = createSignal(true);
 
-export const toastMessage = (message) => {
+export const toastMessage = (message, error) => {
   setToastContent(message);
   setShowToast(true);
+  if (error) {
+    setToastSuccess(false);
+  } else {
+    setToastSuccess(true);
+  }
   setTimeout(() => {
     setShowToast(false);
     setToastContent("");
@@ -54,8 +61,9 @@ const App: Component = () => {
 
   return (
     <>
-      <div class="pb-10 pr-4">
-        <div class="mt-4 ml-4 mb-16 flex items-center h-fit">
+      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 3: 14/11/2023</h6>
+      <div class="pr-4 pb-10">
+        <div class="mt-4 ml-4 flex flex-row items-center h-fit mb-16">
           <h1 class="uppercase text-2xl mr-2 font-semibold">
             <A
               href={basePath + "/"}
@@ -66,15 +74,13 @@ const App: Component = () => {
             </A>
           </h1>
           <Show when={!location.pathname.includes("create")}>
-            <A
-              class="btn btn-accent join-item ml-8"
-              href={basePath + "/create"}
-            >
+            <A class="btn btn-accent ml-8" href={basePath + "/create"}>
               <Plus width={16} height={16} />
-              Create new Factoid
+              Neues Factoid erstellen
             </A>
           </Show>
         </div>
+
         <Routes>
           <Route
             path={basePath + "/edit/:id"}
@@ -82,12 +88,18 @@ const App: Component = () => {
             data={existingFactoidData}
           />
           <Route path={basePath + "/create"} component={FactoidCreate} />
-          <Route path={basePath + "/"} element={FactoidList} />
+          <Route path={basePath + "/"} component={FactoidList} />
         </Routes>
       </div>
       <Show when={showToast()}>
         <div class="toast toast-bottom toast-end">
-          <div class="alert alert-success text-success-content flex justify-center">
+          <div
+            class="alert flex justify-center"
+            classList={{
+              "alert-success text-success-content": toastSuccess(),
+              "alert-error text-error-content": !toastSuccess(),
+            }}
+          >
             <span>{toastContent()}</span>
           </div>
         </div>

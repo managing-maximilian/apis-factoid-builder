@@ -1,4 +1,4 @@
-import { Component } from "solid-js";
+import { Component, ErrorBoundary } from "solid-js";
 import { FactoidForm } from "../components/FactoidForm";
 import { createStore, unwrap } from "solid-js/store";
 import { fetchRoute } from "../utils/fetchRoute";
@@ -28,11 +28,13 @@ const FactoidCreate = () => {
   };
 
   return (
-    <FactoidForm
-      formData={formData}
-      setFormData={setFormData}
-      submitData={submitData}
-    />
+    <ErrorBoundary fallback={(err) => <div>Error! Please refresh page</div>}>
+      <FactoidForm
+        formData={formData}
+        setFormData={setFormData}
+        submitData={submitData}
+      />
+    </ErrorBoundary>
   );
 };
 
