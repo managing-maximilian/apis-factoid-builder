@@ -44,7 +44,11 @@ const StatementForm: Component<{
   };
 
   onMount(() => {
-    if (props.allowedTypes && props.allowedTypes.length === 1) {
+    if (
+      !props.statementData.length === 0 &&
+      props.allowedTypes &&
+      props.allowedTypes.length === 1
+    ) {
       onSelectStatementType(props.allowedTypes[0]);
     }
   });
@@ -66,7 +70,6 @@ const StatementForm: Component<{
   };
 
   const deleteStatement = (fieldName, index) => {
-    //console.log("del Inner statement", fieldName, index);
     if (props.statementData[fieldName].length === 1) {
       const newStatements = props.statementData[fieldName].map((item, idx) =>
         idx === index ? {} : item
@@ -188,7 +191,7 @@ const StatementForm: Component<{
                           index={index()}
                           allowedTypes={fieldDefinition.allowed_types}
                           statementData={
-                            props.statementData[fieldName][index()] || {}
+                            props.statementData[fieldName][index()]
                           }
                           setStatementData={(value, ...path) =>
                             setSubstatementValue(

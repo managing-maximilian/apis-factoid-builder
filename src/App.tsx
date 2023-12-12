@@ -22,6 +22,7 @@ import { FactoidList } from "./views/FactoidList";
 import { Plus } from "phosphor-solid";
 
 import logo from "./assets/csm_ManMax_logo_4c_c9cbcd8ef1.jpg";
+import { ExampleCreator } from "./views/ExampleCreator";
 
 const fetchExistingFactoid = async (id) => {
   console.log("fetching", id);
@@ -61,7 +62,7 @@ const App: Component = () => {
 
   return (
     <>
-      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 3: 14/11/2023</h6>
+      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 5: 12/12/2023</h6>
       <div class="pr-4 pb-10">
         <div class="mt-4 ml-4 flex flex-row items-center h-fit mb-16">
           <h1 class="uppercase text-2xl mr-2 font-semibold">
@@ -73,7 +74,12 @@ const App: Component = () => {
               Editor
             </A>
           </h1>
-          <Show when={!location.pathname.includes("create")}>
+          <Show
+            when={
+              !location.pathname.includes("create") &&
+              !location.pathname.includes("build-example")
+            }
+          >
             <A class="btn btn-accent ml-8" href={basePath + "/create"}>
               <Plus width={16} height={16} />
               Neues Factoid erstellen
@@ -88,6 +94,10 @@ const App: Component = () => {
             data={existingFactoidData}
           />
           <Route path={basePath + "/create"} component={FactoidCreate} />
+          <Route
+            path={basePath + "/build-example"}
+            component={ExampleCreator}
+          />
           <Route path={basePath + "/"} component={FactoidList} />
         </Routes>
       </div>

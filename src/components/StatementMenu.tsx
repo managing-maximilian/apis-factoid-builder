@@ -44,8 +44,6 @@ const StatementMenu: Component = (props) => {
   const hoveredEntity = documentationEntity;
   const setHoveredEntity = setDocumentationEntity;
 
-  createEffect(() => console.log(hoveredEntity()));
-
   let descriptionModal;
 
   const currentStatementTypesList = () => {

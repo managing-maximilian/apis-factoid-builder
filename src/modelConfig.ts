@@ -55,9 +55,9 @@ export const getFieldsForEntities = (modelName) => {
 }
 
 export const getRelationsToEntities = (modelName) => {
-    if (modelName === "role") {
-    console.log("getting relation to entities def for", modelName,  modelConfig[modelName].relations_to_entities)
-    }
+    //if (modelName === "debtowed") {
+    //console.log("getting relation to entities def for", modelName,  modelConfig[modelName].relations_to_entities)
+    //}
     return Object.entries(modelConfig[modelName].relations_to_entities)
 }
 

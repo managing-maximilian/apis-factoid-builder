@@ -1,6 +1,7 @@
 import { Component, Switch, Match, For } from "solid-js";
 
 const EditFieldInput: Component = (props) => {
+  const fieldIdentifier = crypto.randomUUID();
   return (
     <>
       <Switch>
@@ -16,7 +17,7 @@ const EditFieldInput: Component = (props) => {
                     <input
                       type="radio"
                       id={choiceValue}
-                      name={props.fieldName}
+                      name={props.fieldName + fieldIdentifier}
                       class="radio mr-1"
                       value={choiceValue}
                       checked={props.value === choiceValue}
@@ -37,6 +38,7 @@ const EditFieldInput: Component = (props) => {
           <textarea
             oninput={(e) => props.setValue(e.currentTarget.value)}
             class="textarea textarea-bordered w-full"
+            value={props.value}
           ></textarea>
         </Match>
         <Match when={props.fieldDefinition.field_type === "str"}>

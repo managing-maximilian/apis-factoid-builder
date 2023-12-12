@@ -35,14 +35,13 @@ export const fetchRoute = async (route, method, data) => {
   );
   if (request.status === 200 || request.status === 201) {
     const return_data = await request.json();
-    console.log(return_data);
-    return return_data
+    console.log("RETURN DATA", {return_data});
+    return return_data;
   }
   else {
     const error_data = await request.json();
     console.error("Create error:" ,error_data.message)
     toastMessage(error_data.message, true);
   }
-  
-  
+
 }

@@ -1246,6 +1246,140 @@
         ],
         "subclasses": []
     },
+    "artworkhasadditionalname": {
+        "entity_type": "Statements",
+        "entity_group": "Kunst",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "additional_name": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "additional name",
+                "help_text": "",
+                "max_length": 255
+            }
+        },
+        "relations_to_entities": {
+            "Kunstwerk": {
+                "property_class": null,
+                "allowed_types": [
+                    "artisticwork"
+                ]
+            },
+            "Kunstwerk_benannt_von": {
+                "property_class": null,
+                "allowed_types": [
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Kunstwerk hat zusätzlichen Namen",
+        "verbose_name_plural": "Kunstwerke hat zusätzliche Namen",
+        "description": "Describes the attribution of an additional name to an artwork, possibly by a Person",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "assemblyofcompositeobject": {
         "entity_type": "Statements",
         "entity_group": "Andere",
@@ -2207,7 +2341,11 @@
                     "verschreibung",
                     "groupmembership",
                     "genericrelationship",
-                    "textualperformance"
+                    "textualperformance",
+                    "debtowed",
+                    "depicitionofpersoninart",
+                    "textualcitationallusion",
+                    "artworkhasadditionalname"
                 ]
             }
         },
@@ -3217,6 +3355,160 @@
         ],
         "subclasses": []
     },
+    "debtowed": {
+        "entity_type": "Statements",
+        "entity_group": "Allgemein",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "amount": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Betrag",
+                "help_text": "",
+                "max_length": 255
+            },
+            "currency": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Währung",
+                "help_text": "",
+                "max_length": 255
+            },
+            "reason_for_debt": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Grund für die Verschuldung",
+                "help_text": "",
+                "max_length": 1000
+            }
+        },
+        "relations_to_entities": {
+            "Schuldner": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            },
+            "Gläubiger": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Schulden",
+        "verbose_name_plural": "Schulden",
+        "description": "Describes the owing of debt by one Person/Organisation to another Person/Organisation",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "decorationofarmour": {
         "entity_type": "Statements",
         "entity_group": "Harnische/Waffen",
@@ -3324,33 +3616,6 @@
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Produkt": {
-                "property_class": null,
-                "allowed_types": [
-                    "conceptualobject",
-                    "physicalobject",
-                    "artisticwork",
-                    "compositeconceptualobject",
-                    "compositephysicalobject",
-                    "fictionalperson",
-                    "image",
-                    "musicwork",
-                    "textualwork",
-                    "compositetextualwork",
-                    "dedicatorytext",
-                    "manuscript",
-                    "poem",
-                    "preface",
-                    "printedwork",
-                    "woodcut",
-                    "book",
-                    "leaflet",
-                    "arms",
-                    "armour",
-                    "armourpart",
-                    "fictionalplace"
                 ]
             },
             "verziertes_Objekt": {
@@ -3615,6 +3880,144 @@
         "parent_classes": [
             "conceptualobject",
             "textualwork"
+        ],
+        "subclasses": []
+    },
+    "depicitionofpersoninart": {
+        "entity_type": "Statements",
+        "entity_group": "Kunst",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Kunstwerk": {
+                "property_class": null,
+                "allowed_types": [
+                    "artisticwork"
+                ]
+            },
+            "dargestellte_Person": {
+                "property_class": null,
+                "allowed_types": [
+                    "person"
+                ]
+            },
+            "Person_dargestellt_als": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "fictionalperson"
+                ]
+            },
+            "Ort_an_dem_die_Person_dargestellt_ist": {
+                "property_class": null,
+                "allowed_types": [
+                    "place",
+                    "fictionalplace"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Personendarstellung in Kunst",
+        "verbose_name_plural": "Personendarstellungen in Kunst",
+        "description": "Describes the representation of a Person in an artistic work (optionally, the Person can be depicted as a Fictional Person, e.g. 'Maximilian\n     is depicted as Apollo')",
+        "parent_classes": [
+            "genericstatement"
         ],
         "subclasses": []
     },
@@ -5024,7 +5427,11 @@
             "order",
             "musicperformance",
             "verschreibung",
-            "genericrelationship"
+            "debtowed",
+            "genericrelationship",
+            "textualcitationallusion",
+            "depicitionofpersoninart",
+            "artworkhasadditionalname"
         ]
     },
     "giftgiving": {
@@ -6428,7 +6835,7 @@
             }
         },
         "relations_to_entities": {
-            "genammte_Person": {
+            "genannte_Person": {
                 "property_class": null,
                 "allowed_types": [
                     "person"
@@ -7726,6 +8133,7 @@
             "Aufführende": {
                 "property_class": null,
                 "allowed_types": [
+                    "groupofpersons",
                     "organisation",
                     "person",
                     "foundation"
@@ -8390,33 +8798,6 @@
                     "foundation"
                 ]
             },
-            "Produkt": {
-                "property_class": null,
-                "allowed_types": [
-                    "conceptualobject",
-                    "physicalobject",
-                    "artisticwork",
-                    "compositeconceptualobject",
-                    "compositephysicalobject",
-                    "fictionalperson",
-                    "image",
-                    "musicwork",
-                    "textualwork",
-                    "compositetextualwork",
-                    "dedicatorytext",
-                    "manuscript",
-                    "poem",
-                    "preface",
-                    "printedwork",
-                    "woodcut",
-                    "book",
-                    "leaflet",
-                    "arms",
-                    "armour",
-                    "armourpart",
-                    "fictionalplace"
-                ]
-            },
             "betreffender_Text": {
                 "property_class": null,
                 "allowed_types": [
@@ -8663,33 +9044,6 @@
                     "foundation"
                 ]
             },
-            "Produkt": {
-                "property_class": null,
-                "allowed_types": [
-                    "conceptualobject",
-                    "physicalobject",
-                    "artisticwork",
-                    "compositeconceptualobject",
-                    "compositephysicalobject",
-                    "fictionalperson",
-                    "image",
-                    "musicwork",
-                    "textualwork",
-                    "compositetextualwork",
-                    "dedicatorytext",
-                    "manuscript",
-                    "poem",
-                    "preface",
-                    "printedwork",
-                    "woodcut",
-                    "book",
-                    "leaflet",
-                    "arms",
-                    "armour",
-                    "armourpart",
-                    "fictionalplace"
-                ]
-            },
             "gedrucktes_Werk": {
                 "property_class": null,
                 "allowed_types": [
@@ -8825,33 +9179,6 @@
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Produkt": {
-                "property_class": null,
-                "allowed_types": [
-                    "conceptualobject",
-                    "physicalobject",
-                    "artisticwork",
-                    "compositeconceptualobject",
-                    "compositephysicalobject",
-                    "fictionalperson",
-                    "image",
-                    "musicwork",
-                    "textualwork",
-                    "compositetextualwork",
-                    "dedicatorytext",
-                    "manuscript",
-                    "poem",
-                    "preface",
-                    "printedwork",
-                    "woodcut",
-                    "book",
-                    "leaflet",
-                    "arms",
-                    "armour",
-                    "armourpart",
-                    "fictionalplace"
                 ]
             },
             "betreffender_Text": {
@@ -9129,33 +9456,6 @@
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Produkt": {
-                "property_class": null,
-                "allowed_types": [
-                    "conceptualobject",
-                    "physicalobject",
-                    "artisticwork",
-                    "compositeconceptualobject",
-                    "compositephysicalobject",
-                    "fictionalperson",
-                    "image",
-                    "musicwork",
-                    "textualwork",
-                    "compositetextualwork",
-                    "dedicatorytext",
-                    "manuscript",
-                    "poem",
-                    "preface",
-                    "printedwork",
-                    "woodcut",
-                    "book",
-                    "leaflet",
-                    "arms",
-                    "armour",
-                    "armourpart",
-                    "fictionalplace"
                 ]
             },
             "repariertes_Objekt": {
@@ -9652,33 +9952,6 @@
                     "foundation"
                 ]
             },
-            "Produkt": {
-                "property_class": null,
-                "allowed_types": [
-                    "conceptualobject",
-                    "physicalobject",
-                    "artisticwork",
-                    "compositeconceptualobject",
-                    "compositephysicalobject",
-                    "fictionalperson",
-                    "image",
-                    "musicwork",
-                    "textualwork",
-                    "compositetextualwork",
-                    "dedicatorytext",
-                    "manuscript",
-                    "poem",
-                    "preface",
-                    "printedwork",
-                    "woodcut",
-                    "book",
-                    "leaflet",
-                    "arms",
-                    "armour",
-                    "armourpart",
-                    "fictionalplace"
-                ]
-            },
             "betreffender_Text": {
                 "property_class": null,
                 "allowed_types": [
@@ -9977,6 +10250,277 @@
         "parent_classes": [],
         "subclasses": []
     },
+    "taxesandincome": {
+        "entity_type": "Entities",
+        "entity_group": "Allgemein",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "value": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "Betrag",
+                "help_text": "",
+                "max_length": 255
+            },
+            "currency": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "Währung",
+                "help_text": "",
+                "max_length": 255
+            }
+        },
+        "relations_to_entities": {
+            "aus_dem_Ort": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Steuern und Einnahmen",
+        "verbose_name_plural": "Steuern und Einnahmen",
+        "description": "The taxes/income from a place",
+        "parent_classes": [],
+        "subclasses": []
+    },
+    "textualcitationallusion": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "part_of_alluding_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Part of citing text",
+                "help_text": "",
+                "max_length": 500
+            },
+            "part_of_alluded_to_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Part of cited text",
+                "help_text": "",
+                "max_length": 500
+            }
+        },
+        "relations_to_entities": {
+            "Zitat_oder_Anspielung_auf_Text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface"
+                ]
+            },
+            "zitierter_oder_referenzierter_Text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Textzitat/Textanspielung",
+        "verbose_name_plural": "Textzitaten/Textanspielungen",
+        "description": "Describes an allusion in one text to another text. The Source (Quelle) of the Factoid containing this statement may be the citing/alluding\n    text itself (in which case, it needs to be added to Zotero) or a different source ('Source X suggests Text A contains an allusion to Text B')",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "textualcreationact": {
         "entity_type": "Statements",
         "entity_group": "Text",
@@ -10086,37 +10630,19 @@
                     "foundation"
                 ]
             },
-            "Produkt": {
-                "property_class": null,
-                "allowed_types": [
-                    "conceptualobject",
-                    "physicalobject",
-                    "artisticwork",
-                    "compositeconceptualobject",
-                    "compositephysicalobject",
-                    "fictionalperson",
-                    "image",
-                    "musicwork",
-                    "textualwork",
-                    "compositetextualwork",
-                    "dedicatorytext",
-                    "manuscript",
-                    "poem",
-                    "preface",
-                    "printedwork",
-                    "woodcut",
-                    "book",
-                    "leaflet",
-                    "arms",
-                    "armour",
-                    "armourpart",
-                    "fictionalplace"
-                ]
-            },
             "Ort_der_Handlung": {
                 "property_class": null,
                 "allowed_types": [
                     "place"
+                ]
+            },
+            "erstellter_Text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface"
                 ]
             }
         },
@@ -10242,6 +10768,7 @@
             "Aufführende": {
                 "property_class": null,
                 "allowed_types": [
+                    "groupofpersons",
                     "organisation",
                     "person",
                     "foundation"
@@ -10826,7 +11353,7 @@
     },
     "utilisationinevent": {
         "entity_type": "Statements",
-        "entity_group": "Allgemein",
+        "entity_group": "Harnische/Waffen",
         "zotero_reference": false,
         "fields": {
             "id": {
@@ -10942,8 +11469,8 @@
         },
         "relations_to_statements": {},
         "model_class": null,
-        "verbose_name": "Verwendung",
-        "verbose_name_plural": "Verwendungen",
+        "verbose_name": "Verwendung von Harnisch/Waffe",
+        "verbose_name_plural": "Verwendungen von Harnischen/Waffen",
         "description": "Describes the utilisation of any object in an event",
         "parent_classes": [
             "genericstatement"
@@ -11050,12 +11577,56 @@
                 "help_text": ""
             }
         },
-        "relations_to_entities": {},
-        "relations_to_statements": {},
+        "relations_to_entities": {
+            "Aussteller": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            },
+            "Empfänger": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            },
+            "Verschreibungsobjekt": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "physicalobject",
+                    "place",
+                    "artisticwork",
+                    "compositephysicalobject",
+                    "manuscript",
+                    "printedwork",
+                    "book",
+                    "leaflet",
+                    "arms",
+                    "armour",
+                    "armourpart",
+                    "taxesandincome"
+                ]
+            }
+        },
+        "relations_to_statements": {
+            "Grund_für_die_Verschreibung": {
+                "property_class": null,
+                "allowed_types": [
+                    "debtowed"
+                ]
+            }
+        },
         "model_class": null,
         "verbose_name": "Verschreibung",
         "verbose_name_plural": "Verschreibungen",
-        "description": "Verschreibung(id, name, self_contenttype, rootobject_ptr, review, start_date, start_start_date, start_end_date, end_date, end_start_date, end_end_date, start_date_written, end_date_written, status, source, references, notes, published, tempentityclass_ptr, created_by, created_when, modified_by, modified_when, internal_notes, schuh_index_id, alternative_schuh_ids, head_statement, genericstatement_ptr)",
+        "description": "Describes the giving of a Verschreibungsobjekt (income or taxes, possession of a place, person, object) to a Person for a period of time",
         "parent_classes": [
             "genericstatement"
         ],

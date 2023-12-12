@@ -22,7 +22,7 @@ const FactoidForm: Component = (props) => {
 
   const setData = (value, ...path) => {
     setFormData(...path, value);
-    console.log("FormData", formData);
+    //console.log("FormData", formData);
     //("SETTING DATA", unwrap(formData));
   };
 

@@ -12,9 +12,8 @@ const FactoidEdit = () => {
   const [saveInProgress, setSaveInProgress] = createSignal(false);
 
   createEffect(() => {
-    console.log("loadedData", loadedData());
     setFormData(loadedData());
-    console.log("formData", unwrap(formData));
+    //console.log("formData", unwrap(formData));
   });
 
   const submitData = async () => {
@@ -34,6 +33,12 @@ const FactoidEdit = () => {
 
   return (
     <Show when={Object.keys(formData).length}>
+      <a
+        class="btn btn-primary btn-sm ml-3 mb-2 relative -top-6"
+        href={`/apis/entities/entity/factoid/${formData.id}/detail/`}
+      >
+        View in default APIS
+      </a>
       <FactoidForm
         formData={formData}
         setFormData={setFormData}
