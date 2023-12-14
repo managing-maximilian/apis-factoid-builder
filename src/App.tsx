@@ -23,10 +23,17 @@ import { Plus } from "phosphor-solid";
 
 import logo from "./assets/csm_ManMax_logo_4c_c9cbcd8ef1.jpg";
 import { ExampleCreator } from "./views/ExampleCreator";
+import { Leaderboard } from "./views/Leaderboard";
 
 const fetchExistingFactoid = async (id) => {
   console.log("fetching", id);
   const data = await fetchRoute(`manmax/factoids/${id}`, "get", null);
+  return data;
+};
+
+const fetchLeaderboardData = async () => {
+  console.log("fetching leaderboard");
+  const data = await fetchRoute(`manmax/leaderboard/`, "get", null);
   return data;
 };
 
@@ -38,6 +45,12 @@ const existingFactoidData = ({ params, location, navigate, data }) => {
   //existingFactoid["source"] = {id: existingFactoid["id"], text: }
   return existingFactoid;
 };
+
+const leaderboardData = ({ params, location, navigate, data }) => {
+  const [leaderboardData] = createResource(fetchLeaderboardData);
+  return leaderboardData;
+};
+
 export const [documentationEntity, setDocumentationEntity] = createSignal("");
 const [showToast, setShowToast] = createSignal(false);
 const [toastContent, setToastContent] = createSignal("");
@@ -62,7 +75,8 @@ const App: Component = () => {
 
   return (
     <>
-      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 5: 12/12/2023</h6>
+      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 5: 12/12/2023 </h6>
+
       <div class="pr-4 pb-10">
         <div class="mt-4 ml-4 flex flex-row items-center h-fit mb-16">
           <h1 class="uppercase text-2xl mr-2 font-semibold">
@@ -97,6 +111,11 @@ const App: Component = () => {
           <Route
             path={basePath + "/build-example"}
             component={ExampleCreator}
+          />
+          <Route
+            path={basePath + "/leaderboard"}
+            component={Leaderboard}
+            data={leaderboardData}
           />
           <Route path={basePath + "/"} component={FactoidList} />
         </Routes>
