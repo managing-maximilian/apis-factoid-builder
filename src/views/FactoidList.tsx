@@ -1,89 +1,149 @@
-import { Component, For, createSignal, Switch, Match, Show } from "solid-js";
+import {
+  Component,
+  For,
+  createSignal,
+  Switch,
+  Match,
+  Show,
+  createEffect,
+  onMount,
+} from "solid-js";
 import { fetchRoute } from "../utils/fetchRoute";
 import { A } from "@solidjs/router";
 import { basePath } from "../utils/basePath";
 import { Flag } from "phosphor-solid";
+import { useSearchParams } from "@solidjs/router";
+import { useRouteData, useIsRouting } from "@solidjs/router";
+
+type FactoidListType = {
+  created_by: string;
+  created_when: string;
+  id: 74534;
+  modified_by: string;
+  modified_when: string;
+  name: string;
+  problem_flagged: boolean;
+  reviewed: boolean;
+};
 
 const FactoidList: Component = () => {
-  const [searchText, setSearchText] = createSignal("");
-  const [factoidList, setFactoidList] = createSignal([]);
-  const [searchInProgress, setSearchInProgress] = createSignal(false);
-  const [currentUserFactoids, setCurrentUserFactoids] = createSignal(true);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  function debounce(func, timeout = 300) {
-    let timer;
-    return (...args) => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        func.apply(this, args);
-      }, timeout);
-    };
-  }
-
-  const fetchAndSetFactoids = debounce(async () => {
-    if (searchText().length > 0) {
-      let route = `manmax/factoids?q=${searchText()}`;
-      if (currentUserFactoids()) {
-        route += `&currentUser=true`;
-      }
-      const data = await fetchRoute(route);
-      if (data) {
-        setFactoidList(data);
-      }
-    }
-    setSearchInProgress(false);
-  });
+  const routeData = useRouteData();
 
   const onChangeSearchText = (text) => {
-    setSearchInProgress(true);
-    setSearchText(text);
-    if (searchText().length > 0) {
-      fetchAndSetFactoids();
-    }
+    setSearchParams({ q: text });
   };
+
+  const [userList, setUserList] = createSignal([]);
+
+  onMount(async () => {
+    const data = await fetchRoute(`manmax/users/`, "get", null);
+    setUserList(data);
+  });
 
   return (
     <>
       <div class="px-4">
-        <input
-          type="checkbox"
-          checked={currentUserFactoids()}
-          class="checkbox"
-          oninput={(e) => {
-            setCurrentUserFactoids(!currentUserFactoids());
-            fetchAndSetFactoids();
-          }}
-        />{" "}
-        Show only my Factoids
+        <div class="flex items-center pb-4">
+          <input
+            type="checkbox"
+            checked={searchParams.currentUser === "true"}
+            class="checkbox mr-2"
+            oninput={(e) => {
+              setSearchParams({
+                currentUser: e.target.checked || null,
+                user: e.target.checked ? null : searchParams.user,
+              });
+            }}
+          />{" "}
+          Show only my Factoids
+          <fieldset
+            class="flex items-center ml-12 mr-24"
+            onchange={(e) =>
+              setSearchParams({
+                status: e.target.id !== "showAll" ? e.target.id : null,
+              })
+            }
+          >
+            <input
+              id="showAll"
+              type="radio"
+              name="to_show"
+              class="radio mr-2 ml-4"
+              checked={!searchParams.status}
+            />
+            <label for="showAll">All</label>
+            <input
+              id="unchecked"
+              type="radio"
+              name="to_show"
+              class="radio mr-2 ml-4"
+              checked={searchParams.status === "unchecked"}
+            />
+            <label for="unchecked">Unverified Factoids</label>
+            <input
+              id="checked"
+              type="radio"
+              name="to_show"
+              class="radio mr-2 ml-4"
+              checked={searchParams.status === "checked"}
+            />
+            <label for="checked">Verified Factoids</label>
+            <input
+              id="error"
+              type="radio"
+              name="to_show"
+              class="radio mr-2 ml-4"
+              checked={searchParams.status === "error"}
+            />
+            <label for="error">Factoids with Errors</label>
+          </fieldset>
+          Filter by user
+          <select
+            class="select w-full max-w-xs select-bordered ml-2"
+            onchange={(e) => {
+              const value = e.target.selectedOptions[0].textContent;
+              if (value === "All") {
+                setSearchParams({
+                  currentUser: searchParams.currentUser,
+                  user: null,
+                });
+              } else {
+                setSearchParams({ user: value, currentUser: null });
+              }
+            }}
+          >
+            <option selected={!searchParams.user}>All</option>
+            <For each={userList()}>
+              {(username) => (
+                <option selected={searchParams.user == username}>
+                  {username}
+                </option>
+              )}
+            </For>
+          </select>
+        </div>
         <input
           oninput={(e) => {
             onChangeSearchText(e.currentTarget.value);
           }}
           type="text"
-          class="input input-bordered w-full join-item"
-          value={searchText()}
+          class="input input-bordered w-full join-item mb-4"
+          value={searchParams.q || ""}
           placeholder="Type to search existing Factoids..."
         />
         <div>
           <Switch>
-            <Match
-              when={
-                !searchInProgress() &&
-                searchText().length > 0 &&
-                factoidList().length === 0
-              }
-            >
-              <div>No results found for search "{searchText()}"</div>
-            </Match>
-            <Match when={!searchInProgress() && factoidList().length > 0}>
+            <Match when={routeData() && routeData().length > 0}>
               <ul>
-                <For each={factoidList()}>
+                <For each={routeData()}>
                   {(factoid) => (
                     <A
                       href={`${basePath}/edit/${factoid.id}`}
                       class="grid grid-cols-12 bg-primary hover:bg-primary-focus text-primary-content p-2 mt-2 rounded-md cursor-pointer"
                     >
-                      <div class="col-span-7">{factoid.name}</div>
+                      <div class="col-span-6 text-sm">{factoid.name}</div>
                       <Switch
                         fallback={
                           <div class="col-span-1">
@@ -107,17 +167,26 @@ const FactoidList: Component = () => {
                         </Match>
                       </Switch>
 
-                      <div class="col-span-2  ">
-                        <span class="text-sm uppercase font-semibold mr-1">
-                          Created by:
-                        </span>{" "}
-                        {factoid.created_by || "?"}
-                      </div>
-                      <div class="col-span-2  ">
-                        <span class="text-sm uppercase font-semibold mr-1">
-                          Created when:
-                        </span>{" "}
-                        {factoid.created_when.substring(0, 10) || "?"}
+                      <div class="col-span-4 grid grid-cols-10 ">
+                        <div class="text-xs col-span-3 flex items-center">
+                          <span class="uppercase font-semibold mr-2">
+                            Created:
+                          </span>
+                          {factoid.created_by || "?"}
+                        </div>
+                        <div class="text-xs col-span-1 flex items-center">
+                          {factoid.created_when.substring(0, 10) || "?"}
+                        </div>
+                        <div class="col-span-2" />
+                        <div class="text-xs col-span-3 flex items-center">
+                          <span class="uppercase font-semibold mr-2">
+                            Modified:
+                          </span>
+                          {factoid.modified_by || "?"}
+                        </div>
+                        <div class="text-xs col-span-1 flex items-center">
+                          {factoid.modified_when.substring(0, 10) || "?"}
+                        </div>
                       </div>
                     </A>
                   )}

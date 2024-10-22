@@ -89,7 +89,7 @@ const EditFieldInput: Component = (props) => {
                   <>
                     <input
                       type="radio"
-                      id={choiceValue + fieldIdentifier}
+                      id={choiceValue + "certainty" + fieldIdentifier}
                       name={props.fieldName + "certainty" + fieldIdentifier}
                       class="radio mr-1 h-4 w-4"
                       value={choiceValue}
@@ -97,7 +97,7 @@ const EditFieldInput: Component = (props) => {
                     />
                     <label
                       class="mr-4 text-xs"
-                      for={props.fieldName + "certainty" + fieldIdentifier}
+                      for={choiceValue + "certainty" + fieldIdentifier}
                     >
                       {choiceLabel}
                     </label>

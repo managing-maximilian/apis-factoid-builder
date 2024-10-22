@@ -572,13 +572,16 @@ const EditRelationToEntityInput: Component = (props) => {
                   <>
                     <input
                       type="radio"
-                      id={choiceValue}
-                      name={props.fieldName + fieldIdentifier}
+                      id={choiceValue + "certainty" + fieldIdentifier}
+                      name={props.fieldName + "certainty" + fieldIdentifier}
                       class="radio mr-1 h-4 w-4"
                       value={choiceValue}
                       checked={props.certaintyValues.certainty == choiceValue}
                     />
-                    <label class="mr-4 text-xs" for={choiceValue}>
+                    <label
+                      class="mr-4 text-xs"
+                      for={choiceValue + "certainty" + fieldIdentifier}
+                    >
                       {choiceLabel}
                     </label>
                   </>

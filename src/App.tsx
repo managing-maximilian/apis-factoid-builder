@@ -46,6 +46,19 @@ const existingFactoidData = ({ params, location, navigate, data }) => {
   return existingFactoid;
 };
 
+const fetchFactoidList = async (search) => {
+  let route = `manmax/factoids/${search}`;
+  console.log(route);
+
+  const data = await fetchRoute(route, "get", null);
+  return data;
+};
+
+const factoidListData = ({ params, location, navigate, data }) => {
+  const [factoidList] = createResource(() => location.search, fetchFactoidList);
+  return factoidList;
+};
+
 const leaderboardData = ({ params, location, navigate, data }) => {
   const [leaderboardData] = createResource(fetchLeaderboardData);
   return leaderboardData;
@@ -117,7 +130,11 @@ const App: Component = () => {
             component={Leaderboard}
             data={leaderboardData}
           />
-          <Route path={basePath + "/"} component={FactoidList} />
+          <Route
+            path={basePath + "/"}
+            component={FactoidList}
+            data={factoidListData}
+          />
         </Routes>
       </div>
       <Show when={showToast()}>
