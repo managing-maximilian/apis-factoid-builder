@@ -66,11 +66,33 @@ export const getRelationsToStatements = (modelName) => {
     return Object.entries(modelConfig[modelName].relations_to_statements)
 }
 
+const noCertaintyFieldNames = new Set([
+    "id",
+    "name",
+    "internal_notes",
+    "start_date",
+    "start_start_date",
+    "end_start_date",
+    "end_date",
+    "start_end_date",
+    "end_end_date",
+    "notes",
+    "head_statement",
+    "certainty_values",
+  ]);
 
+export const buildCertaintyValues = (modelName) => {
+    const field_names = [...Object.keys(modelConfig[modelName].fields).filter(fieldName => !noCertaintyFieldNames.has(fieldName)), ...Object.keys(modelConfig[modelName].relations_to_entities)]
+    const cv = field_names.map(field_name => [field_name, {"certainty": 4, "notes": ""}]);
+    
+    return Object.fromEntries(cv)
+}
 
 export const getBlankModel = (modelName) => {
     //console.log(modelName, "get blank model")
-    return Object.fromEntries([...getFields(modelName).map(([fieldName, fieldDefinition]) => [fieldName, null]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []]), ...getRelationsToStatements(modelName).map(([relName, relDefinition]) => [relName, [{}]])])
+    const blankModel = Object.fromEntries([...getFields(modelName).map(([fieldName, fieldDefinition]) => [fieldName, null]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []]), ...getRelationsToStatements(modelName).map(([relName, relDefinition]) => [relName, [{}]])])
+    blankModel["certainty_values"] = buildCertaintyValues(modelName)
+    return blankModel
 }
 
 export const getBlankEntityModel = (modelName) => {

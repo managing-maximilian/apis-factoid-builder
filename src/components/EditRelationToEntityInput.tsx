@@ -213,7 +213,7 @@ const EditRelationToEntityInput: Component = (props) => {
   };
 
   //createEffect(() => console.log("from ertoei", props.currentSource));
-
+  const fieldIdentifier = crypto.randomUUID();
   return (
     <>
       <dialog ref={modalDialog} class="modal">
@@ -445,12 +445,12 @@ const EditRelationToEntityInput: Component = (props) => {
         <ul>
           <For each={props.value}>
             {(item, index) => (
-              <li>
-                <div class="join mb-2">
-                  <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs">
+              <li class="">
+                <div class="join mb-2 w-full max-w-full relative">
+                  <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
                     {modelConfig[item.__object_type__].verbose_name}
                   </div>
-                  <div class="join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary">
+                  <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit">
                     {item.label}
                   </div>
                   <button
@@ -508,7 +508,7 @@ const EditRelationToEntityInput: Component = (props) => {
                         {modelConfig[option.__object_type__].verbose_name}
                       </span>
                       <span
-                        class="join-item max-w-fit p-3 text-xs text-primary-content"
+                        class="join-item max-w-fit p-3 text-xs text-primary-content overflow-hidden"
                         classList={{
                           "bg-primary-focus": index() === focusedItem(),
                           "bg-primary": index() !== focusedItem(),
@@ -520,11 +520,11 @@ const EditRelationToEntityInput: Component = (props) => {
                   </Match>
                   <Match when={index() !== focusedItem()}>
                     <li
-                      class="block join rounded-md mb-5 cursor-pointer"
+                      class="block join rounded-md mb-5 cursor-pointer "
                       onclick={() => onSelectOption(option)}
                     >
                       <span
-                        class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold"
+                        class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold text-ellipsis"
                         classList={{
                           "bg-accent-focus": index() === focusedItem(),
                           "bg-accent": index() !== focusedItem(),
@@ -533,7 +533,7 @@ const EditRelationToEntityInput: Component = (props) => {
                         {modelConfig[option.__object_type__].verbose_name}
                       </span>
                       <span
-                        class="join-item max-w-full p-3 text-xs text-primary-content"
+                        class="join-item max-w-full p-3 text-xs text-primary-content overflow-hidden text-ellipsis"
                         classList={{
                           "bg-primary-focus": index() === focusedItem(),
                           "bg-primary": index() !== focusedItem(),
@@ -549,6 +549,54 @@ const EditRelationToEntityInput: Component = (props) => {
           </ul>
         </Show>
       </div>
+      <Show when={true}>
+        <div class="col-span-full flex items-center mt-4 text-slate-500 bg-slate-100 rounded-md p-1 px-3">
+          <span class="uppercase text-xs font-semibold mr-8">Certainty</span>
+
+          <fieldset
+            onchange={(e) =>
+              props.setCertaintyValues("certainty", e.target.value)
+            }
+            class="flex items-center  p-1 pl-3 justify-center mr-8"
+          >
+            <For
+              each={Object.entries({
+                4: "Certain",
+                3: "Very Likely",
+                2: "Possible",
+                1: "Not Likely",
+              }).reverse()}
+            >
+              {([choiceValue, choiceLabel]) =>
+                choiceValue.length > 0 && (
+                  <>
+                    <input
+                      type="radio"
+                      id={choiceValue}
+                      name={props.fieldName + fieldIdentifier}
+                      class="radio mr-1 h-4 w-4"
+                      value={choiceValue}
+                      checked={props.certaintyValues.certainty == choiceValue}
+                    />
+                    <label class="mr-4 text-xs" for={choiceValue}>
+                      {choiceLabel}
+                    </label>
+                  </>
+                )
+              }
+            </For>
+          </fieldset>
+          <span class="uppercase text-xs font-semibold mr-3">Notes</span>
+          <input
+            oninput={(e) =>
+              props.setCertaintyValues("notes", e.currentTarget.value)
+            }
+            type="text"
+            class="input input-bordered w-full h-6 px-2 text-xs"
+            value={props.certaintyValues?.notes || ""}
+          />
+        </div>
+      </Show>
     </>
   );
 };

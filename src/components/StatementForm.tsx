@@ -69,6 +69,10 @@ const StatementForm: Component<{
     props.setStatementData(value, fieldName, index, ...path);
   };
 
+  const setCertaintyValues = (fieldName, certaintyPart, value) => {
+    props.setStatementData(value, "certainty_values", fieldName, certaintyPart);
+  };
+
   const deleteStatement = (fieldName, index) => {
     if (props.statementData[fieldName].length === 1) {
       const newStatements = props.statementData[fieldName].map((item, idx) =>
@@ -136,16 +140,23 @@ const StatementForm: Component<{
         <div class="grid grid-cols-12 p-3">
           <For each={getFields(props.statementData.__object_type__)}>
             {([fieldName, fieldDefinition]) => (
-              <>
+              <Show when={fieldName !== "certainty_values"}>
                 <EditFieldRow
                   type="field"
                   fieldName={fieldName}
                   fieldDefinition={fieldDefinition}
                   setValue={(value) => onSetFieldValue(fieldName, value)}
                   value={props.statementData[fieldName]}
+                  certaintyValues={
+                    props.statementData["certainty_values"][fieldName]
+                  }
+                  setCertaintyValues={(
+                    certaintyPart: "certainty_score" | "certainty_notes",
+                    value
+                  ) => setCertaintyValues(fieldName, certaintyPart, value)}
                 />
                 <div class=" border-b mt-3 mb-4 col-span-12" />
-              </>
+              </Show>
             )}
           </For>
           <div class=" border-b mt-3 mb-4 col-span-12" />
@@ -162,6 +173,13 @@ const StatementForm: Component<{
                   setValue={(value) => onSetRelationValue(fieldName, value)}
                   value={props.statementData[fieldName]}
                   currentSource={props.currentSource}
+                  certaintyValues={
+                    props.statementData["certainty_values"][fieldName]
+                  }
+                  setCertaintyValues={(
+                    certaintyPart: "certainty_score" | "certainty_notes",
+                    value
+                  ) => setCertaintyValues(fieldName, certaintyPart, value)}
                 />
                 <div class=" border-b mt-3 mb-4 col-span-12" />
               </>

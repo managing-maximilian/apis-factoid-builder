@@ -33,17 +33,38 @@ const FactoidEdit = () => {
 
   return (
     <Show when={Object.keys(formData).length}>
-      <a
-        class="btn btn-primary btn-sm ml-3 mb-2 relative -top-6"
-        href={`/apis/entities/entity/factoid/${formData.id}/detail/`}
-      >
-        View in default APIS
-      </a>
+      <div class="mx-6 mb-16 flex justify-between items-center">
+        <a
+          class="btn btn-primary btn-sm  flex items-center"
+          href={`/apis/entities/entity/factoid/${formData.id}/detail/`}
+        >
+          View in default APIS
+        </a>
+
+        <div>
+          <span class="uppercase font-semibold">Created by:</span>{" "}
+          {formData.created_by}
+        </div>
+        <div>
+          <span class="uppercase font-semibold">Created when:</span>{" "}
+          {formData.created_when.substring(0, 10)}
+        </div>
+        <div>
+          <span class="uppercase font-semibold">Last modified by:</span>{" "}
+          {formData.modified_by}
+        </div>
+        <div>
+          <span class="uppercase font-semibold">Last modified when:</span>{" "}
+          {formData.modified_when.substring(0, 10)}
+        </div>
+      </div>
+
       <FactoidForm
         formData={formData}
         setFormData={setFormData}
         submitData={submitData}
         disableSave={saveInProgress()}
+        editing={true}
       />
     </Show>
   );

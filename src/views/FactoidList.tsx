@@ -1,7 +1,8 @@
-import { Component, For, createSignal, Switch, Match } from "solid-js";
+import { Component, For, createSignal, Switch, Match, Show } from "solid-js";
 import { fetchRoute } from "../utils/fetchRoute";
 import { A } from "@solidjs/router";
 import { basePath } from "../utils/basePath";
+import { Flag } from "phosphor-solid";
 
 const FactoidList: Component = () => {
   const [searchText, setSearchText] = createSignal("");
@@ -82,7 +83,30 @@ const FactoidList: Component = () => {
                       href={`${basePath}/edit/${factoid.id}`}
                       class="grid grid-cols-12 bg-primary hover:bg-primary-focus text-primary-content p-2 mt-2 rounded-md cursor-pointer"
                     >
-                      <div class="col-span-8">{factoid.name}</div>
+                      <div class="col-span-7">{factoid.name}</div>
+                      <Switch
+                        fallback={
+                          <div class="col-span-1">
+                            <Flag color="black" weight="fill" size="24" />
+                          </div>
+                        }
+                      >
+                        <Match
+                          when={factoid.reviewed && !factoid.problem_flagged}
+                        >
+                          <div class="col-span-1">
+                            <Flag color="green" weight="fill" size="24" />
+                          </div>
+                        </Match>
+                        <Match
+                          when={factoid.reviewed && factoid.problem_flagged}
+                        >
+                          <div class="col-span-1">
+                            <Flag color="red" weight="fill" size="24" />
+                          </div>
+                        </Match>
+                      </Switch>
+
                       <div class="col-span-2  ">
                         <span class="text-sm uppercase font-semibold mr-1">
                           Created by:

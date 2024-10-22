@@ -97,6 +97,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -224,6 +231,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -470,9 +484,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -491,12 +518,6 @@
                 "property_class": null,
                 "allowed_types": [
                     "armour"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -611,9 +632,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -627,12 +661,6 @@
                 "allowed_types": [
                     "armour",
                     "armourpart"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -1189,9 +1217,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -1224,13 +1265,8 @@
                     "arms",
                     "armour",
                     "armourpart",
-                    "fictionalplace"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
+                    "fictionalplace",
+                    "rightstoplace"
                 ]
             }
         },
@@ -1343,6 +1379,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             },
             "additional_name": {
@@ -1478,9 +1521,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -1500,12 +1556,6 @@
                     "book",
                     "leaflet",
                     "armour"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -1621,6 +1671,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -1656,7 +1713,7 @@
         "model_class": null,
         "verbose_name": "Amtseinsetzung",
         "verbose_name_plural": "Amtseinsetzungen",
-        "description": "Describes the assignment of a Role to a Person (assignee), by an Person (assigner). \n    \n    A role can be any identifiable Role in any kind of Organisation; it is not limited to official roles/offices",
+        "description": "Describes the assignment of a Role to a Person (assignee), by an Person (assigner).\n\n    A role can be any identifiable Role in any kind of Organisation; it is not limited to official roles/offices\n    ",
         "parent_classes": [
             "genericstatement"
         ],
@@ -1760,9 +1817,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -1778,12 +1848,6 @@
                     "dedicatorytext",
                     "poem",
                     "preface"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -2001,6 +2065,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -2233,6 +2304,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
             "method": {
                 "field_type": "str",
                 "blank": true,
@@ -2292,60 +2370,62 @@
             "Betreff": {
                 "property_class": null,
                 "allowed_types": [
-                    "genericstatement",
-                    "activity",
-                    "assignmenttorole",
+                    "textualperformance",
+                    "creationcommission",
                     "birth",
-                    "death",
-                    "dedication",
-                    "election",
-                    "familialrelation",
+                    "preparationofconceptualtext",
+                    "dispute",
+                    "redacting",
+                    "performanceofwork",
+                    "utilisationinevent",
+                    "genericrelationship",
+                    "artworkhasadditionalname",
+                    "authoring",
+                    "printing",
+                    "secretarialact",
+                    "textualcreationact",
                     "gendering",
                     "musicperformance",
                     "naming",
-                    "order",
-                    "organisationlocation",
-                    "payment",
-                    "removalfromrole",
-                    "roleoccupation",
-                    "creationact",
-                    "creationcommission",
-                    "marriagebeginning",
-                    "marriageend",
-                    "ownershiptransfer",
-                    "parentalrelation",
-                    "performanceoftask",
-                    "performanceofwork",
-                    "siblingrelation",
-                    "armourcreationact",
-                    "artworkcreationact",
-                    "assemblyofcompositeobject",
                     "creationoforganisation",
-                    "textualcreationact",
                     "armourassemblyact",
-                    "authoring",
-                    "preparationofconceptualtext",
-                    "printing",
-                    "redacting",
-                    "secretarialact",
-                    "communicateswith",
-                    "participationinevent",
-                    "utilisationinevent",
-                    "giftgiving",
-                    "transportationofobject",
+                    "assemblyofcompositeobject",
                     "decorationofarmour",
                     "repairofarmour",
-                    "transportationofarmour",
-                    "acceptanceoforder",
-                    "familymembership",
+                    "armourcreationact",
+                    "artworkcreationact",
+                    "creationact",
                     "verschreibung",
+                    "communicateswith",
+                    "giftgiving",
+                    "ownershiptransfer",
+                    "performanceoftask",
+                    "activity",
+                    "participationinevent",
+                    "transportationofarmour",
+                    "transportationofobject",
+                    "dedication",
+                    "death",
+                    "persongrouphaslocation",
+                    "organisationlocation",
+                    "acceptanceoforder",
+                    "election",
+                    "roleoccupation",
                     "groupmembership",
-                    "genericrelationship",
-                    "textualperformance",
+                    "assignmenttorole",
+                    "removalfromrole",
+                    "parentalrelation",
+                    "siblingrelation",
+                    "marriagebeginning",
+                    "marriageend",
+                    "familialrelation",
+                    "familymembership",
+                    "payment",
+                    "order",
                     "debtowed",
-                    "depicitionofpersoninart",
                     "textualcitationallusion",
-                    "artworkhasadditionalname"
+                    "depicitionofpersoninart",
+                    "genericstatement"
                 ]
             }
         },
@@ -2778,6 +2858,7 @@
         "description": "A Work of art, literature, music, etc. Where possible, use specific subtypes (Artistic Work, Music Work, etc.)",
         "parent_classes": [],
         "subclasses": [
+            "rightstoplace",
             "compositeconceptualobject",
             "fictionalperson",
             "fictionalplace",
@@ -2884,9 +2965,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -2919,13 +3013,8 @@
                     "arms",
                     "armour",
                     "armourpart",
-                    "fictionalplace"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
+                    "fictionalplace",
+                    "rightstoplace"
                 ]
             }
         },
@@ -3045,6 +3134,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -3194,9 +3290,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -3210,12 +3319,6 @@
                 "allowed_types": [
                     "organisation",
                     "foundation"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -3328,6 +3431,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -3452,6 +3562,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             },
             "amount": {
@@ -3607,9 +3724,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -3633,12 +3763,6 @@
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -3751,6 +3875,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -3981,6 +4112,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -4015,7 +4153,187 @@
         "model_class": null,
         "verbose_name": "Personendarstellung in Kunst",
         "verbose_name_plural": "Personendarstellungen in Kunst",
-        "description": "Describes the representation of a Person in an artistic work (optionally, the Person can be depicted as a Fictional Person, e.g. 'Maximilian\n     is depicted as Apollo')",
+        "description": "Describes the representation of a Person in an artistic work (optionally, the Person can be depicted as a Fictional Person, e.g. 'Maximilian\n    is depicted as Apollo')",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "dispute": {
+        "entity_type": "Statements",
+        "entity_group": "Allgemein",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "nature_of_dispute": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Art des Streits",
+                "help_text": "",
+                "max_length": 1000
+            }
+        },
+        "relations_to_entities": {
+            "Streitparteien": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            },
+            "andere_vom_Streit_betroffene": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            },
+            "vorsitzende_Person": {
+                "property_class": null,
+                "allowed_types": [
+                    "person"
+                ]
+            },
+            "Streitobjekt": {
+                "property_class": null,
+                "allowed_types": [
+                    "conceptualobject",
+                    "physicalobject",
+                    "place",
+                    "artisticwork",
+                    "compositeconceptualobject",
+                    "compositephysicalobject",
+                    "fictionalperson",
+                    "image",
+                    "musicwork",
+                    "textualwork",
+                    "compositetextualwork",
+                    "dedicatorytext",
+                    "manuscript",
+                    "poem",
+                    "preface",
+                    "printedwork",
+                    "woodcut",
+                    "book",
+                    "leaflet",
+                    "arms",
+                    "armour",
+                    "armourpart",
+                    "fictionalplace",
+                    "rightstoplace"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Streit",
+        "verbose_name_plural": "Streite",
+        "description": "Describes a dispute — both formal legal proceedings and ad hoc disputes — between parties (persons or groups), \n    with references to involved parties and presiding persons, and object of dispute",
         "parent_classes": [
             "genericstatement"
         ],
@@ -4118,6 +4436,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -4259,6 +4584,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {},
@@ -4266,7 +4598,7 @@
         "model_class": null,
         "verbose_name": "Familiäre Verbindung",
         "verbose_name_plural": "Familiäre Verbindungen",
-        "description": "Describes a generic familial relation between two Persons. Use more specific types (Parental Relation, Sibling Relation) where possible. In general, it is preferable to be explicit: e.g. \"Albert VI, Archduke of Austria, was the uncle of Maximilian\" should be treated as\n    two familial relation statements (\"Frederick III is father of Maximilian\", \"Albert VI is brother of Frederick III\"). If necessary, create \n    new persons: e.g. \"John Smith's uncle on his father's side is called Bill Smith\": If we do not know the father of John, create a new Person (\"Father of John Smith\"),\n    who is the father of John Smith and brother of Bill Smith.\n    ",
+        "description": "Describes a generic familial relation between two Persons. Use more specific types (Parental Relation, Sibling Relation) where possible. In general, it is preferable to be explicit: e.g. \"Albert VI, Archduke of Austria, was the uncle of Maximilian\" should be treated as\n    two familial relation statements (\"Frederick III is father of Maximilian\", \"Albert VI is brother of Frederick III\"). If necessary, create\n    new persons: e.g. \"John Smith's uncle on his father's side is called Bill Smith\": If we do not know the father of John, create a new Person (\"Father of John Smith\"),\n    who is the father of John Smith and brother of Bill Smith.\n    ",
         "parent_classes": [
             "genericstatement"
         ],
@@ -4484,6 +4816,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -5026,6 +5365,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
             "gender": {
                 "field_type": "str",
                 "blank": true,
@@ -5276,6 +5622,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -5394,6 +5747,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {},
@@ -5414,6 +5774,7 @@
             "dedication",
             "birth",
             "death",
+            "persongrouphaslocation",
             "organisationlocation",
             "acceptanceoforder",
             "election",
@@ -5431,7 +5792,8 @@
             "genericrelationship",
             "textualcitationallusion",
             "depicitionofpersoninart",
-            "artworkhasadditionalname"
+            "artworkhasadditionalname",
+            "dispute"
         ]
     },
     "giftgiving": {
@@ -5532,9 +5894,31 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Handlung_ausgeführt_von": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            },
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "überstragenes_Objekt": {
                 "property_class": null,
                 "allowed_types": [
@@ -5547,7 +5931,8 @@
                     "leaflet",
                     "arms",
                     "armour",
-                    "armourpart"
+                    "armourpart",
+                    "rightstoplace"
                 ]
             },
             "vorbesitzer": {
@@ -5564,21 +5949,6 @@
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Handlung_ausgeführt_von": {
-                "property_class": null,
-                "allowed_types": [
-                    "family",
-                    "organisation",
-                    "person",
-                    "foundation"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -5691,6 +6061,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -6237,6 +6614,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -6361,6 +6745,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -6585,6 +6976,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {},
@@ -6801,6 +7199,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
             "forename": {
                 "field_type": "str",
                 "blank": true,
@@ -6950,6 +7355,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -6996,8 +7408,10 @@
                     "redacting",
                     "secretarialact",
                     "giftgiving",
+                    "transportationofobject",
                     "decorationofarmour",
-                    "repairofarmour"
+                    "repairofarmour",
+                    "transportationofarmour"
                 ]
             }
         },
@@ -7212,6 +7626,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -7337,9 +7758,31 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Handlung_ausgeführt_von": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "organisation",
+                    "person",
+                    "foundation"
+                ]
+            },
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "überstragenes_Objekt": {
                 "property_class": null,
                 "allowed_types": [
@@ -7352,7 +7795,8 @@
                     "leaflet",
                     "arms",
                     "armour",
-                    "armourpart"
+                    "armourpart",
+                    "rightstoplace"
                 ]
             },
             "vorbesitzer": {
@@ -7369,21 +7813,6 @@
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Handlung_ausgeführt_von": {
-                "property_class": null,
-                "allowed_types": [
-                    "family",
-                    "organisation",
-                    "person",
-                    "foundation"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -7497,6 +7926,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             },
             "parental_type": {
@@ -7665,6 +8101,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -7795,6 +8238,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             },
             "amount": {
@@ -7977,24 +8427,16 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
-            "ausgeführte_Tätigkeit": {
-                "property_class": null,
-                "allowed_types": [
-                    "task"
-                ]
-            },
-            "Ausführende": {
-                "property_class": null,
-                "allowed_types": [
-                    "groupofpersons",
-                    "organisation",
-                    "person",
-                    "foundation"
-                ]
-            },
             "Handlung_ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -8008,6 +8450,21 @@
                 "property_class": null,
                 "allowed_types": [
                     "place"
+                ]
+            },
+            "ausgeführte_Tätigkeit": {
+                "property_class": null,
+                "allowed_types": [
+                    "task"
+                ]
+            },
+            "Ausführende": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation"
                 ]
             }
         },
@@ -8120,6 +8577,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -8130,6 +8594,12 @@
                     "poem"
                 ]
             },
+            "Ort_der_Aufführung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Aufführende": {
                 "property_class": null,
                 "allowed_types": [
@@ -8137,12 +8607,6 @@
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Ort_der_Aufführung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             },
             "Aufführungsteilnehmer": {
@@ -8268,6 +8732,138 @@
         "verbose_name_plural": "Personen",
         "description": "Person: a real person, identified by a label and (one or more) URIs. All information about Persons derived from sources\n    should be added as types of Statement, with the Person added as a Related Entity to the Statement.\n    ",
         "parent_classes": [],
+        "subclasses": []
+    },
+    "persongrouphaslocation": {
+        "entity_type": "Statements",
+        "entity_group": "Leben/Familie",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "ist_Aufenthalt_von": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "person"
+                ]
+            },
+            "is_Ort_in": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Aufenthaltsort",
+        "verbose_name_plural": "Aufenthaltsorte",
+        "description": "Describes the location of a Person/Group at a particular time (e.g. Maximilian went to Wiener Neustadt in 1492). \n    The location of an Organisation should be described using OrganisationLocation",
+        "parent_classes": [
+            "genericstatement"
+        ],
         "subclasses": []
     },
     "physicalobject": {
@@ -8787,9 +9383,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -8806,19 +9415,13 @@
                     "poem",
                     "preface"
                 ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
-                ]
             }
         },
         "relations_to_statements": {},
         "model_class": null,
         "verbose_name": "preparation of conceptual text",
         "verbose_name_plural": null,
-        "description": "Describes a generic action involved in the creation of an ideal (as opposed to the creation of a physical manifestation such as a book).\n    \n    This is a high-level Statement: use more specific Statement types (e.g. Authorship) where possible\n    ",
+        "description": "Describes a generic action involved in the creation of an ideal (as opposed to the creation of a physical manifestation such as a book).\n\n    This is a high-level Statement: use more specific Statement types (e.g. Authorship) where possible\n    ",
         "parent_classes": [
             "genericstatement",
             "activity",
@@ -9033,9 +9636,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -9050,12 +9666,6 @@
                     "printedwork",
                     "book",
                     "leaflet"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -9170,9 +9780,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -9188,12 +9811,6 @@
                     "dedicatorytext",
                     "poem",
                     "preface"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -9308,6 +9925,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -9343,7 +9967,7 @@
         "model_class": null,
         "verbose_name": "Amtsenthebung",
         "verbose_name_plural": "Amtsenthebungen",
-        "description": "Describes the removal from a Role of a Person (role occupier), by an Person (remover). \n    \n    A role can be any identifiable Role in any kind of Organisation; it is not limited to official roles/offices",
+        "description": "Describes the removal from a Role of a Person (role occupier), by an Person (remover).\n\n    A role can be any identifiable Role in any kind of Organisation; it is not limited to official roles/offices\n    ",
         "parent_classes": [
             "genericstatement"
         ],
@@ -9447,9 +10071,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -9474,12 +10111,6 @@
                     "person",
                     "foundation"
                 ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
-                ]
             }
         },
         "relations_to_statements": {},
@@ -9491,6 +10122,225 @@
             "genericstatement",
             "activity",
             "creationact"
+        ],
+        "subclasses": []
+    },
+    "rightstoplace": {
+        "entity_type": "Entities",
+        "entity_group": "Allgemein",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            }
+        },
+        "relations_to_entities": {
+            "Rechte_am_Orts-typ": {
+                "property_class": null,
+                "allowed_types": [
+                    "rightstoplacetype"
+                ]
+            },
+            "Ort": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Rechte am Ort",
+        "verbose_name_plural": "Rechte am Ort",
+        "description": "RightsToPlace(id, name, self_contenttype, rootobject_ptr, review, start_date, start_start_date, start_end_date, end_date, end_start_date, end_end_date, start_date_written, end_date_written, status, source, references, notes, published, tempentityclass_ptr, created_by, created_when, modified_by, modified_when, internal_notes, schuh_index_id, alternative_schuh_ids, conceptualobject_ptr)",
+        "parent_classes": [
+            "conceptualobject"
+        ],
+        "subclasses": []
+    },
+    "rightstoplacetype": {
+        "entity_type": "Entities",
+        "entity_group": "Allgemein",
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {},
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Rechte am Ortstyp",
+        "verbose_name_plural": "Rechte am Ortstypen",
+        "description": "RightsToPlaceType(id, name, self_contenttype, rootobject_ptr, review, start_date, start_start_date, start_end_date, end_date, end_start_date, end_end_date, start_date_written, end_date_written, status, source, references, notes, published, tempentityclass_ptr, typology_ptr)",
+        "parent_classes": [
+            "object",
+            "model",
+            "rootobject",
+            "abstractentity",
+            "tempentityclass",
+            "typology"
         ],
         "subclasses": []
     },
@@ -9707,6 +10557,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -9941,9 +10798,22 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
@@ -9959,12 +10829,6 @@
                     "dedicatorytext",
                     "poem",
                     "preface"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             }
         },
@@ -10078,6 +10942,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             },
             "sibling_type": {
@@ -10474,6 +11345,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
             "part_of_alluding_text": {
                 "field_type": "str",
                 "blank": true,
@@ -10515,7 +11393,7 @@
         "model_class": null,
         "verbose_name": "Textzitat/Textanspielung",
         "verbose_name_plural": "Textzitaten/Textanspielungen",
-        "description": "Describes an allusion in one text to another text. The Source (Quelle) of the Factoid containing this statement may be the citing/alluding\n    text itself (in which case, it needs to be added to Zotero) or a different source ('Source X suggests Text A contains an allusion to Text B')",
+        "description": "Describes an allusion in one text to another text. The Source (Quelle) of the Factoid containing this statement may be the citing/alluding\n    text itself (in which case, it needs to be added to Zotero) or a different source ('Source X suggests Text A contains an allusion to Text B')\n    ",
         "parent_classes": [
             "genericstatement"
         ],
@@ -10619,21 +11497,28 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
+            "Ort_der_Handlung": {
+                "property_class": null,
+                "allowed_types": [
+                    "place"
+                ]
+            },
             "Ausgeführt_von": {
                 "property_class": null,
                 "allowed_types": [
                     "organisation",
                     "person",
                     "foundation"
-                ]
-            },
-            "Ort_der_Handlung": {
-                "property_class": null,
-                "allowed_types": [
-                    "place"
                 ]
             },
             "erstellter_Text": {
@@ -10650,7 +11535,7 @@
         "model_class": null,
         "verbose_name": "Textschöpfung",
         "verbose_name_plural": "Textschöpfungen",
-        "description": "Describes any action involved in the creation of a text (either ideal or physical manifestation).\n    \n    This is a high-level Statement type: use more specfic Statement types where possible.",
+        "description": "Describes any action involved in the creation of a text (either ideal or physical manifestation).\n\n    This is a high-level Statement type: use more specfic Statement types where possible.\n    ",
         "parent_classes": [
             "genericstatement",
             "activity",
@@ -10762,18 +11647,16 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
-            "Aufführende": {
-                "property_class": null,
-                "allowed_types": [
-                    "groupofpersons",
-                    "organisation",
-                    "person",
-                    "foundation"
-                ]
-            },
             "Ort_der_Aufführung": {
                 "property_class": null,
                 "allowed_types": [
@@ -10787,6 +11670,15 @@
                     "dedicatorytext",
                     "poem",
                     "preface"
+                ]
+            },
+            "Aufführende": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation"
                 ]
             },
             "Aufführungsteilnehmer": {
@@ -11121,6 +12013,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -11280,6 +12179,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },
@@ -11449,6 +12355,13 @@
                 "default": true,
                 "verbose_name": "head statement",
                 "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
             }
         },
         "relations_to_entities": {
@@ -11574,6 +12487,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty values",
                 "help_text": ""
             }
         },

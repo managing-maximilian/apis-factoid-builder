@@ -6,7 +6,22 @@ const EditFieldRow: Component = (props) => {
   return (
     <>
       <div class="col-span-2 uppercase text-sm font-semibold flex flex-col justify-center">
-        {props.fieldDefinition.verbose_name}
+        <Switch fallback={props.fieldDefinition.verbose_name}>
+          <Match when={props.fieldName === "start_date_written"}>
+            Date / start date of period
+            <div class="text-xs text-gray-500 normal-case font-normal mr-4">
+              The date of the event, or start date of a period (e.g. "was
+              Archbishop from...")
+            </div>
+          </Match>
+          <Match when={props.fieldName === "end_date_written"}>
+            End date of period
+            <div class="text-xs text-gray-500 normal-case font-normal mr-4">
+              The end date of a period (e.g. "was Archbishop until... "). Leave
+              blank for an event rather than a time period
+            </div>
+          </Match>
+        </Switch>
       </div>
       <div class="col-span-10">
         <EditFieldInput
@@ -14,6 +29,10 @@ const EditFieldRow: Component = (props) => {
           fieldDefinition={props.fieldDefinition}
           setValue={(value) => props.setValue(value, props.fieldName)}
           value={props.value}
+          certaintyValues={props.certaintyValues}
+          setCertaintyValues={(certaintyPart, value) =>
+            props.setCertaintyValues(certaintyPart, value)
+          }
         />
       </div>
     </>
