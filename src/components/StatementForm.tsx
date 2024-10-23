@@ -138,9 +138,30 @@ const StatementForm: Component<{
           {getDefinition(props.statementData.__object_type__)}
         </div>
         <div class="grid grid-cols-12 p-3">
+          <div class="col-span-12 grid grid-cols-12 bg-slate-200 mb-12 p-6 rounded-md">
+            <For
+              each={getFields(props.statementData.__object_type__).filter(
+                ([k, v]) => k === "certainty"
+              )}
+            >
+              {([fieldName, fieldDefinition]) => (
+                <EditFieldRow
+                  type="field"
+                  fieldName={fieldName}
+                  fieldDefinition={fieldDefinition}
+                  setValue={(value) => onSetFieldValue(fieldName, value)}
+                  value={props.statementData[fieldName]}
+                />
+              )}
+            </For>
+          </div>
           <For each={getFields(props.statementData.__object_type__)}>
             {([fieldName, fieldDefinition]) => (
-              <Show when={fieldName !== "certainty_values"}>
+              <Show
+                when={
+                  fieldName !== "certainty_values" && fieldName !== "certainty"
+                }
+              >
                 <EditFieldRow
                   type="field"
                   fieldName={fieldName}

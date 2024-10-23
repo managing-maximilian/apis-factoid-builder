@@ -14,6 +14,9 @@ import { basePath } from "../utils/basePath";
 import { Flag } from "phosphor-solid";
 import { useSearchParams } from "@solidjs/router";
 import { useRouteData, useIsRouting } from "@solidjs/router";
+import { Grid } from "solid-spinner";
+
+const PAGE_SIZE = 50;
 
 type FactoidListType = {
   created_by: string;
@@ -42,102 +45,176 @@ const FactoidList: Component = () => {
     setUserList(data);
   });
 
+  createEffect(() => {
+    if (routeData() && routeData().count <= PAGE_SIZE) {
+      setSearchParams({ page: null });
+    }
+  });
+
   return (
     <>
       <div class="px-4">
-        <div class="flex items-center pb-4">
-          <input
-            type="checkbox"
-            checked={searchParams.currentUser === "true"}
-            class="checkbox mr-2"
-            oninput={(e) => {
-              setSearchParams({
-                currentUser: e.target.checked || null,
-                user: e.target.checked ? null : searchParams.user,
-              });
-            }}
-          />{" "}
-          Show only my Factoids
-          <fieldset
-            class="flex items-center ml-12 mr-24"
-            onchange={(e) =>
-              setSearchParams({
-                status: e.target.id !== "showAll" ? e.target.id : null,
-              })
-            }
-          >
+        <div class="bg-slate-300 p-4 rounded-md">
+          <div class="flex items-center pb-4 uppercase font-semibold text-sm">
             <input
-              id="showAll"
-              type="radio"
-              name="to_show"
-              class="radio mr-2 ml-4"
-              checked={!searchParams.status}
-            />
-            <label for="showAll">All</label>
-            <input
-              id="unchecked"
-              type="radio"
-              name="to_show"
-              class="radio mr-2 ml-4"
-              checked={searchParams.status === "unchecked"}
-            />
-            <label for="unchecked">Unverified Factoids</label>
-            <input
-              id="checked"
-              type="radio"
-              name="to_show"
-              class="radio mr-2 ml-4"
-              checked={searchParams.status === "checked"}
-            />
-            <label for="checked">Verified Factoids</label>
-            <input
-              id="error"
-              type="radio"
-              name="to_show"
-              class="radio mr-2 ml-4"
-              checked={searchParams.status === "error"}
-            />
-            <label for="error">Factoids with Errors</label>
-          </fieldset>
-          Filter by user
-          <select
-            class="select w-full max-w-xs select-bordered ml-2"
-            onchange={(e) => {
-              const value = e.target.selectedOptions[0].textContent;
-              if (value === "All") {
+              id="showOnlyMyFactoids"
+              type="checkbox"
+              checked={searchParams.currentUser === "true"}
+              class="checkbox mr-2"
+              oninput={(e) => {
                 setSearchParams({
-                  currentUser: searchParams.currentUser,
-                  user: null,
+                  currentUser: e.target.checked || null,
+                  user: e.target.checked ? null : searchParams.user,
                 });
-              } else {
-                setSearchParams({ user: value, currentUser: null });
+              }}
+            />{" "}
+            <label for="showOnlyMyFactoids">Show only my Factoids</label>
+            <fieldset
+              class="flex items-center ml-12 mr-24"
+              onchange={(e) =>
+                setSearchParams({
+                  status: e.target.id !== "showAll" ? e.target.id : null,
+                })
               }
+            >
+              <input
+                id="showAll"
+                type="radio"
+                name="to_show"
+                class="radio mr-2 ml-4"
+                checked={!searchParams.status}
+              />
+              <label for="showAll">All</label>
+              <input
+                id="unchecked"
+                type="radio"
+                name="to_show"
+                class="radio mr-2 ml-4"
+                checked={searchParams.status === "unchecked"}
+              />
+              <label for="unchecked">
+                <Flag
+                  color="black"
+                  weight="fill"
+                  size="20"
+                  class="inline-block"
+                />{" "}
+                Unverified
+              </label>
+              <input
+                id="checked"
+                type="radio"
+                name="to_show"
+                class="radio mr-2 ml-4"
+                checked={searchParams.status === "checked"}
+              />
+              <label for="checked">
+                <Flag
+                  color="green"
+                  weight="fill"
+                  size="20"
+                  class="inline-block"
+                />{" "}
+                Verified
+              </label>
+              <input
+                id="error"
+                type="radio"
+                name="to_show"
+                class="radio mr-2 ml-4"
+                checked={searchParams.status === "error"}
+              />
+              <label for="error">
+                <Flag
+                  color="red"
+                  weight="fill"
+                  size="20"
+                  class="inline-block"
+                />{" "}
+                With Errors
+              </label>
+            </fieldset>
+            Filter by user
+            <select
+              class="select w-full max-w-xs select-bordered ml-2"
+              onchange={(e) => {
+                const value = e.target.selectedOptions[0].textContent;
+                if (value === "All") {
+                  setSearchParams({
+                    currentUser: searchParams.currentUser,
+                    user: null,
+                  });
+                } else {
+                  setSearchParams({ user: value, currentUser: null });
+                }
+              }}
+            >
+              <option selected={!searchParams.user}>All</option>
+              <For each={userList()}>
+                {(username) => (
+                  <option selected={searchParams.user == username}>
+                    {username}
+                  </option>
+                )}
+              </For>
+            </select>
+          </div>
+          <input
+            oninput={(e) => {
+              onChangeSearchText(e.currentTarget.value);
             }}
-          >
-            <option selected={!searchParams.user}>All</option>
-            <For each={userList()}>
-              {(username) => (
-                <option selected={searchParams.user == username}>
-                  {username}
-                </option>
-              )}
-            </For>
-          </select>
+            type="text"
+            class="input input-bordered w-full join-item "
+            value={searchParams.q || ""}
+            placeholder="Type to search existing Factoids..."
+          />
         </div>
-        <input
-          oninput={(e) => {
-            onChangeSearchText(e.currentTarget.value);
-          }}
-          type="text"
-          class="input input-bordered w-full join-item mb-4"
-          value={searchParams.q || ""}
-          placeholder="Type to search existing Factoids..."
-        />
+        <Show when={routeData()} fallback={<Grid height={12} width={12} />}>
+          <div class="mt-6 mb-12 bg-slate-400 p-4 rounded-md text-sm">
+            <Show when={routeData()}>
+              <div class="badge badge-primary mr-1">{routeData().count}</div>{" "}
+              <span class="uppercase font-semibold">
+                Factoid
+                {(routeData().count > 1 || routeData().count == 0) && "s"} found
+              </span>
+            </Show>
+
+            <Show when={routeData() && routeData().count > PAGE_SIZE}>
+              <span class="ml-12 mr-4 uppercase font-semibold">PAGE</span>
+              <div class="join">
+                <For
+                  each={[
+                    ...Array(Math.ceil(routeData().count / PAGE_SIZE)).keys(),
+                  ].map((i) => i + 1)}
+                >
+                  {(pageNumber) => (
+                    <button
+                      onclick={() =>
+                        setSearchParams({
+                          page: pageNumber === 1 ? null : pageNumber,
+                        })
+                      }
+                      class="join-item btn btn-sm"
+                      classList={{
+                        "btn-active":
+                          (!searchParams.page && pageNumber === 1) ||
+                          searchParams.page == pageNumber.toString(),
+                      }}
+                    >
+                      {pageNumber}
+                    </button>
+                  )}
+                </For>
+              </div>
+            </Show>
+          </div>
+        </Show>
+
         <div>
           <Switch>
-            <Match when={routeData() && routeData().length > 0}>
+            <Match when={routeData() && routeData().factoids.length > 0}>
               <ul>
-                <For each={routeData()}>
+                <For each={routeData().factoids}>
                   {(factoid) => (
                     <A
                       href={`${basePath}/edit/${factoid.id}`}

@@ -88,7 +88,7 @@ const App: Component = () => {
 
   return (
     <>
-      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 6: 04/09/2024</h6>
+      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 7: 23/10/2024</h6>
 
       <div class="pr-4 pb-10">
         <div class="mt-4 ml-4 flex flex-row items-center h-fit mb-16">

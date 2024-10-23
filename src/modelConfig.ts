@@ -92,6 +92,7 @@ export const getBlankModel = (modelName) => {
     //console.log(modelName, "get blank model")
     const blankModel = Object.fromEntries([...getFields(modelName).map(([fieldName, fieldDefinition]) => [fieldName, null]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []]), ...getRelationsToStatements(modelName).map(([relName, relDefinition]) => [relName, [{}]])])
     blankModel["certainty_values"] = buildCertaintyValues(modelName)
+    blankModel["certainty"] = {"certainty": 4, "notes": ""}
     return blankModel
 }
 

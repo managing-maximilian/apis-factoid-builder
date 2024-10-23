@@ -98,6 +98,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -231,6 +238,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -485,6 +499,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -631,6 +652,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -1218,6 +1246,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -1381,6 +1416,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -1520,6 +1562,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -1672,6 +1721,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -1816,6 +1872,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -2067,6 +2130,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -2304,6 +2374,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -2370,62 +2447,62 @@
             "Betreff": {
                 "property_class": null,
                 "allowed_types": [
-                    "textualperformance",
-                    "creationcommission",
+                    "genericstatement",
+                    "activity",
+                    "assignmenttorole",
                     "birth",
-                    "preparationofconceptualtext",
-                    "dispute",
-                    "redacting",
-                    "performanceofwork",
-                    "utilisationinevent",
-                    "genericrelationship",
-                    "artworkhasadditionalname",
-                    "authoring",
-                    "printing",
-                    "secretarialact",
-                    "textualcreationact",
+                    "death",
+                    "dedication",
+                    "election",
+                    "familialrelation",
                     "gendering",
                     "musicperformance",
                     "naming",
-                    "creationoforganisation",
-                    "armourassemblyact",
-                    "assemblyofcompositeobject",
-                    "decorationofarmour",
-                    "repairofarmour",
-                    "armourcreationact",
-                    "artworkcreationact",
-                    "creationact",
-                    "verschreibung",
-                    "communicateswith",
-                    "giftgiving",
-                    "ownershiptransfer",
-                    "performanceoftask",
-                    "activity",
-                    "participationinevent",
-                    "transportationofarmour",
-                    "transportationofobject",
-                    "dedication",
-                    "death",
-                    "persongrouphaslocation",
+                    "order",
                     "organisationlocation",
-                    "acceptanceoforder",
-                    "election",
-                    "roleoccupation",
-                    "groupmembership",
-                    "assignmenttorole",
+                    "payment",
                     "removalfromrole",
-                    "parentalrelation",
-                    "siblingrelation",
+                    "roleoccupation",
+                    "creationact",
+                    "creationcommission",
                     "marriagebeginning",
                     "marriageend",
-                    "familialrelation",
+                    "ownershiptransfer",
+                    "parentalrelation",
+                    "performanceoftask",
+                    "performanceofwork",
+                    "siblingrelation",
+                    "armourcreationact",
+                    "artworkcreationact",
+                    "assemblyofcompositeobject",
+                    "creationoforganisation",
+                    "textualcreationact",
+                    "armourassemblyact",
+                    "authoring",
+                    "preparationofconceptualtext",
+                    "printing",
+                    "redacting",
+                    "secretarialact",
+                    "communicateswith",
+                    "giftgiving",
+                    "transportationofobject",
+                    "participationinevent",
+                    "utilisationinevent",
+                    "decorationofarmour",
+                    "repairofarmour",
+                    "transportationofarmour",
                     "familymembership",
-                    "payment",
-                    "order",
+                    "acceptanceoforder",
+                    "verschreibung",
+                    "groupmembership",
+                    "genericrelationship",
+                    "textualperformance",
                     "debtowed",
-                    "textualcitationallusion",
                     "depicitionofpersoninart",
-                    "genericstatement"
+                    "textualcitationallusion",
+                    "artworkhasadditionalname",
+                    "dispute",
+                    "persongrouphaslocation"
                 ]
             }
         },
@@ -2966,6 +3043,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -3136,6 +3220,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -3291,6 +3382,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -3433,6 +3531,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -3562,6 +3667,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -3725,6 +3837,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -3875,6 +3994,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -4113,6 +4239,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -4256,6 +4389,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -4438,6 +4578,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -4583,6 +4730,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -4816,6 +4970,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -5365,6 +5526,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -5623,6 +5791,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -5746,6 +5921,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -5893,6 +6075,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -6061,6 +6250,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -6615,6 +6811,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -6745,6 +6948,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -6977,6 +7187,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -7199,6 +7416,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -7354,6 +7578,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -7627,6 +7858,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -7757,6 +7995,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -7926,6 +8171,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -8102,6 +8354,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -8238,6 +8497,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -8428,6 +8694,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -8576,6 +8849,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -8831,6 +9111,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -9384,6 +9671,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -9637,6 +9931,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -9779,6 +10080,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -9926,6 +10234,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -10070,6 +10385,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -10559,6 +10881,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -10799,6 +11128,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -10942,6 +11278,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -11345,6 +11688,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -11498,6 +11848,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -11646,6 +12003,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -12014,6 +12378,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -12179,6 +12550,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {
@@ -12356,6 +12734,13 @@
                 "verbose_name": "head statement",
                 "help_text": ""
             },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
             "certainty_values": {
                 "field_type": "json",
                 "blank": false,
@@ -12487,6 +12872,13 @@
                 "blank": false,
                 "default": true,
                 "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": false,
+                "default": null,
+                "verbose_name": "certainty",
                 "help_text": ""
             },
             "certainty_values": {

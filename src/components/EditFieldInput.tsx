@@ -1,6 +1,11 @@
 import { Component, Switch, Match, For, Show } from "solid-js";
 
-const noCertaintyFieldNames = new Set(["id", "name", "internal_notes"]);
+const noCertaintyFieldNames = new Set([
+  "id",
+  "name",
+  "internal_notes",
+  "certainty",
+]);
 
 const EditFieldInput: Component = (props) => {
   const fieldIdentifier = crypto.randomUUID();
@@ -57,12 +62,73 @@ const EditFieldInput: Component = (props) => {
             }
           >
             <div class="text-xs text-gray-500 mt-1">
-              Daten im Format JJJJ-MM-TT, JJJJ-MM oder JJJJ eingeben. Für
-              Zeitspannen: "ab JJJJ-MM-TT bis JJJJ-MM-TT"
+              <p>Daten im Format JJJJ-MM-TT, JJJJ-MM oder JJJJ eingeben</p>{" "}
+              <p>
+                Bei unsicheren Daten ist das frühestmögliche Datum ("ab
+                1493-01-01") oder das spätestmögliche Datum ("bis 1495-10-31")
+                oder beides ("ab 1493-01-01 bis 1495-10-31") anzugeben
+              </p>
             </div>
           </Show>
         </Match>
+
+        <Match when={props.fieldName === "certainty"}>
+          <div class="col-span-full flex items-center ">
+            <fieldset
+              onchange={(e) =>
+                props.setValue({
+                  certainty: e.target.value,
+                  notes: props.value.notes,
+                })
+              }
+              class="flex items-center  p-1 pl-3 justify-center mr-8"
+            >
+              <For
+                each={Object.entries({
+                  4: "Certain",
+                  3: "Very Likely",
+                  2: "Possible",
+                  1: "Not Likely",
+                }).reverse()}
+              >
+                {([choiceValue, choiceLabel]) =>
+                  choiceValue.length > 0 && (
+                    <>
+                      <input
+                        type="radio"
+                        id={choiceValue + "certainty" + fieldIdentifier}
+                        name={props.fieldName + "certainty" + fieldIdentifier}
+                        class="radio mr-1 h-4 w-4"
+                        value={choiceValue}
+                        checked={props.value.certainty == choiceValue}
+                      />
+                      <label
+                        class="mr-4 text-xs"
+                        for={choiceValue + "certainty" + fieldIdentifier}
+                      >
+                        {choiceLabel}
+                      </label>
+                    </>
+                  )
+                }
+              </For>
+            </fieldset>
+            <span class="uppercase text-xs font-semibold mr-3">Notes</span>
+            <input
+              oninput={(e) =>
+                props.setValue({
+                  notes: e.currentTarget.value,
+                  certainty: props.value.certainty,
+                })
+              }
+              type="text"
+              class="input input-bordered w-full h-6 px-2 text-xs"
+              value={props.value.notes || ""}
+            />
+          </div>
+        </Match>
       </Switch>
+
       <label class="text-xs text-gray-500 mt-1">
         {props.fieldDefinition.help_text}
       </label>
