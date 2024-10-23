@@ -5,9 +5,7 @@ import { EditRelationToEntityInput } from "./EditRelationToEntityInput";
 const EditRelationRow: Component = (props) => {
   //createEffect(() => console.log("editrelrow value", props.value));
   //createEffect(() => console.log("ERR", props.fieldName, props.value));
-  createEffect(() =>
-    console.log("certainValue", props.certaintyValues.certainty)
-  );
+
   return (
     <>
       <div class="col-span-2 uppercase text-sm font-semibold flex flex-col justify-center">

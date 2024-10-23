@@ -28,7 +28,14 @@ const FactoidCreate = () => {
   };
 
   return (
-    <ErrorBoundary fallback={(err) => <div>Error! Please refresh page</div>}>
+    <ErrorBoundary
+      fallback={(err) => {
+        <>
+          <div>Error! Please refresh page</div>
+          <div>{err}</div>
+        </>;
+      }}
+    >
       <FactoidForm
         formData={formData}
         setFormData={setFormData}

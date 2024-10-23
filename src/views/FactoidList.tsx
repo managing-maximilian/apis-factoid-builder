@@ -16,7 +16,7 @@ import { useSearchParams } from "@solidjs/router";
 import { useRouteData, useIsRouting } from "@solidjs/router";
 import { Grid } from "solid-spinner";
 
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 100;
 
 type FactoidListType = {
   created_by: string;

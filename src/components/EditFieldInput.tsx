@@ -132,7 +132,11 @@ const EditFieldInput: Component = (props) => {
       <label class="text-xs text-gray-500 mt-1">
         {props.fieldDefinition.help_text}
       </label>
-      <Show when={!noCertaintyFieldNames.has(props.fieldName)}>
+      <Show
+        when={
+          !noCertaintyFieldNames.has(props.fieldName) && props.certaintyValues
+        }
+      >
         <div class="col-span-full flex items-center mt-4 text-slate-500 bg-slate-100 rounded-md p-1 px-3">
           <span class="uppercase text-xs font-semibold mr-8">Certainty</span>
 

@@ -549,7 +549,7 @@ const EditRelationToEntityInput: Component = (props) => {
           </ul>
         </Show>
       </div>
-      <Show when={true}>
+      <Show when={props.certaintyValues}>
         <div class="col-span-full flex items-center mt-4 text-slate-500 bg-slate-100 rounded-md p-1 px-3">
           <span class="uppercase text-xs font-semibold mr-8">Certainty</span>
 
