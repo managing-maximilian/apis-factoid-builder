@@ -6,10 +6,11 @@ import {
   createEffect,
   For,
   Show,
+  onMount,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { fetchRoute } from "../utils/fetchRoute";
-import { Plus, X } from "phosphor-solid";
+import { Plus, X, Wrench, ArrowLeft } from "phosphor-solid";
 import {
   modelConfig,
   getFieldsForEntities,
@@ -21,6 +22,7 @@ import { EditFieldRow } from "./EditFieldRow";
 import { EditRelationRow } from "./EditRelationRow";
 import { unwrap } from "solid-js/store";
 import { BibsonomySelect } from "./BibsonomySelect";
+import { Grid } from "solid-spinner";
 
 const EditRelationToEntityInput: Component = (props) => {
   const [currentText, setCurrentText] = createSignal("");
@@ -28,9 +30,58 @@ const EditRelationToEntityInput: Component = (props) => {
 
   //createEffect(() => console.log(props.fieldName, "PROPSVALUE", props.value));
 
+  onMount(() => {
+    if (props.reconcileMode) {
+      setCurrentText(props.reconcileValue);
+      fetchAndSetOptions();
+      setShowMenu(true);
+    }
+  });
+
   const onChangeInputText = (text) => {
+    if (props.reconcileMode) {
+      setReconcileTextChanged(true);
+    }
     setCurrentText(text);
     fetchAndSetOptions();
+  };
+
+  const [reconcileTextChanged, setReconcileTextChanged] = createSignal(false);
+
+  const [showLoadingState, setShowLoadingState] = createSignal(false);
+
+  const setReconcileSelection = async (newItem, reconcileValue, index) => {
+    setShowLoadingState(true);
+
+    const data = {
+      reconcile_to_object: newItem,
+      reconciliations: otherReconcilable(),
+    };
+
+    console.log(">>", data);
+
+    const request = await fetchRoute(
+      "manmax/api/unreconciled/update",
+      "post",
+      data
+    );
+
+    if (request) {
+      const updatedData = [];
+      for (let i = 0; i < props.value.length; i++) {
+        if (i === index) {
+          updatedData.push({ ...newItem, reconcileValue: reconcileValue });
+        } else {
+          updatedData.push(props.value[i]);
+        }
+      }
+
+      props.setValue(updatedData);
+    } else {
+      setReconcileSelected(null);
+    }
+
+    setShowLoadingState(false);
   };
 
   function debounce(func, timeout = 300) {
@@ -55,7 +106,14 @@ const EditRelationToEntityInput: Component = (props) => {
     }
   });
 
+  const [reconcileSelected, setReconcileSelected] = createSignal();
+
   const onSelectOption = (option) => {
+    if (props.reconcileMode) {
+      setReconcileSelected(option);
+      return;
+    }
+
     if (props.value) {
       props.setValue([...props.value, option]);
     } else {
@@ -121,10 +179,9 @@ const EditRelationToEntityInput: Component = (props) => {
     modalDialog.showModal();
   };
 
-  const possibleTypeNames =
-    modelConfig[props.sourceType]["relations_to_entities"][props.fieldName][
-      "allowed_types"
-    ];
+  const possibleTypeNames = modelConfig[props.sourceType][
+    "relations_to_entities"
+  ][props.fieldName]["allowed_types"].filter((t) => t !== "unreconciled");
 
   const possibleTypes = possibleTypeNames.map((possibleTypeName) => [
     possibleTypeName,
@@ -147,7 +204,15 @@ const EditRelationToEntityInput: Component = (props) => {
   };
 
   const createBlankModalFormData = (selectedType) => {
-    const blankFormData = getBlankEntityModel(selectedType);
+    const blankFormData = getBlankEntityModel(
+      selectedType,
+      modelConfig[selectedType].reified_relation
+    );
+
+    if (props.reconcileMode) {
+      blankFormData["name"] = props.reconcileValue;
+    }
+
     if (modelConfig[selectedType].zotero_reference) {
       blankFormData.source = null;
     }
@@ -212,7 +277,57 @@ const EditRelationToEntityInput: Component = (props) => {
     }
   };
 
-  //createEffect(() => console.log("from ertoei", props.currentSource));
+  const [reconcileModalIndex, setReconcileModalIndex] = createSignal<
+    number | null
+  >(null);
+
+  let reconcileModalDialog;
+
+  const [otherReconcilable, setOtherReconcilable] = createSignal({});
+
+  const openReconcileModalDialogFor = async (i) => {
+    setReconcileModalIndex(i);
+    reconcileModalDialog.showModal();
+
+    const item = props.value[i];
+
+    const data = await fetchRoute(
+      `manmax/api/unreconciled?source=${props.currentSource.id}&id=${item.id}`
+    );
+
+    const dataWithCurrentFactoidSelected = Object.fromEntries(
+      Object.entries(data).map(([ur, factoidObj]) => {
+        if (factoidObj.id === props.currentFactoidId) {
+          return [ur, { ...factoidObj, isSelected: true }];
+        } else {
+          return [ur, factoidObj];
+        }
+      })
+    );
+
+    setOtherReconcilable(dataWithCurrentFactoidSelected);
+  };
+
+  const selectOtherReconcileOption = (unreconciled_id, value) => {
+    const update = Object.fromEntries(
+      Object.entries(otherReconcilable()).map(([ur, factoidObj]) => {
+        if (unreconciled_id === ur) {
+          return [ur, { ...factoidObj, isSelected: value }];
+        } else {
+          return [ur, factoidObj];
+        }
+      })
+    );
+
+    setOtherReconcilable(update);
+  };
+
+  const cancelReconcileModalDialog = () => {
+    setReconcileModalIndex(null);
+    reconcileModalDialog.close();
+    setOtherReconcilable({});
+  };
+
   const fieldIdentifier = crypto.randomUUID();
   return (
     <>
@@ -283,7 +398,13 @@ const EditRelationToEntityInput: Component = (props) => {
                 <div class="grid grid-cols-12 mt-12">
                   <For each={getFieldsForEntities(selectedTypeForCreation())}>
                     {([fieldName, fieldDefinition]) => (
-                      <>
+                      <Show
+                        when={
+                          fieldName !== "certainty" &&
+                          fieldName !== "certainty_values" &&
+                          fieldName !== "reconcile_text"
+                        }
+                      >
                         <EditFieldRow
                           type="field"
                           fieldName={fieldName}
@@ -294,7 +415,7 @@ const EditRelationToEntityInput: Component = (props) => {
                           value={modalFormData()[fieldName]}
                         />
                         <div class=" border-b mt-3 mb-4 col-span-12" />
-                      </>
+                      </Show>
                     )}
                   </For>
 
@@ -309,6 +430,7 @@ const EditRelationToEntityInput: Component = (props) => {
                             onSetRelationValue(fieldName, value)
                           }
                           value={modalFormData()[fieldName]}
+                          currentSource={props.currentSource}
                         />
                         <div class=" border-b mt-3 mb-4 col-span-12" />
                       </>
@@ -445,111 +567,317 @@ const EditRelationToEntityInput: Component = (props) => {
         <ul>
           <For each={props.value}>
             {(item, index) => (
-              <li class="">
-                <div class="join mb-2 w-full max-w-full relative">
-                  <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
-                    {modelConfig[item.__object_type__].verbose_name}
-                  </div>
-                  <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit">
-                    {item.label}
-                  </div>
-                  <button
-                    class="join-item btn btn-secondary btn-sm btn-square"
-                    onclick={() => removeSelection(index())}
-                  >
-                    <X color="white" />
-                  </button>
-                </div>
-              </li>
+              <Show
+                when={item.__object_type__ === "unreconciled"}
+                fallback={
+                  <li class="">
+                    <div class="join mb-2 w-full max-w-full relative">
+                      <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
+                        {modelConfig[item.__object_type__].verbose_name}
+                      </div>
+                      <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit">
+                        {item.label}
+                      </div>
+                      <button
+                        class="join-item btn btn-secondary btn-sm btn-square"
+                        onclick={() => removeSelection(index())}
+                      >
+                        <X color="white" />
+                      </button>
+                    </div>
+                  </li>
+                }
+              >
+                <li class="">
+                  <Show when={reconcileModalIndex() === index()}>
+                    <dialog ref={reconcileModalDialog} class="modal">
+                      <div class="modal-box border-none w-11/12 max-w-full rounded-md p-0 relative bg-transparent">
+                        <div class="bg-white rounded-md p-3 pt-6">
+                          <div class="absolute top-0 right-0">
+                            <form method="dialog">
+                              {/* if there is a button, it will close the modal */}
+                              <button
+                                class="btn btn-secondary btn-sm btn-square rounded-t-none rounded-r-none"
+                                onclick={cancelReconcileModalDialog}
+                              >
+                                <X />
+                              </button>
+                            </form>
+                          </div>
+                          <span class="uppercase font-semibold">Reconcile</span>{" "}
+                          <span class="ml-1 mr-2 rounded-md bg-accent text-accent-content p-3 uppercase font-semibold">
+                            {modelConfig[item.unreconciled_type].verbose_name}
+                          </span>
+                          &ldquo;<i>{item.label}</i>&rdquo;
+                          <div class="mt-6 m-4">
+                            <EditRelationToEntityInput
+                              reconcileMode={true}
+                              sourceType={props.sourceType}
+                              fieldName={props.fieldName}
+                              fieldDefinition={props.fieldDefinition}
+                              setValue={(value) =>
+                                props.setValue(value, props.fieldName)
+                              }
+                              value={[]}
+                              currentSource={props.currentSource}
+                              certaintyValues={props.certaintyValues}
+                              setCertaintyValues={(certaintyPart, value) => {}}
+                              currentSource={props.currentSource}
+                              reconcileValue={item.label}
+                              index={index()}
+                              setReconcileSelection={setReconcileSelection}
+                              otherReconcileOptions={otherReconcilable()}
+                              currentFactoidId={props.currentFactoidId}
+                              selectOtherReconcileOption={
+                                selectOtherReconcileOption
+                              }
+                              loadingSetUnreconcileds={showLoadingState()}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </dialog>
+                  </Show>
+                  <div class="join mb-2 w-full max-w-full relative">
+                    <button
+                      class="join-item btn btn-warning btn-sm btn-square"
+                      onclick={() => openReconcileModalDialogFor(index())}
+                    >
+                      <Wrench color="black" />
+                    </button>
+                    <div class="join-item btn btn-error btn-sm hover:bg-error text-xs min-w-fit">
+                      Unreconciled
+                    </div>
+                    <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
+                      {modelConfig[item.unreconciled_type].verbose_name}
+                    </div>
+
+                    <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit">
+                      "<i>{item.label}</i>"
+                    </div>
+
+                    <button
+                      class="join-item btn btn-secondary btn-sm btn-square"
+                      onclick={() => removeSelection(index())}
+                    >
+                      <X color="white" />
+                    </button>
+                  </div>{" "}
+                </li>
+              </Show>
             )}
           </For>
         </ul>
-        <div class="flex items-center join">
-          <input
-            oninput={(e) => onChangeInputText(e.currentTarget.value)}
-            type="text"
-            class="input input-bordered w-full join-item"
-            value={currentText()}
-            onFocusIn={() => setShowMenu(true)}
-            onFocusOut={() => {
-              !menuHovered() && setShowMenu(false);
-            }}
-            onkeydown={onInputKeyDown}
-          />
-          <button
-            onclick={onClickAdd}
-            class="btn btn-secondary btn-square join-item"
+        <Show
+          when={props.reconcileMode && reconcileSelected()}
+          fallback={
+            <>
+              <div class="flex items-center join">
+                <input
+                  onclick={(e) => onChangeInputText(e.currentTarget.value)}
+                  oninput={(e) => onChangeInputText(e.currentTarget.value)}
+                  type="text"
+                  class="input input-bordered w-full join-item"
+                  value={
+                    props.reconcileValue && !reconcileTextChanged()
+                      ? props.reconcileValue
+                      : currentText()
+                  }
+                  onFocusIn={() => setShowMenu(true)}
+                  onFocusOut={() => {
+                    !menuHovered() && setShowMenu(false);
+                  }}
+                  onkeydown={onInputKeyDown}
+                />
+                <button
+                  onclick={onClickAdd}
+                  class="btn btn-secondary btn-square join-item"
+                >
+                  <Plus weight="bold" color="white" />
+                </button>
+              </div>
+              <Show
+                when={
+                  currentText().length > 0 &&
+                  options() &&
+                  options().length === 0 &&
+                  showMenu()
+                }
+              >
+                <div class="text-xs uppercase font-semibold mt-4">
+                  No matches found
+                </div>
+              </Show>
+              <Show when={options().length > 0 && showMenu()}>
+                <ul
+                  class="max-h-40 overflow-y-scroll border rounded-sm shadow-md mt-2 p-2"
+                  onmouseenter={() => setMenuHovered(true)}
+                  onmouseleave={() => setMenuHovered(false)}
+                >
+                  <For each={options()}>
+                    {(option, index) => (
+                      <Switch>
+                        <Match when={index() === focusedItem()}>
+                          <li
+                            class="block join rounded-md mb-5 cursor-pointer"
+                            onclick={() => onSelectOption(option)}
+                            ref={focusedElement}
+                          >
+                            <span
+                              class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold"
+                              classList={{
+                                "bg-accent-focus": index() === focusedItem(),
+                                "bg-accent": index() !== focusedItem(),
+                              }}
+                            >
+                              {modelConfig[option.__object_type__].verbose_name}
+                            </span>
+                            <span
+                              class="join-item max-w-fit p-3 text-xs text-primary-content overflow-hidden"
+                              classList={{
+                                "bg-primary-focus": index() === focusedItem(),
+                                "bg-primary": index() !== focusedItem(),
+                              }}
+                            >
+                              {option.label}
+                            </span>
+                          </li>
+                        </Match>
+                        <Match when={index() !== focusedItem()}>
+                          <li
+                            class="block join rounded-md mb-5 cursor-pointer "
+                            onclick={() => onSelectOption(option)}
+                          >
+                            <span
+                              class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold text-ellipsis"
+                              classList={{
+                                "bg-accent-focus": index() === focusedItem(),
+                                "bg-accent": index() !== focusedItem(),
+                              }}
+                            >
+                              {modelConfig[option.__object_type__].verbose_name}
+                            </span>
+                            <span
+                              class="join-item max-w-full p-3 text-xs text-primary-content overflow-hidden text-ellipsis"
+                              classList={{
+                                "bg-primary-focus": index() === focusedItem(),
+                                "bg-primary": index() !== focusedItem(),
+                              }}
+                            >
+                              {option.label}
+                            </span>
+                          </li>
+                        </Match>
+                      </Switch>
+                    )}
+                  </For>
+                </ul>
+              </Show>
+            </>
+          }
+        >
+          <div class="mb-6 flex flex-row justify-center">
+            <div>
+              Reconcile &ldquo;<i>{props.reconcileValue}</i>&rdquo; as
+              <span class="join mt-2 mb-2 w-full max-w-full ">
+                <span class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
+                  {
+                    modelConfig[reconcileSelected().__object_type__]
+                      .verbose_name
+                  }
+                </span>
+
+                <span class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit">
+                  {reconcileSelected().label}
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <Show
+            when={
+              reconcileSelected() &&
+              props.otherReconcileOptions &&
+              Object.keys(props.otherReconcileOptions).length > 0
+            }
           >
-            <Plus weight="bold" color="white" />
-          </button>
-        </div>
-        <Show when={options().length > 0 && showMenu()}>
-          <ul
-            class="max-h-40 overflow-y-scroll border rounded-sm shadow-md mt-2 p-2"
-            onmouseenter={() => setMenuHovered(true)}
-            onmouseleave={() => setMenuHovered(false)}
-          >
-            <For each={options()}>
-              {(option, index) => (
-                <Switch>
-                  <Match when={index() === focusedItem()}>
-                    <li
-                      class="block join rounded-md mb-5 cursor-pointer"
-                      onclick={() => onSelectOption(option)}
-                      ref={focusedElement}
-                    >
-                      <span
-                        class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold"
-                        classList={{
-                          "bg-accent-focus": index() === focusedItem(),
-                          "bg-accent": index() !== focusedItem(),
-                        }}
-                      >
-                        {modelConfig[option.__object_type__].verbose_name}
-                      </span>
-                      <span
-                        class="join-item max-w-fit p-3 text-xs text-primary-content overflow-hidden"
-                        classList={{
-                          "bg-primary-focus": index() === focusedItem(),
-                          "bg-primary": index() !== focusedItem(),
-                        }}
-                      >
-                        {option.label}
-                      </span>
-                    </li>
-                  </Match>
-                  <Match when={index() !== focusedItem()}>
-                    <li
-                      class="block join rounded-md mb-5 cursor-pointer "
-                      onclick={() => onSelectOption(option)}
-                    >
-                      <span
-                        class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold text-ellipsis"
-                        classList={{
-                          "bg-accent-focus": index() === focusedItem(),
-                          "bg-accent": index() !== focusedItem(),
-                        }}
-                      >
-                        {modelConfig[option.__object_type__].verbose_name}
-                      </span>
-                      <span
-                        class="join-item max-w-full p-3 text-xs text-primary-content overflow-hidden text-ellipsis"
-                        classList={{
-                          "bg-primary-focus": index() === focusedItem(),
-                          "bg-primary": index() !== focusedItem(),
-                        }}
-                      >
-                        {option.label}
-                      </span>
-                    </li>
-                  </Match>
-                </Switch>
-              )}
-            </For>
-          </ul>
+            <p>
+              &ldquo;<i>{props.reconcileValue}</i>&rdquo; has been identified in
+              other Factoids from the same source. Check the box next to each to
+              also reconcile these automatically.
+            </p>
+            <div class="mt-6">
+              <For each={Object.entries(props.otherReconcileOptions)}>
+                {([unreconciled_id, factoid]) => (
+                  <div class="flex justify-start">
+                    <div class="join  mb-4">
+                      <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
+                        Factoid
+                      </div>
+                      <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit pr-2">
+                        {factoid.name}
+                      </div>
+
+                      <input
+                        type="checkbox"
+                        disabled={
+                          factoid.id === props.currentFactoidId ||
+                          props.loadingSetUnreconcileds
+                        }
+                        checked={
+                          factoid.id === props.currentFactoidId ||
+                          factoid.isSelected
+                        }
+                        class="checkbox checkbox-secondary relative  join-item  h-8  bg-secondary px-4"
+                        oninput={(e) =>
+                          props.selectOtherReconcileOption(
+                            unreconciled_id,
+                            e.target.checked
+                          )
+                        }
+                      />
+                    </div>
+                    <Show when={factoid.id === props.currentFactoidId}>
+                      <div class="ml-4">
+                        <ArrowLeft class="mr-1 inline-block" /> this Factoid
+                      </div>
+                    </Show>
+                  </div>
+                )}
+              </For>
+            </div>
+          </Show>
+
+          <div class="mt-4 flex flex-row justify-center">
+            <button
+              class="btn btn-success mr-6 min-w-20"
+              onclick={() =>
+                props.setReconcileSelection(
+                  reconcileSelected(),
+                  props.reconcileValue,
+                  props.index
+                )
+              }
+              disabled={props.loadingSetUnreconcileds}
+            >
+              <Show
+                when={props.loadingSetUnreconcileds}
+                fallback={<>Confirm</>}
+              >
+                <Grid height={12} width={12} />
+              </Show>
+            </button>
+            <button
+              class="btn btn-warning"
+              onclick={() => setReconcileSelected(null)}
+              disabled={props.loadingSetUnreconcileds}
+            >
+              Cancel
+            </button>
+          </div>
         </Show>
       </div>
-      <Show when={props.certaintyValues}>
+      <Show when={props.certaintyValues && !props.reconcileMode}>
         <div class="col-span-full flex items-center mt-4 text-slate-500 bg-slate-100 rounded-md p-1 px-3">
           <span class="uppercase text-xs font-semibold mr-8">Certainty</span>
 

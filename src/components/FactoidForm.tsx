@@ -67,21 +67,23 @@ const FactoidForm: Component = (props) => {
 
   return (
     <>
-      <button
-        disabled={
-          props.disableSave || !formData.has_statements[0].__object_type__
-        }
-        onclick={props.submitData}
-        class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-32"
-      >
-        {props.disableSave ? (
-          <Grid height={12} width={12} />
-        ) : (
-          <div class="flex px-2 justify-center items-center">
-            <FloppyDisk weight="bold" size={20} class="mr-2" /> Speichern
-          </div>
-        )}
-      </button>
+      <Show when={!props.noSave}>
+        <button
+          disabled={
+            props.disableSave || !formData.has_statements[0].__object_type__
+          }
+          onclick={props.submitData}
+          class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-32"
+        >
+          {props.disableSave ? (
+            <Grid height={12} width={12} />
+          ) : (
+            <div class="flex px-2 justify-center items-center">
+              <FloppyDisk weight="bold" size={20} class="mr-2" /> Speichern
+            </div>
+          )}
+        </button>
+      </Show>
       <Show when={props.editing}>
         <div class="mt-12 mb-10 mx-3 bg-slate-200 relative rounded-md p-3 transition-transform ease-in-out delay-150">
           <h1
@@ -272,6 +274,7 @@ const FactoidForm: Component = (props) => {
                     deleteStatement={() => deleteStatement(index())}
                     factoidLabel={formData.name}
                     currentSource={formData.source}
+                    currentFactoidId={formData.id}
                   />
                 </div>
               )}

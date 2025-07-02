@@ -25,6 +25,8 @@ const EditRelationRow: Component = (props) => {
           setCertaintyValues={(certaintyPart, value) =>
             props.setCertaintyValues(certaintyPart, value)
           }
+          currentSource={props.currentSource}
+          currentFactoidId={props.currentFactoidId}
         />
       </div>
     </>

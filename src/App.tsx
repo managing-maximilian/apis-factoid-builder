@@ -19,6 +19,8 @@ import { FactoidEdit } from "./views/FactoidEdit";
 import { FactoidCreate } from "./views/FactoidCreate";
 import { fetchRoute } from "./utils/fetchRoute";
 import { FactoidList } from "./views/FactoidList";
+import { ExampleList } from "./views/ExampleList";
+import { ExampleView } from "./views/ExampleView";
 import { Plus } from "phosphor-solid";
 
 import logo from "./assets/csm_ManMax_logo_4c_c9cbcd8ef1.jpg";
@@ -59,6 +61,34 @@ const factoidListData = ({ params, location, navigate, data }) => {
   return factoidList;
 };
 
+const fetchExampleList = async (search) => {
+  let route = `manmax/example/${search}`;
+  console.log(route);
+
+  const data = await fetchRoute(route, "get", null);
+  return data;
+};
+
+const exampleListData = ({ params, location, navigate, data }) => {
+  const [factoidList] = createResource(() => location.search, fetchExampleList);
+  return factoidList;
+};
+
+const fetchExistingExample = async (id) => {
+  console.log("fetching", id);
+  const data = await fetchRoute(`manmax/example/${id}`, "get", null);
+  return data;
+};
+
+const existingExampleData = ({ params, location, navigate, data }) => {
+  const [existingFactoid] = createResource(
+    () => params.id,
+    fetchExistingExample
+  );
+  //existingFactoid["source"] = {id: existingFactoid["id"], text: }
+  return existingFactoid;
+};
+
 const leaderboardData = ({ params, location, navigate, data }) => {
   const [leaderboardData] = createResource(fetchLeaderboardData);
   return leaderboardData;
@@ -88,10 +118,9 @@ const App: Component = () => {
 
   return (
     <>
-      <h6 class=" ml-4 text-xs mt-2 text-gray-500">Verison 7: 23/10/2024</h6>
-
-      <div class="pr-4 pb-10">
-        <div class="mt-4 ml-4 flex flex-row items-center h-fit mb-16">
+      <div class="pr-4 pb-6 pt-2 mb-24  mt-0 border-b border-b-gray-400 shadow-2xl">
+        <h6 class=" ml-4 text-xs  text-gray-500">Verison 10: 01/07/2025</h6>
+        <div class="mt-4 ml-4 flex flex-row items-center h-fit ">
           <h1 class="uppercase text-2xl mr-2 font-semibold">
             <A
               href={basePath + "/"}
@@ -111,9 +140,26 @@ const App: Component = () => {
               <Plus width={16} height={16} />
               Neues Factoid erstellen
             </A>
+
+            <A
+              class="btn btn-primary ml-8"
+              href={basePath + "/example"}
+              target="_blank"
+            >
+              View Examples
+            </A>
+            <A
+              class="btn btn-primary ml-8"
+              href={basePath + "/example/create"}
+              target="_blank"
+            >
+              <Plus width={16} height={16} />
+              Create New Example
+            </A>
           </Show>
         </div>
-
+      </div>
+      <div class="pr-4">
         <Routes>
           <Route
             path={basePath + "/edit/:id"}
@@ -122,7 +168,17 @@ const App: Component = () => {
           />
           <Route path={basePath + "/create"} component={FactoidCreate} />
           <Route
-            path={basePath + "/build-example"}
+            path={basePath + "/example"}
+            component={ExampleList}
+            data={exampleListData}
+          />
+          <Route
+            path={basePath + "/example/:id"}
+            component={ExampleView}
+            data={existingExampleData}
+          />
+          <Route
+            path={basePath + "/example/create"}
             component={ExampleCreator}
           />
           <Route

@@ -96,8 +96,15 @@ export const getBlankModel = (modelName) => {
     return blankModel
 }
 
-export const getBlankEntityModel = (modelName) => {
-    return Object.fromEntries([...getFieldsForEntities(modelName).map(([fieldName, fieldDefinition]) => [fieldName, ""]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []])]);
+export const getBlankEntityModel = (modelName, withCertainty) => {
+    
+    const blankModel = Object.fromEntries([...getFieldsForEntities(modelName).map(([fieldName, fieldDefinition]) => [fieldName, ""]), ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [relName, []])]);
+    if (withCertainty) {
+        blankModel["certainty_values"] = buildCertaintyValues(modelName)
+        blankModel["certainty"] = {"certainty": 4, "notes": ""}
+    }
+    return blankModel;
+
 }
 
 export { modelConfig };

@@ -159,7 +159,9 @@ const StatementForm: Component<{
             {([fieldName, fieldDefinition]) => (
               <Show
                 when={
-                  fieldName !== "certainty_values" && fieldName !== "certainty"
+                  fieldName !== "certainty_values" &&
+                  fieldName !== "certainty" &&
+                  fieldName !== "reconcile_text"
                 }
               >
                 <EditFieldRow
@@ -201,6 +203,7 @@ const StatementForm: Component<{
                     certaintyPart: "certainty_score" | "certainty_notes",
                     value
                   ) => setCertaintyValues(fieldName, certaintyPart, value)}
+                  currentFactoidId={props.currentFactoidId}
                 />
                 <div class=" border-b mt-3 mb-4 col-span-12" />
               </>

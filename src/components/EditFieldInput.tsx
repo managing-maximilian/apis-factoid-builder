@@ -39,7 +39,7 @@ const EditFieldInput: Component = (props) => {
           </fieldset>
         </Match>
         <Match when={props.fieldName === "id"}>
-          {props.value?.toString() || "[Neue Erklärung]"}
+          {props.value?.toString() || "[Neue ID]"}
         </Match>
         <Match when={props.fieldName === "internal_notes"}>
           <textarea

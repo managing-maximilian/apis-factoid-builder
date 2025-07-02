@@ -3,13 +3,15 @@ import { FactoidForm } from "../components/FactoidForm";
 import { createStore, unwrap } from "solid-js/store";
 import { fetchRoute } from "../utils/fetchRoute";
 import { useNavigate } from "@solidjs/router";
-import { toastMessage } from "../App";
 
 import { basePath } from "../utils/basePath";
 
 import { writeClipboard } from "@solid-primitives/clipboard";
+import { Grid } from "solid-spinner";
+import { Plus, FloppyDisk, Flag, CaretDown, CaretUp } from "phosphor-solid";
+import { toastMessage } from "../App";
 
-const ExampleCreator = () => {
+const ExampleCreator = (props) => {
   const navigate = useNavigate();
   const [formData, setFormData] = createStore({
     example_title: "",
@@ -21,12 +23,12 @@ const ExampleCreator = () => {
 
   const submitData = async () => {
     const data = await fetchRoute(
-      "manmax/factoids/create",
+      "manmax/example/create",
       "post",
       unwrap(formData)
     );
     if (data) {
-      navigate(`${basePath}/edit/${data["id"]}`, { replace: true });
+      navigate(`${basePath}/example/${data["id"]}`, { replace: true });
       toastMessage("Saved successfully!");
     }
   };
@@ -37,18 +39,35 @@ const ExampleCreator = () => {
 
   return (
     <>
+      <button
+        disabled={
+          props.disableSave || !formData.has_statements[0].__object_type__
+        }
+        onclick={submitData}
+        class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-32"
+      >
+        {props.disableSave ? (
+          <Grid height={12} width={12} />
+        ) : (
+          <div class="flex px-2 justify-center items-center">
+            <FloppyDisk weight="bold" size={20} class="mr-2" /> Save Example
+          </div>
+        )}
+      </button>
       <h1 class="text-lg font-semibold p-2 text-red-800 bg-red-300">
         EXAMPLE BUILDER
       </h1>
       <div class="mb-20 p-10 bg-slate-300">
-        <h1 class="uppercase font-semibold mb-1">Example title</h1>
+        <h1 class="uppercase font-semibold mb-1 text-sm">Example title</h1>
         <input
           oninput={(e) => setFormData("example_title", e.currentTarget.value)}
           type="text"
           class="input input-bordered w-full mb-4"
           value={formData["example_title"]}
         />
-        <h1 class="uppercase font-semibold mb-1">Discussion of example</h1>
+        <h1 class="uppercase font-semibold text-sm mb-1">
+          Discussion of example
+        </h1>
         <textarea
           oninput={(e) => setFormData("example_text", e.currentTarget.value)}
           class="textarea textarea-bordered w-full"
@@ -73,6 +92,7 @@ const ExampleCreator = () => {
               setFormData={setFormData}
               submitData={null}
               disableSave={true}
+              noSave={true}
             />
           </div>
         </ErrorBoundary>

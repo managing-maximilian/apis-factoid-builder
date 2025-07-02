@@ -16,7 +16,7 @@ import { useSearchParams } from "@solidjs/router";
 import { useRouteData, useIsRouting } from "@solidjs/router";
 import { Grid } from "solid-spinner";
 
-const PAGE_SIZE = 100;
+const PAGE_SIZE = 200;
 
 type FactoidListType = {
   created_by: string;
@@ -31,7 +31,7 @@ type FactoidListType = {
 
 const FactoidList: Component = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-
+  const isRouting = useIsRouting();
   const routeData = useRouteData();
 
   const onChangeSearchText = (text) => {
@@ -133,6 +133,22 @@ const FactoidList: Component = () => {
                 />{" "}
                 With Errors
               </label>
+              <input
+                id="containsUnreconciled"
+                type="radio"
+                name="containsUnreconciled"
+                class="radio mr-2 ml-4"
+                checked={searchParams.status === "containsUnreconciled"}
+              />
+              <label for="containsUnreconciled">
+                <Flag
+                  color="orange"
+                  weight="fill"
+                  size="20"
+                  class="inline-block"
+                />{" "}
+                Unreconciled
+              </label>
             </fieldset>
             Filter by user
             <select
@@ -169,7 +185,14 @@ const FactoidList: Component = () => {
             placeholder="Type to search existing Factoids..."
           />
         </div>
-        <Show when={routeData()} fallback={<Grid height={12} width={12} />}>
+        <Show
+          when={routeData()}
+          fallback={
+            <div class="w-full mt-12 flex justify-center">
+              <Grid height={40} width={40} />
+            </div>
+          }
+        >
           <div class="mt-6 mb-12 bg-slate-400 p-4 rounded-md text-sm">
             <Show when={routeData()}>
               <div class="badge badge-primary mr-1">{routeData().count}</div>{" "}
@@ -228,6 +251,11 @@ const FactoidList: Component = () => {
                           </div>
                         }
                       >
+                        <Match when={factoid.contains_unreconciled}>
+                          <div class="col-span-1">
+                            <Flag color="orange" weight="fill" size="24" />
+                          </div>
+                        </Match>
                         <Match
                           when={factoid.reviewed && !factoid.problem_flagged}
                         >
