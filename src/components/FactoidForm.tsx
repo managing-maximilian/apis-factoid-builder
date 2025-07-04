@@ -16,7 +16,44 @@ import "@thisbeyond/solid-select/style.css";
 import { BibsonomySelect } from "./BibsonomySelect";
 
 import { Grid } from "solid-spinner";
-import { Plus, FloppyDisk, Flag, CaretDown, CaretUp } from "phosphor-solid";
+import {
+  Plus,
+  FloppyDisk,
+  Flag,
+  CaretDown,
+  CaretUp,
+  ClipboardText,
+  ArrowCounterClockwise,
+} from "phosphor-solid";
+import { getVerboseName, modelConfig } from "../modelConfig";
+
+export const recursiveDeleteId = (obj) => {
+  if (obj.id) {
+    delete obj.id;
+  }
+  if (obj.isCut) {
+    delete obj.isCut;
+  }
+
+  Object.entries(obj).map(([k, values]) => {
+    if (k in modelConfig[obj.__object_type__].relations_to_statements) {
+      values.map((value) => recursiveDeleteId(value));
+    }
+  });
+};
+
+export const [cutObject, setCutObject] = createSignal(null);
+
+export const hyphenate = (text) => {
+  const partOne = text.slice(0, text.length / 2);
+  const partTwo = text.slice(text.length / 2, text.length);
+  return `${partOne}&shy;${partTwo}`;
+};
+
+export const hyphenateText = (text) => {
+  const textParts = text.split(" ").map((p) => hyphenate(p));
+  return textParts.join(" ");
+};
 
 const FactoidForm: Component = (props) => {
   const formData = props.formData;
@@ -65,12 +102,29 @@ const FactoidForm: Component = (props) => {
 
   const [editingOpen, setEditingOpen] = createSignal(false);
 
+  const onPasteObject = () => {
+    const cu = JSON.parse(JSON.stringify(cutObject().cutObj));
+    recursiveDeleteId(cu);
+    setFormData({
+      ...formData,
+      has_statements: [...formData.has_statements, cu],
+    });
+    cutObject().onPasteFunction();
+    setCutObject(null);
+  };
+
+  const restoreFromClipboard = () => {
+    cutObject().onUncutFunction();
+  };
+
   return (
     <>
       <Show when={!props.noSave}>
         <button
           disabled={
-            props.disableSave || !formData.has_statements[0].__object_type__
+            props.disableSave ||
+            !formData.has_statements[0].__object_type__ ||
+            cutObject() !== null
           }
           onclick={props.submitData}
           class="ml-4 btn btn-secondary fixed top-4 right-8 z-50 w-32"
@@ -255,7 +309,40 @@ const FactoidForm: Component = (props) => {
 
         <div class="col-span-12 mt-5" />
         <Show when={formData.source && formData.name.length > 0}>
-          <div class="col-span-1 uppercase font-semibold mt-3">Statements</div>
+          <div class="col-span-1 uppercase font-semibold mt-3">
+            Statements
+            <Show
+              when={
+                cutObject() !== null &&
+                !props.formData["has_statements"].some((s) => s.isCut)
+              }
+            >
+              <div class="mt-10 pr-2">
+                <button
+                  class=" btn btn-neutral flex flex-col  h-fit  w-full  p-3 items-center justify-center"
+                  onClick={() => onPasteObject()}
+                >
+                  <div class="flex  items-center mt-2 justify-center flex-1 mb-2">
+                    <ClipboardText size={24} class="block" />
+                  </div>
+                  <div class="">
+                    <div
+                      class="join-item flex items-center justify-center bg-accent text-accent-content p-2 rounded-t-md hyphens-auto  text-xs text-wrap"
+                      innerHTML={hyphenateText(
+                        getVerboseName(
+                          cutObject().cutObj.__object_type__
+                        ).toUpperCase()
+                      )}
+                    ></div>
+                    <div
+                      class="w-full bg-white font-normal normal-case text-black p-2 rounded-b-md hyphens-auto"
+                      innerHTML={hyphenateText(cutObject().cutObj.name)}
+                    ></div>
+                  </div>
+                </button>
+              </div>
+            </Show>
+          </div>
           <div class="col-span-11">
             <For each={formData.has_statements}>
               {(statement, index) => (
@@ -280,13 +367,57 @@ const FactoidForm: Component = (props) => {
               )}
             </For>
           </div>
-          <div class="col-span-12 flex justify-center mb-20">
+          <div class="col-span-12 flex justify-center mb-20 items-center">
             <button onclick={addStatement} class="btn btn-neutral">
               <Plus /> Statement hinzufügen
             </button>
+            <Show
+              when={
+                cutObject() !== null &&
+                !props.formData["has_statements"].some((s) => s.isCut)
+              }
+            >
+              <button
+                class=" btn btn-neutral flex w-fit h-fit  justify-start p-3 ml-6 items-center"
+                onClick={() => onPasteObject()}
+              >
+                <div class="flex items-center mt-2">
+                  <ClipboardText size={24} />
+                </div>
+                <div class="max-w-xs">
+                  <div class="join-item flex items-center flex-1 justify-center bg-accent text-accent-content p-2 rounded-t-md">
+                    {getVerboseName(
+                      cutObject().cutObj.__object_type__
+                    ).toUpperCase()}
+                  </div>
+                  <div class="w-full bg-white font-normal normal-case text-black p-2 rounded-b-md">
+                    {cutObject().cutObj.name}
+                  </div>
+                </div>
+              </button>
+            </Show>
           </div>
         </Show>
       </div>
+      <Show when={cutObject() !== null}>
+        <div class="fixed bottom-2 right-4 bg-neutral rounded-md text-neutral-content p-2 w-64">
+          <div class="flex justify-between items-center">
+            <div>Statement in clipboard</div>{" "}
+            <button
+              class="btn btn-circle btn-neutral btn-sm"
+              onclick={restoreFromClipboard}
+            >
+              <ArrowCounterClockwise color="white" size={16} />
+            </button>
+          </div>
+          <span class="join-item flex items-center flex-1 justify-center mt-2 uppercase font-semibold bg-accent p-2 rounded-t-md text-sm text-accent-content">
+            {getVerboseName(cutObject().cutObj.__object_type__).toUpperCase()}
+          </span>
+          <div class=" bg-white font-normal normal-case text-black p-2 rounded-b-md text-xs">
+            {cutObject().cutObj.name}
+          </div>
+        </div>
+      </Show>
     </>
   );
 };
