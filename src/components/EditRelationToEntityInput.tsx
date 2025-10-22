@@ -10,7 +10,15 @@ import {
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { fetchRoute } from "../utils/fetchRoute";
-import { Plus, X, Wrench, ArrowLeft } from "phosphor-solid";
+import {
+  Plus,
+  X,
+  Wrench,
+  ArrowLeft,
+  Scissors,
+  ArrowCounterClockwise,
+  ClipboardText,
+} from "phosphor-solid";
 import {
   modelConfig,
   getFieldsForEntities,
@@ -23,6 +31,16 @@ import { EditRelationRow } from "./EditRelationRow";
 import { unwrap } from "solid-js/store";
 import { BibsonomySelect } from "./BibsonomySelect";
 import { Grid } from "solid-spinner";
+import { cutEntity, onCutEntity, setCutEntity } from "./FactoidForm";
+
+function removeKeys(obj, keysToRemove) {
+  return Object.keys(obj)
+    .filter((key) => !keysToRemove.includes(key))
+    .reduce((newObj, key) => {
+      newObj[key] = obj[key];
+      return newObj;
+    }, {});
+}
 
 const EditRelationToEntityInput: Component = (props) => {
   const [currentText, setCurrentText] = createSignal("");
@@ -57,8 +75,6 @@ const EditRelationToEntityInput: Component = (props) => {
       reconcile_to_object: newItem,
       reconciliations: otherReconcilable(),
     };
-
-    console.log(">>", data);
 
     const request = await fetchRoute(
       "manmax/api/unreconciled/update",
@@ -162,7 +178,13 @@ const EditRelationToEntityInput: Component = (props) => {
   };
 
   const removeSelection = (index) => {
-    props.setValue(props.value.filter((item, idx) => idx !== index));
+    if (props.inUnknownStatementType) {
+      props.setValue(
+        props.fullUnknowStatementValues.filter((item, idx) => idx !== index)
+      );
+    } else {
+      props.setValue(props.value.filter((item, idx) => idx !== index));
+    }
   };
 
   let modalDialog;
@@ -189,7 +211,9 @@ const EditRelationToEntityInput: Component = (props) => {
   ]);
 
   const groupBySubproject = R.groupBy(function ([modelName, modelDefinition]) {
-    return modelDefinition.entity_group;
+    if (modelDefinition) {
+      return modelDefinition.entity_group;
+    }
   });
 
   const groupedPossibleTypes = groupBySubproject(possibleTypes);
@@ -329,6 +353,72 @@ const EditRelationToEntityInput: Component = (props) => {
   };
 
   const fieldIdentifier = crypto.randomUUID();
+
+  const doCutEntity = (index) => {
+    if (props.inUnknownStatementType) {
+      const itemToCut = props.fullUnknowStatementValues[index];
+      onCutEntity(
+        itemToCut,
+        () => {
+          props.setValue(
+            props.fullUnknowStatementValues.filter(
+              (item) => item.id !== itemToCut.id
+            )
+          );
+          setCutEntity(null);
+        },
+        () => {
+          props.setValue(
+            props.fullUnknowStatementValues.map((item) =>
+              item.id === itemToCut.id ? removeKeys(item, ["isCut"]) : item
+            )
+          );
+          setCutEntity(null);
+        },
+        fieldIdentifier
+      );
+      const updatedVal = props.fullUnknowStatementValues.map((item) =>
+        item.id === itemToCut.id ? { ...item, isCut: true } : item
+      );
+      props.setValue(updatedVal);
+    } else {
+      const itemToCut = props.value[index];
+
+      onCutEntity(
+        itemToCut,
+        () => {
+          props.setValue(
+            props.value.filter((item) => item.id !== itemToCut.id)
+          );
+          setCutEntity(null);
+        },
+        () => {
+          props.setValue(
+            props.value.map((item) =>
+              item.id === itemToCut.id ? removeKeys(item, ["isCut"]) : item
+            )
+          );
+          setCutEntity(null);
+        },
+        fieldIdentifier
+      );
+      const updatedVal = props.value.map((item) =>
+        item.id === itemToCut.id ? { ...item, isCut: true } : item
+      );
+      props.setValue(updatedVal);
+    }
+  };
+
+  const onPasteEntity = () => {
+    const pastedItem = { ...cutEntity().currentCutEntity };
+    delete pastedItem.isCut;
+    if (pastedItem.index) {
+      delete pastedItem.index;
+    }
+    props.setValue([...props.value, pastedItem]);
+    cutEntity().onPasteFunction();
+  };
+
   return (
     <>
       <dialog ref={modalDialog} class="modal">
@@ -570,17 +660,55 @@ const EditRelationToEntityInput: Component = (props) => {
               <Show
                 when={item.__object_type__ === "unreconciled"}
                 fallback={
-                  <li class="">
+                  <li>
+                    {/* Not reconcile list item */}
                     <div class="join mb-2 w-full max-w-full relative">
-                      <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
-                        {modelConfig[item.__object_type__].verbose_name}
+                      <div
+                        class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit"
+                        classList={{ "opacity-50": item.isCut }}
+                      >
+                        {modelConfig[item.__object_type__]?.verbose_name}
                       </div>
-                      <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit">
+                      <div
+                        classList={{ "opacity-50": item.isCut }}
+                        class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit"
+                      >
                         {item.label}
                       </div>
+                      <Show
+                        when={item.isCut}
+                        fallback={
+                          <button
+                            class="join-item btn btn-warning btn-sm btn-square hover:bg-warning/80"
+                            onclick={() =>
+                              doCutEntity(
+                                props.inUnknownStatementType
+                                  ? item.index
+                                  : index()
+                              )
+                            }
+                          >
+                            <Scissors color="black" />
+                          </button>
+                        }
+                      >
+                        <button
+                          class="join-item btn btn-warning btn-sm btn-square"
+                          onclick={() => cutEntity().onUncutFunction()}
+                        >
+                          <ArrowCounterClockwise color="black" />
+                        </button>
+                      </Show>
+
                       <button
+                        classList={{ "opacity-50": item.isCut }}
                         class="join-item btn btn-secondary btn-sm btn-square"
-                        onclick={() => removeSelection(index())}
+                        onclick={() =>
+                          removeSelection(
+                            props.inUnknownStatementType ? item.index : index()
+                          )
+                        }
+                        disabled={item.isCut === true}
                       >
                         <X color="white" />
                       </button>
@@ -589,6 +717,7 @@ const EditRelationToEntityInput: Component = (props) => {
                 }
               >
                 <li class="">
+                  {/* reconcile list option */}
                   <Show when={reconcileModalIndex() === index()}>
                     <dialog ref={reconcileModalDialog} class="modal">
                       <div class="modal-box border-none w-11/12 max-w-full rounded-md p-0 relative bg-transparent">
@@ -642,22 +771,60 @@ const EditRelationToEntityInput: Component = (props) => {
                     <button
                       class="join-item btn btn-warning btn-sm btn-square"
                       onclick={() => openReconcileModalDialogFor(index())}
+                      classList={{ "opacity-50": item.isCut }}
+                      disabled={item.isCut}
                     >
                       <Wrench color="black" />
                     </button>
-                    <div class="join-item btn btn-error btn-sm hover:bg-error text-xs min-w-fit">
+                    <div
+                      class="join-item btn btn-error btn-sm hover:bg-error text-xs min-w-fit"
+                      classList={{ "opacity-50": item.isCut }}
+                    >
                       Unreconciled
                     </div>
-                    <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
+                    <div
+                      class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit"
+                      classList={{ "opacity-50": item.isCut }}
+                    >
                       {modelConfig[item.unreconciled_type].verbose_name}
                     </div>
 
-                    <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit">
+                    <div
+                      class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit"
+                      classList={{ "opacity-50": item.isCut }}
+                    >
                       "<i>{item.label}</i>"
                     </div>
 
+                    <Show
+                      when={item.isCut}
+                      fallback={
+                        <button
+                          class="join-item btn btn-warning btn-sm btn-square hover:bg-warning/80"
+                          onclick={() =>
+                            doCutEntity(
+                              props.inUnknownStatementType
+                                ? item.index
+                                : index()
+                            )
+                          }
+                        >
+                          <Scissors color="black" />
+                        </button>
+                      }
+                    >
+                      <button
+                        class="join-item btn btn-warning btn-sm btn-square"
+                        onclick={() => cutEntity().onUncutFunction()}
+                      >
+                        <ArrowCounterClockwise color="black" />
+                      </button>
+                    </Show>
+
                     <button
                       class="join-item btn btn-secondary btn-sm btn-square"
+                      classList={{ "opacity-50": item.isCut }}
+                      disabled={item.isCut}
                       onclick={() => removeSelection(index())}
                     >
                       <X color="white" />
@@ -667,111 +834,169 @@ const EditRelationToEntityInput: Component = (props) => {
               </Show>
             )}
           </For>
+          <Show
+            when={
+              !props.inUnknownStatementType &&
+              cutEntity() &&
+              cutEntity().currentCutEntity &&
+              (possibleTypeNames.includes(
+                cutEntity().currentCutEntity.__object_type__
+              ) ||
+                (cutEntity().currentCutEntity.__object_type__ ===
+                  "unreconciled" &&
+                  possibleTypeNames.includes(
+                    cutEntity().currentCutEntity.unreconciled_type
+                  ))) &&
+              cutEntity().fieldIdentifier !== fieldIdentifier
+            }
+          >
+            <div class="join join-horizontal mb-4">
+              <button
+                class="btn btn-primary btn-sm btn-square join-item"
+                onclick={onPasteEntity}
+              >
+                <ClipboardText color="white" size={14} />
+              </button>
+              <Show
+                when={
+                  cutEntity().currentCutEntity.__object_type__ ===
+                  "unreconciled"
+                }
+              >
+                <div class="join-item btn btn-sm btn-error   min-w-fit opacity-50">
+                  Unreconciled
+                </div>
+              </Show>
+              <div class="join-item btn btn-sm btn-accent  hover:bg-accent  min-w-fit opacity-50 text-xs ">
+                {
+                  modelConfig[
+                    cutEntity().currentCutEntity.__object_type__ ===
+                    "unreconciled"
+                      ? cutEntity().currentCutEntity.unreconciled_type
+                      : cutEntity().currentCutEntity.__object_type__
+                  ].verbose_name
+                }
+              </div>
+              <div class="join-item  bg-primary text-primary-content opacity-50 text-sm font-normal flex items-center px-2">
+                {cutEntity().currentCutEntity.label}
+              </div>
+            </div>
+          </Show>
         </ul>
+
+        {/* RECONCILE MODE */}
         <Show
           when={props.reconcileMode && reconcileSelected()}
           fallback={
             <>
-              <div class="flex items-center join">
-                <input
-                  onclick={(e) => onChangeInputText(e.currentTarget.value)}
-                  oninput={(e) => onChangeInputText(e.currentTarget.value)}
-                  type="text"
-                  class="input input-bordered w-full join-item"
-                  value={
-                    props.reconcileValue && !reconcileTextChanged()
-                      ? props.reconcileValue
-                      : currentText()
-                  }
-                  onFocusIn={() => setShowMenu(true)}
-                  onFocusOut={() => {
-                    !menuHovered() && setShowMenu(false);
-                  }}
-                  onkeydown={onInputKeyDown}
-                />
-                <button
-                  onclick={onClickAdd}
-                  class="btn btn-secondary btn-square join-item"
-                >
-                  <Plus weight="bold" color="white" />
-                </button>
-              </div>
-              <Show
-                when={
-                  currentText().length > 0 &&
-                  options() &&
-                  options().length === 0 &&
-                  showMenu()
-                }
-              >
-                <div class="text-xs uppercase font-semibold mt-4">
-                  No matches found
+              <Show when={!props.hideInput}>
+                <div class="flex items-center join">
+                  <input
+                    onclick={(e) => onChangeInputText(e.currentTarget.value)}
+                    oninput={(e) => onChangeInputText(e.currentTarget.value)}
+                    type="text"
+                    class="input input-bordered w-full join-item"
+                    value={
+                      props.reconcileValue && !reconcileTextChanged()
+                        ? props.reconcileValue
+                        : currentText()
+                    }
+                    onFocusIn={() => setShowMenu(true)}
+                    onFocusOut={() => {
+                      !menuHovered() && setShowMenu(false);
+                    }}
+                    onkeydown={onInputKeyDown}
+                  />
+                  <button
+                    onclick={onClickAdd}
+                    class="btn btn-secondary btn-square join-item"
+                  >
+                    <Plus weight="bold" color="white" />
+                  </button>
                 </div>
-              </Show>
-              <Show when={options().length > 0 && showMenu()}>
-                <ul
-                  class="max-h-40 overflow-y-scroll border rounded-sm shadow-md mt-2 p-2"
-                  onmouseenter={() => setMenuHovered(true)}
-                  onmouseleave={() => setMenuHovered(false)}
+                <Show
+                  when={
+                    currentText().length > 0 &&
+                    options() &&
+                    options().length === 0 &&
+                    showMenu()
+                  }
                 >
-                  <For each={options()}>
-                    {(option, index) => (
-                      <Switch>
-                        <Match when={index() === focusedItem()}>
-                          <li
-                            class="block join rounded-md mb-5 cursor-pointer"
-                            onclick={() => onSelectOption(option)}
-                            ref={focusedElement}
-                          >
-                            <span
-                              class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold"
-                              classList={{
-                                "bg-accent-focus": index() === focusedItem(),
-                                "bg-accent": index() !== focusedItem(),
-                              }}
+                  <div class="text-xs uppercase font-semibold mt-4">
+                    No matches found
+                  </div>
+                </Show>
+                <Show when={options().length > 0 && showMenu()}>
+                  <ul
+                    class="max-h-40 overflow-y-scroll border rounded-sm shadow-md mt-2 p-2"
+                    onmouseenter={() => setMenuHovered(true)}
+                    onmouseleave={() => setMenuHovered(false)}
+                  >
+                    <For each={options()}>
+                      {(option, index) => (
+                        <Switch>
+                          <Match when={index() === focusedItem()}>
+                            <li
+                              class="block join rounded-md mb-5 cursor-pointer"
+                              onclick={() => onSelectOption(option)}
+                              ref={focusedElement}
                             >
-                              {modelConfig[option.__object_type__].verbose_name}
-                            </span>
-                            <span
-                              class="join-item max-w-fit p-3 text-xs text-primary-content overflow-hidden"
-                              classList={{
-                                "bg-primary-focus": index() === focusedItem(),
-                                "bg-primary": index() !== focusedItem(),
-                              }}
+                              <span
+                                class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold"
+                                classList={{
+                                  "bg-accent-focus": index() === focusedItem(),
+                                  "bg-accent": index() !== focusedItem(),
+                                }}
+                              >
+                                {
+                                  modelConfig[option.__object_type__]
+                                    .verbose_name
+                                }
+                              </span>
+                              <span
+                                class="join-item max-w-fit p-3 text-xs text-primary-content overflow-hidden"
+                                classList={{
+                                  "bg-primary-focus": index() === focusedItem(),
+                                  "bg-primary": index() !== focusedItem(),
+                                }}
+                              >
+                                {option.label}
+                              </span>
+                            </li>
+                          </Match>
+                          <Match when={index() !== focusedItem()}>
+                            <li
+                              class="block join rounded-md mb-5 cursor-pointer "
+                              onclick={() => onSelectOption(option)}
                             >
-                              {option.label}
-                            </span>
-                          </li>
-                        </Match>
-                        <Match when={index() !== focusedItem()}>
-                          <li
-                            class="block join rounded-md mb-5 cursor-pointer "
-                            onclick={() => onSelectOption(option)}
-                          >
-                            <span
-                              class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold text-ellipsis"
-                              classList={{
-                                "bg-accent-focus": index() === focusedItem(),
-                                "bg-accent": index() !== focusedItem(),
-                              }}
-                            >
-                              {modelConfig[option.__object_type__].verbose_name}
-                            </span>
-                            <span
-                              class="join-item max-w-full p-3 text-xs text-primary-content overflow-hidden text-ellipsis"
-                              classList={{
-                                "bg-primary-focus": index() === focusedItem(),
-                                "bg-primary": index() !== focusedItem(),
-                              }}
-                            >
-                              {option.label}
-                            </span>
-                          </li>
-                        </Match>
-                      </Switch>
-                    )}
-                  </For>
-                </ul>
+                              <span
+                                class="join-item bg-accent p-3 uppercase text-xs text-accent-content font-semibold text-ellipsis"
+                                classList={{
+                                  "bg-accent-focus": index() === focusedItem(),
+                                  "bg-accent": index() !== focusedItem(),
+                                }}
+                              >
+                                {
+                                  modelConfig[option.__object_type__]
+                                    .verbose_name
+                                }
+                              </span>
+                              <span
+                                class="join-item max-w-full p-3 text-xs text-primary-content overflow-hidden text-ellipsis"
+                                classList={{
+                                  "bg-primary-focus": index() === focusedItem(),
+                                  "bg-primary": index() !== focusedItem(),
+                                }}
+                              >
+                                {option.label}
+                              </span>
+                            </li>
+                          </Match>
+                        </Switch>
+                      )}
+                    </For>
+                  </ul>
+                </Show>
               </Show>
             </>
           }
@@ -793,6 +1018,20 @@ const EditRelationToEntityInput: Component = (props) => {
               </span>
             </div>
           </div>
+
+          <Show
+            when={
+              reconcileSelected() &&
+              Object.keys(props.otherReconcileOptions).length === 0
+            }
+          >
+            <div></div>
+            <div>
+              <Grid height={12} width={12} class="mr-4 inline-block" /> Loading
+              additional Factoids with &ldquo;
+              <i>{props.reconcileValue}</i>&rdquo;. Please be patient...
+            </div>
+          </Show>
 
           <Show
             when={
@@ -858,7 +1097,10 @@ const EditRelationToEntityInput: Component = (props) => {
                   props.index
                 )
               }
-              disabled={props.loadingSetUnreconcileds}
+              disabled={
+                props.loadingSetUnreconcileds ||
+                Object.keys(props.otherReconcileOptions).length === 0
+              }
             >
               <Show
                 when={props.loadingSetUnreconcileds}
@@ -875,6 +1117,16 @@ const EditRelationToEntityInput: Component = (props) => {
               Cancel
             </button>
           </div>
+          <Show when={props.loadingSetUnreconcileds}>
+            <div>
+              Reconciling &ldquo;<i>{props.reconcileValue}</i>&rdquo; in{" "}
+              {Object.keys(props.otherReconcileOptions).length} Factoids. Please
+              wait...
+            </div>
+            <div class="text-xs">
+              If this takes longer than 30 seconds, please refresh the page
+            </div>
+          </Show>
         </Show>
       </div>
       <Show when={props.certaintyValues && !props.reconcileMode}>

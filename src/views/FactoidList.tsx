@@ -147,7 +147,7 @@ const FactoidList: Component = () => {
                   size="20"
                   class="inline-block"
                 />{" "}
-                Unreconciled
+                Unreconciled / Unknown Type
               </label>
             </fieldset>
             Filter by user

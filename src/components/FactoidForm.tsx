@@ -44,6 +44,25 @@ export const recursiveDeleteId = (obj) => {
 
 export const [cutObject, setCutObject] = createSignal(null);
 
+export const [cutEntity, setCutEntity] = createSignal();
+
+export const onCutEntity = (
+  entity: object,
+  onPasteFunction: () => void,
+  onUncutFunction: () => void,
+  fieldIdentifier: string
+) => {
+  if (cutEntity()) {
+    cutEntity().onUncutFunction();
+  }
+  setCutEntity({
+    currentCutEntity: unwrap(entity),
+    onPasteFunction: onPasteFunction,
+    onUncutFunction: onUncutFunction,
+    fieldIdentifier: fieldIdentifier,
+  });
+};
+
 export const hyphenate = (text) => {
   const partOne = text.slice(0, text.length / 2);
   const partTwo = text.slice(text.length / 2, text.length);
@@ -60,10 +79,8 @@ const FactoidForm: Component = (props) => {
   const setFormData = props.setFormData;
 
   const setData = (value, ...path) => {
-    console.log(value, path);
     setFormData(...path, value);
-    console.log("FormData", unwrap(formData));
-    //("SETTING DATA", unwrap(formData));
+    console.log("Updating data", unwrap(formData));
   };
 
   const addStatement = () => {
@@ -71,6 +88,7 @@ const FactoidForm: Component = (props) => {
       ...formData,
       has_statements: [...formData.has_statements, {}],
     });
+    console.log("Updating data", unwrap(formData));
   };
 
   const deleteStatement = (index) => {
@@ -85,6 +103,7 @@ const FactoidForm: Component = (props) => {
       );
       setFormData({ ...formData, has_statements: newStatements });
     }
+    console.log("Updating data", unwrap(formData));
   };
 
   const onSetFactoidText = (text) => {
@@ -92,9 +111,7 @@ const FactoidForm: Component = (props) => {
   };
 
   const setReviewField = (field, value) => {
-    console.log("setting", field, value);
     setFormData("review", field, value);
-    console.log(formData.review[field]);
   };
 
   const [factoidTextInputFocused, setFactoidTextInputFocused] =
@@ -115,6 +132,19 @@ const FactoidForm: Component = (props) => {
 
   const restoreFromClipboard = () => {
     cutObject().onUncutFunction();
+  };
+
+  const replaceUnknownStatement = (newStatements, index: number) => {
+    const updatedStatements = formData.has_statements
+      .slice(0, index)
+      .concat(
+        unwrap(newStatements).concat(
+          unwrap(formData.has_statements.slice(index + 1))
+        )
+      );
+
+    setFormData({ ...formData, has_statements: updatedStatements });
+    console.log("Updated data", unwrap(formData));
   };
 
   return (
@@ -362,6 +392,13 @@ const FactoidForm: Component = (props) => {
                     factoidLabel={formData.name}
                     currentSource={formData.source}
                     currentFactoidId={formData.id}
+                    replaceUnknownStatement={(newStatementData, ...path) =>
+                      replaceUnknownStatement(
+                        newStatementData,
+                        index(),
+                        ...path
+                      )
+                    }
                   />
                 </div>
               )}
@@ -399,6 +436,7 @@ const FactoidForm: Component = (props) => {
           </div>
         </Show>
       </div>
+
       <Show when={cutObject() !== null}>
         <div class="fixed bottom-2 right-4 bg-neutral rounded-md text-neutral-content p-2 w-64">
           <div class="flex justify-between items-center">

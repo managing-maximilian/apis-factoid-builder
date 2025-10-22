@@ -13,7 +13,6 @@ const FactoidEdit = () => {
 
   createEffect(() => {
     setFormData(loadedData());
-    //console.log("formData", unwrap(formData));
   });
 
   const submitData = async () => {

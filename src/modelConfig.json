@@ -3811,7 +3811,15 @@
                     "promise",
                     "request",
                     "resignationfromrole",
-                    "singingperformance"
+                    "singingperformance",
+                    "siblinginlawrelation",
+                    "guardianship",
+                    "iscousinof",
+                    "isuncleof",
+                    "personreportstoperson",
+                    "roleororganisationinserviceofperson",
+                    "unknownstatementtype",
+                    "parentinlawrelation"
                 ]
             }
         },
@@ -7446,7 +7454,12 @@
         ],
         "subclasses": [
             "parentalrelation",
+            "parentinlawrelation",
             "siblingrelation",
+            "siblinginlawrelation",
+            "guardianship",
+            "isuncleof",
+            "iscousinof",
             "marriagebeginning",
             "marriageend"
         ]
@@ -8891,6 +8904,7 @@
         "description": "A Generic Statement about a Person (to be used when nothing else will work).",
         "parent_classes": [],
         "subclasses": [
+            "unknownstatementtype",
             "communicateswith",
             "activity",
             "naming",
@@ -8936,6 +8950,8 @@
             "genericeducation",
             "request",
             "associationwithplace",
+            "roleororganisationinserviceofperson",
+            "personreportstoperson",
             "resignationfromrole",
             "cancellationofdebt",
             "promise",
@@ -9820,7 +9836,7 @@
         "model_class": null,
         "verbose_name": "Erlaubnis erteilen",
         "verbose_name_plural": "Erlaubnis erteilen",
-        "description": "An order given by someone to do something",
+        "description": "Permission given by someone to do something",
         "parent_classes": [
             "genericstatement"
         ],
@@ -10084,6 +10100,155 @@
         "verbose_name_plural": "Personengruppen",
         "description": "Group of persons identified by a label and URIs.",
         "parent_classes": [],
+        "subclasses": []
+    },
+    "guardianship": {
+        "entity_type": "Statements",
+        "entity_group": "Leben/Familie",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Sachwalter": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            },
+            "Mündel": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Vormundschaft",
+        "verbose_name_plural": "Vormundschaften",
+        "description": "Describes a Guardian/Ward relationship between two persons",
+        "parent_classes": [
+            "genericstatement",
+            "familialrelation"
+        ],
         "subclasses": []
     },
     "illnesstype": {
@@ -11195,6 +11360,297 @@
         "description": "Describes an invitation issued by a person for another person to do something",
         "parent_classes": [
             "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "iscousinof": {
+        "entity_type": "Statements",
+        "entity_group": "Leben/Familie",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Cousins": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Ist Cousin von",
+        "verbose_name_plural": "Sind Cousins von",
+        "description": "Describes cousin relation between two persons. Prefer more precise relationships (brother, father, etc.)",
+        "parent_classes": [
+            "genericstatement",
+            "familialrelation"
+        ],
+        "subclasses": []
+    },
+    "isuncleof": {
+        "entity_type": "Statements",
+        "entity_group": "Leben/Familie",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Onkel_oder_Tante": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            },
+            "Neffe_oder_Nichte": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Ist Onkel/Tante von",
+        "verbose_name_plural": "Sind Onkel/Tanten von",
+        "description": "Describes an uncle/aunt relation to nephew/niece. Prefer more precise relationships (brother, father)",
+        "parent_classes": [
+            "genericstatement",
+            "familialrelation"
         ],
         "subclasses": []
     },
@@ -13239,7 +13695,8 @@
                     "repairofarmour",
                     "transportationofarmour",
                     "persongrouphaslocation",
-                    "inventorycreation"
+                    "inventorycreation",
+                    "unknownstatementtype"
                 ]
             }
         },
@@ -13854,6 +14311,177 @@
         "subclasses": [
             "giftgiving"
         ]
+    },
+    "parentinlawrelation": {
+        "entity_type": "Statements",
+        "entity_group": "Leben/Familie",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "parent_in_law_type": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "Art des Verhältnisses",
+                "help_text": "",
+                "max_length": 16,
+                "choices": [
+                    [
+                        "",
+                        "---------"
+                    ],
+                    [
+                        "schwiegermutter",
+                        "Schwiegermutter"
+                    ],
+                    [
+                        "schwiegervater",
+                        "Schwiegervater"
+                    ]
+                ]
+            }
+        },
+        "relations_to_entities": {
+            "Schwiegereltern": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            },
+            "Schwiegersohn_oder_Schwiegertochter": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Schwiegerelternverhältnis",
+        "verbose_name_plural": "Schwiegerelternverhältnisse",
+        "description": "Describes a Parent-in-Law relationship (father-in-law or mother-in-law). Use two precise relations where known (X is spouse of Y; Y is child of Z)",
+        "parent_classes": [
+            "genericstatement",
+            "familialrelation"
+        ],
+        "subclasses": []
     },
     "parentalrelation": {
         "entity_type": "Statements",
@@ -15174,6 +15802,157 @@
         "verbose_name": "Krankheit einer Person",
         "verbose_name_plural": "Krankheiten einer Person",
         "description": "Describes the illness of a person at a particular time",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "personreportstoperson": {
+        "entity_type": "Statements",
+        "entity_group": "Ämter/Körperschaften",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Vorgesetzter": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "groupofpersons",
+                    "person",
+                    "unreconciled"
+                ]
+            },
+            "Untergeben": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "hat Vorgesetzten",
+        "verbose_name_plural": "hat Vorgesetzten",
+        "description": "PersonReportsToPerson(id, name, self_contenttype, rootobject_ptr, review, start_date, start_start_date, start_end_date, end_date, end_start_date, end_end_date, start_date_written, end_date_written, status, source, references, notes, published, tempentityclass_ptr, created_by, created_when, modified_by, modified_when, internal_notes, schuh_index_id, alternative_schuh_ids, reconcile_text, head_statement, certainty, certainty_values, genericstatement_ptr)",
         "parent_classes": [
             "genericstatement"
         ],
@@ -18086,6 +18865,157 @@
         ],
         "subclasses": []
     },
+    "roleororganisationinserviceofperson": {
+        "entity_type": "Statements",
+        "entity_group": "Ämter/Körperschaften",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Amt_oder_Organisation": {
+                "property_class": null,
+                "allowed_types": [
+                    "organisation",
+                    "role",
+                    "foundation",
+                    "unreconciled"
+                ]
+            },
+            "Person": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Amt/Organisation im Dienst von",
+        "verbose_name_plural": "Ämter/Organisationen im Dienst von",
+        "description": "RoleOrOrganisationInServiceOfPerson(id, name, self_contenttype, rootobject_ptr, review, start_date, start_start_date, start_end_date, end_date, end_start_date, end_end_date, start_date_written, end_date_written, status, source, references, notes, published, tempentityclass_ptr, created_by, created_when, modified_by, modified_when, internal_notes, schuh_index_id, alternative_schuh_ids, reconcile_text, head_statement, certainty, certainty_values, genericstatement_ptr)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "roletype": {
         "entity_type": "Entities",
         "entity_group": "Ämter/Körperschaften",
@@ -18359,6 +19289,177 @@
             "activity",
             "creationact",
             "textualcreationact"
+        ],
+        "subclasses": []
+    },
+    "siblinginlawrelation": {
+        "entity_type": "Statements",
+        "entity_group": "Leben/Familie",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "in_law_type": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "Art des Verhältnisses",
+                "help_text": "",
+                "max_length": 14,
+                "choices": [
+                    [
+                        "",
+                        "---------"
+                    ],
+                    [
+                        "schwager",
+                        "Schwager"
+                    ],
+                    [
+                        "schwagerin",
+                        "Schwagerin"
+                    ]
+                ]
+            }
+        },
+        "relations_to_entities": {
+            "Person_mit_Schwager_oder_Schwägerin": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            },
+            "Schwager_oder_Schwägerin": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Schwager Verhältnis",
+        "verbose_name_plural": "Schwager Verhältnisse",
+        "description": "Describes an Brother-in-Law or Sister-in-Law relationship. Due to ambiguity (sibling of spouse/spouse of sibling),\n    only use this when a more precise description (marriage and sibling relationship) are unknown.\n    ",
+        "parent_classes": [
+            "genericstatement",
+            "familialrelation"
         ],
         "subclasses": []
     },
@@ -20352,6 +21453,296 @@
         "subclasses": [
             "transportationofarmour"
         ]
+    },
+    "unknownstatementtype": {
+        "entity_type": "Statements",
+        "entity_group": "Andere",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 1000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "autosuggested_statement_name": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "autosuggested statement name",
+                "help_text": "",
+                "max_length": 500
+            },
+            "suggested_statement": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "suggested statement",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "unknown_relation": {
+                "property_class": null,
+                "allowed_types": [
+                    "conceptualobject",
+                    "family",
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "physicalobject",
+                    "place",
+                    "role",
+                    "task",
+                    "artisticwork",
+                    "compositeconceptualobject",
+                    "compositephysicalobject",
+                    "fictionalperson",
+                    "foundation",
+                    "image",
+                    "musicwork",
+                    "textualwork",
+                    "compositetextualwork",
+                    "dedicatorytext",
+                    "manuscript",
+                    "poem",
+                    "preface",
+                    "printedwork",
+                    "woodcut",
+                    "book",
+                    "leaflet",
+                    "arms",
+                    "armour",
+                    "armourpart",
+                    "fictionalplace",
+                    "taxesandincome",
+                    "rightstoplace",
+                    "personwithproxy",
+                    "inventory",
+                    "epitaph",
+                    "unreconciled",
+                    "dayinreligiouscalendar"
+                ]
+            }
+        },
+        "relations_to_statements": {
+            "corrected_statements": {
+                "property_class": null,
+                "allowed_types": [
+                    "genericstatement",
+                    "activity",
+                    "assignmenttorole",
+                    "birth",
+                    "death",
+                    "dedication",
+                    "election",
+                    "familialrelation",
+                    "gendering",
+                    "musicperformance",
+                    "naming",
+                    "order",
+                    "organisationlocation",
+                    "payment",
+                    "removalfromrole",
+                    "roleoccupation",
+                    "creationact",
+                    "creationcommission",
+                    "marriagebeginning",
+                    "marriageend",
+                    "ownershiptransfer",
+                    "parentalrelation",
+                    "performanceoftask",
+                    "performanceofwork",
+                    "siblingrelation",
+                    "armourcreationact",
+                    "artworkcreationact",
+                    "assemblyofcompositeobject",
+                    "creationoforganisation",
+                    "textualcreationact",
+                    "armourassemblyact",
+                    "authoring",
+                    "preparationofconceptualtext",
+                    "printing",
+                    "redacting",
+                    "secretarialact",
+                    "communicateswith",
+                    "giftgiving",
+                    "transportationofobject",
+                    "participationinevent",
+                    "utilisationinevent",
+                    "decorationofarmour",
+                    "repairofarmour",
+                    "transportationofarmour",
+                    "familymembership",
+                    "acceptanceoforder",
+                    "verschreibung",
+                    "groupmembership",
+                    "genericrelationship",
+                    "textualperformance",
+                    "debtowed",
+                    "depicitionofpersoninart",
+                    "textualcitationallusion",
+                    "artworkhasadditionalname",
+                    "dispute",
+                    "persongrouphaslocation",
+                    "baptism",
+                    "burial",
+                    "ennoblement",
+                    "eventcharacterisation",
+                    "grantingpermission",
+                    "inventorycreation",
+                    "invitation",
+                    "journey",
+                    "objecthaslocation",
+                    "organisationispartoforganisation",
+                    "textreferencesobject",
+                    "genericeducation",
+                    "graduation",
+                    "matriculation",
+                    "associationwithplace",
+                    "cancellationofdebt",
+                    "churchservice",
+                    "contract",
+                    "grantingofdispensation",
+                    "grantingofindulgence",
+                    "individualmusicalperformance",
+                    "instrumentalperformance",
+                    "legitimacyofbirth",
+                    "personhasillness",
+                    "presentationforrole",
+                    "promise",
+                    "request",
+                    "resignationfromrole",
+                    "singingperformance",
+                    "siblinginlawrelation",
+                    "guardianship",
+                    "iscousinof",
+                    "isuncleof",
+                    "personreportstoperson",
+                    "roleororganisationinserviceofperson",
+                    "unknownstatementtype",
+                    "parentinlawrelation"
+                ]
+            }
+        },
+        "model_class": null,
+        "verbose_name": "Unknown Statement Type",
+        "verbose_name_plural": "Unknown Statement Type",
+        "description": "Fallback statement type when the correct type does not exist or cannot by identified. This should be\n    used primarily by AutoAPIS, not manually created.",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
     },
     "unreconciled": {
         "entity_type": "Unreconciled",
