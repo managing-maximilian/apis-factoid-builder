@@ -18,7 +18,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -170,7 +170,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -309,6 +309,170 @@
             "performanceofwork"
         ]
     },
+    "additionoftexttomanuscript": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Manuskript": {
+                "property_class": null,
+                "allowed_types": [
+                    "manuscript",
+                    "unreconciled"
+                ]
+            },
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "compositetextualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "inventory",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "person": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Hinzufügung von Text zum Manuskript",
+        "verbose_name_plural": "Hinzufügung von Text zum Manuskript",
+        "description": "Describes the addition of text to a manuscript (analogous to printing: i.e. Text 1 was written by hand in Manuscript A)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "allowancetype": {
         "entity_type": "Entities",
         "entity_group": "Allgemein",
@@ -328,7 +492,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -412,6 +576,162 @@
         ],
         "subclasses": []
     },
+    "apologyfornonattendance": {
+        "entity_type": "Statements",
+        "entity_group": "Allgemein",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Ereignis": {
+                "property_class": null,
+                "allowed_types": [
+                    "genericevent",
+                    "battle",
+                    "festivity",
+                    "militarycampaign",
+                    "tournament",
+                    "unreconciled"
+                ]
+            },
+            "Abwesende_Person": {
+                "property_class": null,
+                "allowed_types": [
+                    "family",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "personwithproxy",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Bitte um Entschuldigung für Abwesenheit",
+        "verbose_name_plural": "Bitten um Entschuldigung für Abwesenheit",
+        "description": "Person apologises for not attending event",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "armour": {
         "entity_type": "Entities",
         "entity_group": "Harnische/Waffen",
@@ -431,7 +751,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -552,7 +872,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -715,7 +1035,8 @@
                     "rightstoplace",
                     "inventory",
                     "epitaph",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -751,7 +1072,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -912,7 +1233,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -1040,7 +1361,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -1160,7 +1481,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -1271,7 +1592,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -1383,7 +1704,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -1532,7 +1853,8 @@
                     "rightstoplace",
                     "inventory",
                     "epitaph",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -1567,7 +1889,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -1725,7 +2047,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -1889,7 +2211,8 @@
                     "rightstoplace",
                     "inventory",
                     "epitaph",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -1926,7 +2249,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -2092,7 +2415,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -2240,7 +2563,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -2405,7 +2728,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -2572,7 +2895,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -2684,7 +3007,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -2832,7 +3155,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -2946,7 +3269,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -3119,7 +3442,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -3271,7 +3594,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -3457,7 +3780,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -3560,7 +3883,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -3819,7 +4142,24 @@
                     "personreportstoperson",
                     "roleororganisationinserviceofperson",
                     "unknownstatementtype",
-                    "parentinlawrelation"
+                    "parentinlawrelation",
+                    "heir",
+                    "apologyfornonattendance",
+                    "deliveryoftext",
+                    "witnesstosigning",
+                    "additionoftexttomanuscript",
+                    "textannounces",
+                    "textasksforpatronage",
+                    "textexpresseslamentation",
+                    "textexpressesthanks",
+                    "textmakesnegativestatementaboutperson",
+                    "textmakespositivestatementaboutperson",
+                    "textreferencesevent",
+                    "compositetextualworkiscomposedof",
+                    "editing",
+                    "translation",
+                    "establishmentofendowment",
+                    "textreferstoperson"
                 ]
             }
         },
@@ -3851,7 +4191,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -3965,7 +4305,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -4081,7 +4421,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -4177,6 +4517,159 @@
             "inventory"
         ]
     },
+    "compositetextualworkiscomposedof": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Sammelwerk": {
+                "property_class": null,
+                "allowed_types": [
+                    "compositetextualwork",
+                    "inventory",
+                    "unreconciled"
+                ]
+            },
+            "Texte": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Sammelwerk ist zusammengestellt aus",
+        "verbose_name_plural": "Sammelwerk ist zusammengestellt aus",
+        "description": "Describes a composite text being composed of its part texts",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "conceptualobject": {
         "entity_type": "Entities",
         "entity_group": "Andere",
@@ -4196,7 +4689,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -4314,7 +4807,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -4509,7 +5002,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -4658,7 +5151,8 @@
                     "rightstoplace",
                     "inventory",
                     "epitaph",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -4700,7 +5194,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -4874,7 +5368,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -5035,7 +5529,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -5167,7 +5661,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -5270,7 +5764,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -5418,7 +5912,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -5628,7 +6122,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -5801,7 +6295,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -5908,7 +6402,11 @@
             "enthalten_in": {
                 "property_class": null,
                 "allowed_types": [
+                    "textualwork",
                     "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "epitaph",
                     "unreconciled"
                 ]
             },
@@ -5949,7 +6447,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -6062,7 +6560,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -6146,6 +6644,198 @@
         ],
         "subclasses": []
     },
+    "deliveryoftext": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "manuscript",
+                    "poem",
+                    "preface",
+                    "book",
+                    "leaflet",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "Absender_von_Text": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            },
+            "Überbringer_von_Text": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            },
+            "Empfänger_des_Textes": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            },
+            "Absendeort": {
+                "property_class": null,
+                "allowed_types": [
+                    "place",
+                    "unreconciled"
+                ]
+            },
+            "Standort_des_Empfängers": {
+                "property_class": null,
+                "allowed_types": [
+                    "place",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Überbringung von Text",
+        "verbose_name_plural": "Überbringungen von Texten",
+        "description": "Describes the delivery of a text/manuscript/document to an intended recipient",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "depicitionofpersoninart": {
         "entity_type": "Statements",
         "entity_group": "Kunst",
@@ -6165,7 +6855,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -6329,7 +7019,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -6500,7 +7190,8 @@
                     "rightstoplace",
                     "inventory",
                     "epitaph",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -6509,6 +7200,165 @@
         "verbose_name": "Streit",
         "verbose_name_plural": "Streite",
         "description": "Describes a dispute — both formal legal proceedings and ad hoc disputes — between parties (persons or groups),\n    with references to involved parties and presiding persons, and object of dispute",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "editing": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "compositetextualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "leaflet",
+                    "inventory",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "Herausgeber": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Herausgeberschaft",
+        "verbose_name_plural": "Herausgeberschaften",
+        "description": "Describes the editing of a textual work by a person",
         "parent_classes": [
             "genericstatement"
         ],
@@ -6533,7 +7383,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -6636,7 +7486,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -6739,7 +7589,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -6905,7 +7755,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7075,7 +7925,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7169,6 +8019,310 @@
         ],
         "subclasses": []
     },
+    "establishmentofendowment": {
+        "entity_type": "Statements",
+        "entity_group": "Allgemein",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "monetary_amount": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "monetary amount",
+                "help_text": "",
+                "max_length": 200
+            },
+            "currency": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "currency",
+                "help_text": "",
+                "max_length": 200
+            }
+        },
+        "relations_to_entities": {
+            "Stiftung_errichtet": {
+                "property_class": null,
+                "allowed_types": [
+                    "foundation",
+                    "unreconciled"
+                ]
+            },
+            "errichtet_von": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "personwithproxy",
+                    "unreconciled"
+                ]
+            },
+            "zusätzliche_Inhalte_der_Stiftung": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "physicalobject",
+                    "place",
+                    "artisticwork",
+                    "compositephysicalobject",
+                    "manuscript",
+                    "printedwork",
+                    "book",
+                    "leaflet",
+                    "arms",
+                    "armour",
+                    "armourpart",
+                    "taxesandincome",
+                    "unreconciled",
+                    "indeterminatephysicalobject"
+                ]
+            }
+        },
+        "relations_to_statements": {
+            "Zweck_der_Stiftung": {
+                "property_class": null,
+                "allowed_types": [
+                    "genericstatement",
+                    "activity",
+                    "assignmenttorole",
+                    "birth",
+                    "death",
+                    "dedication",
+                    "election",
+                    "familialrelation",
+                    "gendering",
+                    "musicperformance",
+                    "naming",
+                    "order",
+                    "organisationlocation",
+                    "payment",
+                    "removalfromrole",
+                    "roleoccupation",
+                    "creationact",
+                    "creationcommission",
+                    "marriagebeginning",
+                    "marriageend",
+                    "ownershiptransfer",
+                    "parentalrelation",
+                    "performanceoftask",
+                    "performanceofwork",
+                    "siblingrelation",
+                    "armourcreationact",
+                    "artworkcreationact",
+                    "assemblyofcompositeobject",
+                    "creationoforganisation",
+                    "textualcreationact",
+                    "armourassemblyact",
+                    "authoring",
+                    "preparationofconceptualtext",
+                    "printing",
+                    "redacting",
+                    "secretarialact",
+                    "communicateswith",
+                    "giftgiving",
+                    "transportationofobject",
+                    "participationinevent",
+                    "utilisationinevent",
+                    "decorationofarmour",
+                    "repairofarmour",
+                    "transportationofarmour",
+                    "familymembership",
+                    "acceptanceoforder",
+                    "verschreibung",
+                    "groupmembership",
+                    "genericrelationship",
+                    "textualperformance",
+                    "debtowed",
+                    "depicitionofpersoninart",
+                    "textualcitationallusion",
+                    "artworkhasadditionalname",
+                    "dispute",
+                    "persongrouphaslocation",
+                    "baptism",
+                    "burial",
+                    "ennoblement",
+                    "eventcharacterisation",
+                    "grantingpermission",
+                    "inventorycreation",
+                    "invitation",
+                    "journey",
+                    "objecthaslocation",
+                    "organisationispartoforganisation",
+                    "textreferencesobject",
+                    "genericeducation",
+                    "graduation",
+                    "matriculation",
+                    "associationwithplace",
+                    "cancellationofdebt",
+                    "churchservice",
+                    "contract",
+                    "grantingofdispensation",
+                    "grantingofindulgence",
+                    "individualmusicalperformance",
+                    "instrumentalperformance",
+                    "legitimacyofbirth",
+                    "personhasillness",
+                    "presentationforrole",
+                    "promise",
+                    "request",
+                    "resignationfromrole",
+                    "singingperformance",
+                    "siblinginlawrelation",
+                    "guardianship",
+                    "iscousinof",
+                    "isuncleof",
+                    "personreportstoperson",
+                    "roleororganisationinserviceofperson",
+                    "unknownstatementtype",
+                    "parentinlawrelation",
+                    "heir",
+                    "apologyfornonattendance",
+                    "deliveryoftext",
+                    "witnesstosigning",
+                    "additionoftexttomanuscript",
+                    "textannounces",
+                    "textasksforpatronage",
+                    "textexpresseslamentation",
+                    "textexpressesthanks",
+                    "textmakesnegativestatementaboutperson",
+                    "textmakespositivestatementaboutperson",
+                    "textreferencesevent",
+                    "compositetextualworkiscomposedof",
+                    "editing",
+                    "translation",
+                    "establishmentofendowment",
+                    "textreferstoperson"
+                ]
+            }
+        },
+        "model_class": null,
+        "verbose_name": "Errichtung einer Stiftung",
+        "verbose_name_plural": "Errichtungen von Stiftungen",
+        "description": "EstablishmentOfEndowment(id, name, self_contenttype, rootobject_ptr, review, start_date, start_start_date, start_end_date, end_date, end_start_date, end_end_date, start_date_written, end_date_written, status, source, references, notes, published, tempentityclass_ptr, created_by, created_when, modified_by, modified_when, internal_notes, schuh_index_id, alternative_schuh_ids, reconcile_text, head_statement, certainty, certainty_values, genericstatement_ptr, monetary_amount, currency)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "eventcharacterisation": {
         "entity_type": "Statements",
         "entity_group": "Andere",
@@ -7188,7 +8342,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7340,7 +8494,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7483,7 +8637,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7601,7 +8755,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7749,7 +8903,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7861,7 +9015,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -7973,7 +9127,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -8085,7 +9239,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -8197,7 +9351,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -8364,7 +9518,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -8537,7 +9691,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -8652,7 +9806,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -8793,7 +9947,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -8911,6 +10065,7 @@
             "gendering",
             "organisationispartoforganisation",
             "participationinevent",
+            "apologyfornonattendance",
             "utilisationinevent",
             "transportationofobject",
             "dedication",
@@ -8925,6 +10080,7 @@
             "assignmenttorole",
             "removalfromrole",
             "familialrelation",
+            "heir",
             "familymembership",
             "payment",
             "order",
@@ -8962,7 +10118,22 @@
             "personhasillness",
             "individualmusicalperformance",
             "churchservice",
-            "contract"
+            "contract",
+            "witnesstosigning",
+            "deliveryoftext",
+            "textreferstoperson",
+            "textmakespositivestatementaboutperson",
+            "textmakesnegativestatementaboutperson",
+            "textexpresseslamentation",
+            "textasksforpatronage",
+            "textexpressesthanks",
+            "textreferencesevent",
+            "textannounces",
+            "additionoftexttomanuscript",
+            "compositetextualworkiscomposedof",
+            "translation",
+            "editing",
+            "establishmentofendowment"
         ]
     },
     "giftgiving": {
@@ -8984,7 +10155,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -9120,7 +10291,8 @@
                     "armour",
                     "armourpart",
                     "rightstoplace",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             },
             "vorbesitzer": {
@@ -9173,7 +10345,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -9336,7 +10508,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -9512,7 +10684,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -9674,7 +10846,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -9861,7 +11033,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10011,7 +11183,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10121,7 +11293,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10251,6 +11423,160 @@
         ],
         "subclasses": []
     },
+    "heir": {
+        "entity_type": "Statements",
+        "entity_group": "Leben/Familie",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Erblasser": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            },
+            "Erbe": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Erbe",
+        "verbose_name_plural": "Erbe",
+        "description": "Describes a Person (or Group) being the heir of a Person (or Group)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "illnesstype": {
         "entity_type": "Entities",
         "entity_group": "Leben/Familie",
@@ -10270,7 +11596,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10373,7 +11699,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10468,6 +11794,118 @@
             "woodcut"
         ]
     },
+    "indeterminatephysicalobject": {
+        "entity_type": "Entities",
+        "entity_group": "Andere",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {},
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "indeterminate physical object",
+        "verbose_name_plural": "unbestimmte physische Objekte",
+        "description": "A non-specific or generic physical object, e.g. 'some candles', 'Birnenkompott', rather than a single, specific entity",
+        "parent_classes": [
+            "physicalobject"
+        ],
+        "subclasses": []
+    },
     "individualmusicalperformance": {
         "entity_type": "Statements",
         "entity_group": "Musik",
@@ -10487,7 +11925,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10641,7 +12079,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10744,7 +12182,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -10903,7 +12341,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -11017,7 +12455,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -11186,7 +12624,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -11382,7 +12820,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -11524,7 +12962,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -11673,7 +13111,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -11777,7 +13215,7 @@
             }
         },
         "relations_to_entities": {
-            "Reisende_PersonGruppe": {
+            "Reisende_Person_oder_Gruppe": {
                 "property_class": null,
                 "allowed_types": [
                     "groupofpersons",
@@ -11848,6 +13286,109 @@
         ],
         "subclasses": []
     },
+    "language": {
+        "entity_type": "Entities",
+        "entity_group": "Allgemein",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {},
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Sprache",
+        "verbose_name_plural": "Sprachen",
+        "description": "Language(id, name, self_contenttype, rootobject_ptr, review, start_date, start_start_date, start_end_date, end_date, end_start_date, end_end_date, start_date_written, end_date_written, status, source, references, notes, published, tempentityclass_ptr, typology_ptr)",
+        "parent_classes": [
+            "object",
+            "model",
+            "rootobject",
+            "abstractentity",
+            "tempentityclass",
+            "typology"
+        ],
+        "subclasses": []
+    },
     "leaflet": {
         "entity_type": "Entities",
         "entity_group": "Text",
@@ -11867,7 +13408,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -11981,7 +13522,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -12144,7 +13685,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -12257,7 +13798,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -12407,7 +13948,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -12549,7 +14090,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -12698,7 +14239,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -12810,7 +14351,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -12985,7 +14526,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -13088,7 +14629,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -13200,7 +14741,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -13381,7 +14922,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -13498,7 +15039,8 @@
                     "arms",
                     "armour",
                     "armourpart",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             },
             "Ort": {
@@ -13538,7 +15080,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -13691,11 +15233,13 @@
                     "secretarialact",
                     "giftgiving",
                     "transportationofobject",
+                    "participationinevent",
                     "decorationofarmour",
                     "repairofarmour",
                     "transportationofarmour",
                     "persongrouphaslocation",
                     "inventorycreation",
+                    "journey",
                     "unknownstatementtype"
                 ]
             }
@@ -13728,7 +15272,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -13840,7 +15384,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -13992,7 +15536,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -14141,7 +15685,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -14277,7 +15821,8 @@
                     "armour",
                     "armourpart",
                     "rightstoplace",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             },
             "vorbesitzer": {
@@ -14331,7 +15876,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -14502,7 +16047,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -14693,7 +16238,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -14849,7 +16394,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -15029,7 +16574,9 @@
                     "person",
                     "foundation",
                     "personwithproxy",
-                    "unreconciled"
+                    "unreconciled",
+                    "pension",
+                    "salary"
                 ]
             }
         },
@@ -15038,6 +16585,7 @@
                 "property_class": null,
                 "allowed_types": [
                     "activity",
+                    "musicperformance",
                     "roleoccupation",
                     "creationact",
                     "creationcommission",
@@ -15061,7 +16609,11 @@
                     "repairofarmour",
                     "transportationofarmour",
                     "textualperformance",
-                    "inventorycreation"
+                    "inventorycreation",
+                    "churchservice",
+                    "individualmusicalperformance",
+                    "instrumentalperformance",
+                    "singingperformance"
                 ]
             }
         },
@@ -15072,6 +16624,140 @@
         "parent_classes": [
             "genericstatement"
         ],
+        "subclasses": []
+    },
+    "pension": {
+        "entity_type": "Entities",
+        "entity_group": "Ämter/Körperschaften",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "amount_per_annum": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "amount per annum",
+                "help_text": "",
+                "max_length": 200
+            },
+            "currency": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "currency",
+                "help_text": "",
+                "max_length": 200
+            }
+        },
+        "relations_to_entities": {
+            "Rentenempfänger": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Renten",
+        "verbose_name_plural": null,
+        "description": "Represents a \"pot of money\" from which a person may be paid, for use as a Zahlungsquelle option.\n    Does *not* express that someone receives a salary — use Zahlung statement",
+        "parent_classes": [],
         "subclasses": []
     },
     "performanceoftask": {
@@ -15093,7 +16779,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -15264,7 +16950,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -15412,7 +17098,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -15492,6 +17178,13 @@
                 "default": "",
                 "verbose_name": "reconcile text",
                 "help_text": ""
+            },
+            "person_outside_timeframe": {
+                "field_type": "bool",
+                "blank": true,
+                "default": false,
+                "verbose_name": "person outside timeframe",
+                "help_text": "Person lived well outside the timeframe of the project and should not be part of, e.g. social/relational networks. E.g. Aristotle"
             }
         },
         "relations_to_entities": {},
@@ -15522,7 +17215,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -15671,7 +17364,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -15826,7 +17519,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -15977,7 +17670,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -16118,7 +17811,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -16208,6 +17901,7 @@
         "description": "A physical object (rather than a conceptual object). Where possible, use specific subtypes (Work, Music Work, Armour)",
         "parent_classes": [],
         "subclasses": [
+            "indeterminatephysicalobject",
             "compositephysicalobject",
             "armourpart",
             "arms",
@@ -16233,7 +17927,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -16343,7 +18037,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -16456,7 +18150,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -16569,7 +18263,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -16694,9 +18388,11 @@
                 "property_class": null,
                 "allowed_types": [
                     "textualwork",
+                    "compositetextualwork",
                     "dedicatorytext",
                     "poem",
                     "preface",
+                    "inventory",
                     "epitaph",
                     "unreconciled"
                 ]
@@ -16734,7 +18430,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -16918,7 +18614,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -17034,7 +18730,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -17212,7 +18908,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -17407,7 +19103,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -17572,7 +19268,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -17698,7 +19394,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -17856,7 +19552,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -18029,7 +19725,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -18225,7 +19921,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -18380,7 +20076,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -18507,7 +20203,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -18610,7 +20306,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -18736,7 +20432,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -18884,7 +20580,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -19035,7 +20731,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -19127,6 +20823,140 @@
         ],
         "subclasses": []
     },
+    "salary": {
+        "entity_type": "Entities",
+        "entity_group": "Ämter/Körperschaften",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "amount_per_annum": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "amount per annum",
+                "help_text": "",
+                "max_length": 200
+            },
+            "currency": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "currency",
+                "help_text": "",
+                "max_length": 200
+            }
+        },
+        "relations_to_entities": {
+            "Gehaltsempfänger": {
+                "property_class": null,
+                "allowed_types": [
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Gehälter",
+        "verbose_name_plural": null,
+        "description": "Represents a \"pot of money\" from which a person may be paid, for use as a Zahlungsquelle option.\n    Does *not* express that someone receives a salary — use Zahlung statement",
+        "parent_classes": [],
+        "subclasses": []
+    },
     "secretarialact": {
         "entity_type": "Statements",
         "entity_group": "Text",
@@ -19146,7 +20976,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -19271,9 +21101,11 @@
                 "property_class": null,
                 "allowed_types": [
                     "textualwork",
+                    "compositetextualwork",
                     "dedicatorytext",
                     "poem",
                     "preface",
+                    "inventory",
                     "epitaph",
                     "unreconciled"
                 ]
@@ -19311,7 +21143,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -19482,7 +21314,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -19673,7 +21505,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -19832,7 +21664,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -19935,7 +21767,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -20045,7 +21877,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -20160,6 +21992,1298 @@
         "parent_classes": [],
         "subclasses": []
     },
+    "textannounces": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {},
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Text kündigt an",
+        "verbose_name_plural": "Text kündigt an",
+        "description": "Describes an Announcement of something (e.g. in a text): \"I will write a poem about Maximilian\" (to link the text to the author, use Autorenschaft; to describe the event, use Charakterisierung von Ereignis)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "textasksforpatronage": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "patron": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Text bittet um Unterstützung",
+        "verbose_name_plural": "Text bittet um Unterstützung",
+        "description": "Records a text asking a person for patronage for the author (to link the text to the author, use Autorenschaft)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "textexpresseslamentation": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {
+            "statement": {
+                "property_class": null,
+                "allowed_types": [
+                    "genericstatement",
+                    "activity",
+                    "assignmenttorole",
+                    "birth",
+                    "death",
+                    "dedication",
+                    "election",
+                    "familialrelation",
+                    "gendering",
+                    "musicperformance",
+                    "naming",
+                    "order",
+                    "organisationlocation",
+                    "payment",
+                    "removalfromrole",
+                    "roleoccupation",
+                    "creationact",
+                    "creationcommission",
+                    "marriagebeginning",
+                    "marriageend",
+                    "ownershiptransfer",
+                    "parentalrelation",
+                    "performanceoftask",
+                    "performanceofwork",
+                    "siblingrelation",
+                    "armourcreationact",
+                    "artworkcreationact",
+                    "assemblyofcompositeobject",
+                    "creationoforganisation",
+                    "textualcreationact",
+                    "armourassemblyact",
+                    "authoring",
+                    "preparationofconceptualtext",
+                    "printing",
+                    "redacting",
+                    "secretarialact",
+                    "communicateswith",
+                    "giftgiving",
+                    "transportationofobject",
+                    "participationinevent",
+                    "utilisationinevent",
+                    "decorationofarmour",
+                    "repairofarmour",
+                    "transportationofarmour",
+                    "familymembership",
+                    "acceptanceoforder",
+                    "verschreibung",
+                    "groupmembership",
+                    "genericrelationship",
+                    "textualperformance",
+                    "debtowed",
+                    "depicitionofpersoninart",
+                    "textualcitationallusion",
+                    "artworkhasadditionalname",
+                    "dispute",
+                    "persongrouphaslocation",
+                    "baptism",
+                    "burial",
+                    "ennoblement",
+                    "eventcharacterisation",
+                    "grantingpermission",
+                    "inventorycreation",
+                    "invitation",
+                    "journey",
+                    "objecthaslocation",
+                    "organisationispartoforganisation",
+                    "textreferencesobject",
+                    "genericeducation",
+                    "graduation",
+                    "matriculation",
+                    "associationwithplace",
+                    "cancellationofdebt",
+                    "churchservice",
+                    "contract",
+                    "grantingofdispensation",
+                    "grantingofindulgence",
+                    "individualmusicalperformance",
+                    "instrumentalperformance",
+                    "legitimacyofbirth",
+                    "personhasillness",
+                    "presentationforrole",
+                    "promise",
+                    "request",
+                    "resignationfromrole",
+                    "singingperformance",
+                    "siblinginlawrelation",
+                    "guardianship",
+                    "iscousinof",
+                    "isuncleof",
+                    "personreportstoperson",
+                    "roleororganisationinserviceofperson",
+                    "unknownstatementtype",
+                    "parentinlawrelation",
+                    "heir",
+                    "apologyfornonattendance",
+                    "deliveryoftext",
+                    "witnesstosigning",
+                    "additionoftexttomanuscript",
+                    "textannounces",
+                    "textasksforpatronage",
+                    "textexpresseslamentation",
+                    "textexpressesthanks",
+                    "textmakesnegativestatementaboutperson",
+                    "textmakespositivestatementaboutperson",
+                    "textreferencesevent",
+                    "compositetextualworkiscomposedof",
+                    "editing",
+                    "translation",
+                    "establishmentofendowment",
+                    "textreferstoperson"
+                ]
+            }
+        },
+        "model_class": null,
+        "verbose_name": "Text drückt Klage aus",
+        "verbose_name_plural": "Text drückt Klage aus",
+        "description": "Records a text lamenting a situation (to link the text to the author of the text, use Autorenschaft)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "textexpressesthanks": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {
+            "Danke_für": {
+                "property_class": null,
+                "allowed_types": [
+                    "genericstatement",
+                    "activity",
+                    "assignmenttorole",
+                    "birth",
+                    "death",
+                    "dedication",
+                    "election",
+                    "familialrelation",
+                    "gendering",
+                    "musicperformance",
+                    "naming",
+                    "order",
+                    "organisationlocation",
+                    "payment",
+                    "removalfromrole",
+                    "roleoccupation",
+                    "creationact",
+                    "creationcommission",
+                    "marriagebeginning",
+                    "marriageend",
+                    "ownershiptransfer",
+                    "parentalrelation",
+                    "performanceoftask",
+                    "performanceofwork",
+                    "siblingrelation",
+                    "armourcreationact",
+                    "artworkcreationact",
+                    "assemblyofcompositeobject",
+                    "creationoforganisation",
+                    "textualcreationact",
+                    "armourassemblyact",
+                    "authoring",
+                    "preparationofconceptualtext",
+                    "printing",
+                    "redacting",
+                    "secretarialact",
+                    "communicateswith",
+                    "giftgiving",
+                    "transportationofobject",
+                    "participationinevent",
+                    "utilisationinevent",
+                    "decorationofarmour",
+                    "repairofarmour",
+                    "transportationofarmour",
+                    "familymembership",
+                    "acceptanceoforder",
+                    "verschreibung",
+                    "groupmembership",
+                    "genericrelationship",
+                    "textualperformance",
+                    "debtowed",
+                    "depicitionofpersoninart",
+                    "textualcitationallusion",
+                    "artworkhasadditionalname",
+                    "dispute",
+                    "persongrouphaslocation",
+                    "baptism",
+                    "burial",
+                    "ennoblement",
+                    "eventcharacterisation",
+                    "grantingpermission",
+                    "inventorycreation",
+                    "invitation",
+                    "journey",
+                    "objecthaslocation",
+                    "organisationispartoforganisation",
+                    "textreferencesobject",
+                    "genericeducation",
+                    "graduation",
+                    "matriculation",
+                    "associationwithplace",
+                    "cancellationofdebt",
+                    "churchservice",
+                    "contract",
+                    "grantingofdispensation",
+                    "grantingofindulgence",
+                    "individualmusicalperformance",
+                    "instrumentalperformance",
+                    "legitimacyofbirth",
+                    "personhasillness",
+                    "presentationforrole",
+                    "promise",
+                    "request",
+                    "resignationfromrole",
+                    "singingperformance",
+                    "siblinginlawrelation",
+                    "guardianship",
+                    "iscousinof",
+                    "isuncleof",
+                    "personreportstoperson",
+                    "roleororganisationinserviceofperson",
+                    "unknownstatementtype",
+                    "parentinlawrelation",
+                    "heir",
+                    "apologyfornonattendance",
+                    "deliveryoftext",
+                    "witnesstosigning",
+                    "additionoftexttomanuscript",
+                    "textannounces",
+                    "textasksforpatronage",
+                    "textexpresseslamentation",
+                    "textexpressesthanks",
+                    "textmakesnegativestatementaboutperson",
+                    "textmakespositivestatementaboutperson",
+                    "textreferencesevent",
+                    "compositetextualworkiscomposedof",
+                    "editing",
+                    "translation",
+                    "establishmentofendowment",
+                    "textreferstoperson"
+                ]
+            }
+        },
+        "model_class": null,
+        "verbose_name": "Text drückt Dankbarkeit aus",
+        "verbose_name_plural": "Text drückt Dankbarkeit aus",
+        "description": "Records a text asking a person for patronage for the author (to link the text to the author, use Autorenschaft)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "textmakesnegativestatementaboutperson": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "statement_description": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "Beschreibung der Aussage",
+                "help_text": "",
+                "max_length": 500
+            }
+        },
+        "relations_to_entities": {
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "person": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Text macht eine negative Aussage über die Person",
+        "verbose_name_plural": "Texte machen negative Aussage über Personen",
+        "description": "Records a positive description of a person given by a text (to link the text to the author of the text, use Autorenschaft)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "textmakespositivestatementaboutperson": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "statement_description": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "Beschreibung der Aussage",
+                "help_text": "",
+                "max_length": 500
+            }
+        },
+        "relations_to_entities": {
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "person": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Text macht eine positive Aussage über die Person",
+        "verbose_name_plural": "Texte machen positive Aussage über Personen",
+        "description": "Records a positive description of a person given by a text (to link this to the author of the text, use Autorenschaft)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "textreferencesevent": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "Ereignis": {
+                "property_class": null,
+                "allowed_types": [
+                    "genericevent",
+                    "battle",
+                    "festivity",
+                    "militarycampaign",
+                    "tournament",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Text bezieht sich auf ein Ereignis",
+        "verbose_name_plural": "Text bezieht sich auf ein Ereignis",
+        "description": "Records a text referring to an event (to link the text to the author, use Autorenschaft; to describe the event, use Charakterisierung von Ereignis)",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "textreferencesobject": {
         "entity_type": "Statements",
         "entity_group": "Text",
@@ -20179,7 +23303,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -20322,7 +23446,8 @@
                     "rightstoplace",
                     "inventory",
                     "epitaph",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -20331,6 +23456,168 @@
         "verbose_name": "text references object",
         "verbose_name_plural": null,
         "description": "Describes a reference to a physical or conceptual object contained in a text",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "textreferstoperson": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            },
+            "statement_description": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "Beschreibung der Aussage",
+                "help_text": "",
+                "max_length": 500
+            }
+        },
+        "relations_to_entities": {
+            "text": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "person": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "person",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Text macht eine Aussage über die Person",
+        "verbose_name_plural": "Texte machen Aussage über Personen",
+        "description": "Records a description of a person given by a text (to link this to the author of the text, use Autorenschaft)",
         "parent_classes": [
             "genericstatement"
         ],
@@ -20355,7 +23642,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -20527,7 +23814,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -20698,7 +23985,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -20856,7 +24143,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -20973,7 +24260,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -21066,6 +24353,194 @@
         ],
         "subclasses": []
     },
+    "translation": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Übersetzer": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            },
+            "Originalwerk": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "compositetextualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "leaflet",
+                    "inventory",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "Original_language": {
+                "property_class": null,
+                "allowed_types": [
+                    "unreconciled",
+                    "language"
+                ]
+            },
+            "übersetztes_Werk": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "compositetextualwork",
+                    "dedicatorytext",
+                    "poem",
+                    "preface",
+                    "book",
+                    "leaflet",
+                    "inventory",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "Translation_language": {
+                "property_class": null,
+                "allowed_types": [
+                    "unreconciled",
+                    "language"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Übersetzung",
+        "verbose_name_plural": "Übersetzungen",
+        "description": "Describes the translation of a work into another language by a translator",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
     "transportationofarmour": {
         "entity_type": "Statements",
         "entity_group": "Harnische/Waffen",
@@ -21085,7 +24560,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -21275,7 +24750,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -21392,7 +24867,8 @@
                     "arms",
                     "armour",
                     "armourpart",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             },
             "Transporteur": {
@@ -21473,7 +24949,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -21631,7 +25107,8 @@
                     "inventory",
                     "epitaph",
                     "unreconciled",
-                    "dayinreligiouscalendar"
+                    "dayinreligiouscalendar",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -21731,7 +25208,24 @@
                     "personreportstoperson",
                     "roleororganisationinserviceofperson",
                     "unknownstatementtype",
-                    "parentinlawrelation"
+                    "parentinlawrelation",
+                    "heir",
+                    "apologyfornonattendance",
+                    "deliveryoftext",
+                    "witnesstosigning",
+                    "additionoftexttomanuscript",
+                    "textannounces",
+                    "textasksforpatronage",
+                    "textexpresseslamentation",
+                    "textexpressesthanks",
+                    "textmakesnegativestatementaboutperson",
+                    "textmakespositivestatementaboutperson",
+                    "textreferencesevent",
+                    "compositetextualworkiscomposedof",
+                    "editing",
+                    "translation",
+                    "establishmentofendowment",
+                    "textreferstoperson"
                 ]
             }
         },
@@ -21763,7 +25257,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -21873,7 +25367,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -22023,7 +25517,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",
@@ -22163,7 +25657,8 @@
                     "armour",
                     "armourpart",
                     "taxesandincome",
-                    "unreconciled"
+                    "unreconciled",
+                    "indeterminatephysicalobject"
                 ]
             }
         },
@@ -22179,6 +25674,162 @@
         "verbose_name": "Verschreibung",
         "verbose_name_plural": "Verschreibungen",
         "description": "Describes the giving of a Verschreibungsobjekt (income or taxes, possession of a place, person, object) to a Person for a period of time",
+        "parent_classes": [
+            "genericstatement"
+        ],
+        "subclasses": []
+    },
+    "witnesstosigning": {
+        "entity_type": "Statements",
+        "entity_group": "Text",
+        "reified_relation": false,
+        "zotero_reference": false,
+        "fields": {
+            "id": {
+                "field_type": "int",
+                "blank": true,
+                "default": null,
+                "verbose_name": "ID",
+                "help_text": ""
+            },
+            "name": {
+                "field_type": "str",
+                "blank": false,
+                "default": "",
+                "verbose_name": "Label",
+                "help_text": "",
+                "max_length": 5000
+            },
+            "start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start date",
+                "help_text": ""
+            },
+            "start_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start start date",
+                "help_text": ""
+            },
+            "start_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "start end date",
+                "help_text": ""
+            },
+            "end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end date",
+                "help_text": ""
+            },
+            "end_start_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end start date",
+                "help_text": ""
+            },
+            "end_end_date": {
+                "field_type": "date",
+                "blank": true,
+                "default": null,
+                "verbose_name": "end end date",
+                "help_text": ""
+            },
+            "start_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Start",
+                "help_text": "",
+                "max_length": 255
+            },
+            "end_date_written": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "End",
+                "help_text": "",
+                "max_length": 255
+            },
+            "notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "notes",
+                "help_text": ""
+            },
+            "internal_notes": {
+                "field_type": "str",
+                "blank": true,
+                "default": null,
+                "verbose_name": "Interne Notizen",
+                "help_text": "Internal searchable text, for disambiguation. Store information as statements!"
+            },
+            "reconcile_text": {
+                "field_type": "str",
+                "blank": true,
+                "default": "",
+                "verbose_name": "reconcile text",
+                "help_text": ""
+            },
+            "head_statement": {
+                "field_type": "bool",
+                "blank": false,
+                "default": true,
+                "verbose_name": "head statement",
+                "help_text": ""
+            },
+            "certainty": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty",
+                "help_text": ""
+            },
+            "certainty_values": {
+                "field_type": "json",
+                "blank": true,
+                "default": null,
+                "verbose_name": "certainty values",
+                "help_text": ""
+            }
+        },
+        "relations_to_entities": {
+            "Unterfertigungszeuge": {
+                "property_class": null,
+                "allowed_types": [
+                    "textualwork",
+                    "dedicatorytext",
+                    "manuscript",
+                    "poem",
+                    "preface",
+                    "epitaph",
+                    "unreconciled"
+                ]
+            },
+            "Zeuge": {
+                "property_class": null,
+                "allowed_types": [
+                    "groupofpersons",
+                    "organisation",
+                    "person",
+                    "foundation",
+                    "unreconciled"
+                ]
+            }
+        },
+        "relations_to_statements": {},
+        "model_class": null,
+        "verbose_name": "Unterfertigungszeuge",
+        "verbose_name_plural": "Unterfertigungszeuge",
+        "description": "Describes the witnessing of the signing (or other act in the creation of) a document",
         "parent_classes": [
             "genericstatement"
         ],
@@ -22203,7 +25854,7 @@
                 "default": "",
                 "verbose_name": "Label",
                 "help_text": "",
-                "max_length": 1000
+                "max_length": 5000
             },
             "start_date": {
                 "field_type": "date",

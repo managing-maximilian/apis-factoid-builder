@@ -50,7 +50,7 @@ export const onCutEntity = (
   entity: object,
   onPasteFunction: () => void,
   onUncutFunction: () => void,
-  fieldIdentifier: string
+  fieldIdentifier: string,
 ) => {
   if (cutEntity()) {
     cutEntity().onUncutFunction();
@@ -94,20 +94,42 @@ const FactoidForm: Component = (props) => {
   const deleteStatement = (index) => {
     if (formData.has_statements.length === 1) {
       const newStatements = formData.has_statements.map((item, idx) =>
-        idx === index ? {} : item
+        idx === index ? {} : item,
       );
       setFormData({ ...formData, has_statements: newStatements });
     } else {
       const newStatements = formData.has_statements.filter(
-        (item, idx) => idx !== index
+        (item, idx) => idx !== index,
       );
       setFormData({ ...formData, has_statements: newStatements });
     }
     console.log("Updating data", unwrap(formData));
   };
 
-  const onSetFactoidText = (text) => {
-    setFormData({ ...formData, name: text });
+  const [nameTooLong, setNameTooLong] = createSignal(false);
+
+  const onSetFactoidText = (e: KeyboardEvent, text: string) => {
+    let short_text;
+
+    if (text.length > 997) {
+      if (e.key !== "Backspace") {
+        e.preventDefault();
+      }
+      setNameTooLong(true);
+      short_text = text.substring(0, 997) + "...";
+    } else {
+      setNameTooLong(false);
+      short_text = text;
+    }
+
+    setFormData({ ...formData, name: short_text });
+    if (text.length > 997 && formData.factoid_text.length === 0) {
+      setFormData({ ...formData, factoid_text: text });
+    }
+  };
+
+  const onSetFullFactoidText = (text) => {
+    setFormData({ ...formData, factoid_text: text });
   };
 
   const setReviewField = (field, value) => {
@@ -139,8 +161,8 @@ const FactoidForm: Component = (props) => {
       .slice(0, index)
       .concat(
         unwrap(newStatements).concat(
-          unwrap(formData.has_statements.slice(index + 1))
-        )
+          unwrap(formData.has_statements.slice(index + 1)),
+        ),
       );
 
     setFormData({ ...formData, has_statements: updatedStatements });
@@ -309,7 +331,7 @@ const FactoidForm: Component = (props) => {
       <div class="mb-20 w-full"> </div>
       <div class="grid grid-cols-12 gap-y-12 mx-3 ">
         <div class="mb-12 col-span-1 uppercase font-semibold flex items-center">
-          Factoid Text
+          Factoid Label
         </div>
         <div class="mb-12 col-span-11 relative">
           <Show when={!factoidTextInputFocused() && !formData.name.length > 0}>
@@ -320,13 +342,38 @@ const FactoidForm: Component = (props) => {
 
           <textarea
             rows="1"
-            oninput={(e) => onSetFactoidText(e.currentTarget.value)}
+            onkeydown={(e) => onSetFactoidText(e, e.currentTarget.value)}
             class="input input-bordered w-full flex flex-col items-center align-middle"
+            classList={{ "border border-red-500": nameTooLong() }}
             value={formData.name}
             onFocusIn={() => setFactoidTextInputFocused(true)}
             onFocusOut={() => setFactoidTextInputFocused(false)}
           />
         </div>
+
+        <Show
+          when={
+            formData.name.length > 999 ||
+            formData.name.endsWith("...") ||
+            (formData.factoid_text && formData.factoid_text.length > 0)
+          }
+        >
+          <div class="mb-12 col-span-1 uppercase font-semibold flex items-center flex-col">
+            <div class="w-full">Full Factoid Text</div>
+            <div class="text-xs text-gray-500">
+              (if Factoid text is too long)
+            </div>
+          </div>
+          <div class="mb-12 col-span-11 relative">
+            <textarea
+              rows="10"
+              oninput={(e) => onSetFullFactoidText(e.currentTarget.value)}
+              class="input input-bordered w-full flex flex-col items-center align-middle field-sizing-content h-fit"
+              value={formData.factoid_text || ""}
+            />
+          </div>
+        </Show>
+
         <div class="col-span-1 uppercase font-semibold flex items-center">
           Quelle
         </div>
@@ -360,8 +407,8 @@ const FactoidForm: Component = (props) => {
                       class="join-item flex items-center justify-center bg-accent text-accent-content p-2 rounded-t-md hyphens-auto  text-xs text-wrap"
                       innerHTML={hyphenateText(
                         getVerboseName(
-                          cutObject().cutObj.__object_type__
-                        ).toUpperCase()
+                          cutObject().cutObj.__object_type__,
+                        ).toUpperCase(),
                       )}
                     ></div>
                     <div
@@ -396,7 +443,7 @@ const FactoidForm: Component = (props) => {
                       replaceUnknownStatement(
                         newStatementData,
                         index(),
-                        ...path
+                        ...path,
                       )
                     }
                   />
@@ -424,7 +471,7 @@ const FactoidForm: Component = (props) => {
                 <div class="max-w-xs">
                   <div class="join-item flex items-center flex-1 justify-center bg-accent text-accent-content p-2 rounded-t-md">
                     {getVerboseName(
-                      cutObject().cutObj.__object_type__
+                      cutObject().cutObj.__object_type__,
                     ).toUpperCase()}
                   </div>
                   <div class="w-full bg-white font-normal normal-case text-black p-2 rounded-b-md">

@@ -48,6 +48,20 @@ const EditFieldInput: Component = (props) => {
             value={props.value}
           ></textarea>
         </Match>
+        <Match when={props.fieldDefinition.field_type === "bool"}>
+          <div>
+            <input
+              type="checkbox"
+              class="toggle toggle-primary toggle-lg mt-1"
+              checked={
+                props.value === false || props.value === true
+                  ? props.fieldDefinition.default
+                  : props.value
+              }
+              onInput={(e) => props.setValue(e.target.checked)}
+            />
+          </div>
+        </Match>
         <Match when={props.fieldDefinition.field_type === "str"}>
           <input
             oninput={(e) => props.setValue(e.currentTarget.value)}

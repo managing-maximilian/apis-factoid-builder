@@ -79,7 +79,7 @@ const EditRelationToEntityInput: Component = (props) => {
     const request = await fetchRoute(
       "manmax/api/unreconciled/update",
       "post",
-      data
+      data,
     );
 
     if (request) {
@@ -115,7 +115,7 @@ const EditRelationToEntityInput: Component = (props) => {
       const data = await fetchRoute(
         `manmax/autocomplete/${props.sourceType}/${
           props.fieldName
-        }?q=${currentText()}`
+        }?q=${currentText()}`,
       );
 
       setOptions(data);
@@ -180,7 +180,7 @@ const EditRelationToEntityInput: Component = (props) => {
   const removeSelection = (index) => {
     if (props.inUnknownStatementType) {
       props.setValue(
-        props.fullUnknowStatementValues.filter((item, idx) => idx !== index)
+        props.fullUnknowStatementValues.filter((item, idx) => idx !== index),
       );
     } else {
       props.setValue(props.value.filter((item, idx) => idx !== index));
@@ -219,7 +219,7 @@ const EditRelationToEntityInput: Component = (props) => {
   const groupedPossibleTypes = groupBySubproject(possibleTypes);
 
   const [selectedTypeForCreation, setSelectedTypeForCreation] = createSignal(
-    possibleTypeNames.length === 1 ? possibleTypeNames[0] : null
+    possibleTypeNames.length === 1 ? possibleTypeNames[0] : null,
   );
 
   const onSetSelectedTypeForCreation = (selectedType) => {
@@ -230,7 +230,7 @@ const EditRelationToEntityInput: Component = (props) => {
   const createBlankModalFormData = (selectedType) => {
     const blankFormData = getBlankEntityModel(
       selectedType,
-      modelConfig[selectedType].reified_relation
+      modelConfig[selectedType].reified_relation,
     );
 
     if (props.reconcileMode) {
@@ -271,7 +271,7 @@ const EditRelationToEntityInput: Component = (props) => {
   };
 
   const [modalFormData, setModalFormData] = createSignal(
-    createInitialModalFormData()
+    createInitialModalFormData(),
   );
 
   //createEffect(() => console.log("modalFormData", modalFormData()));
@@ -291,7 +291,7 @@ const EditRelationToEntityInput: Component = (props) => {
     const data = await fetchRoute(
       `manmax/${selectedTypeForCreation()}/create`,
       "post",
-      modalFormData()
+      modalFormData(),
     );
     if (data.id) {
       setModalFormData(createInitialModalFormData());
@@ -316,7 +316,7 @@ const EditRelationToEntityInput: Component = (props) => {
     const item = props.value[i];
 
     const data = await fetchRoute(
-      `manmax/api/unreconciled?source=${props.currentSource.id}&id=${item.id}`
+      `manmax/api/unreconciled?source=${props.currentSource.id}&id=${item.id}`,
     );
 
     const dataWithCurrentFactoidSelected = Object.fromEntries(
@@ -326,7 +326,7 @@ const EditRelationToEntityInput: Component = (props) => {
         } else {
           return [ur, factoidObj];
         }
-      })
+      }),
     );
 
     setOtherReconcilable(dataWithCurrentFactoidSelected);
@@ -340,7 +340,7 @@ const EditRelationToEntityInput: Component = (props) => {
         } else {
           return [ur, factoidObj];
         }
-      })
+      }),
     );
 
     setOtherReconcilable(update);
@@ -362,23 +362,23 @@ const EditRelationToEntityInput: Component = (props) => {
         () => {
           props.setValue(
             props.fullUnknowStatementValues.filter(
-              (item) => item.id !== itemToCut.id
-            )
+              (item) => item.id !== itemToCut.id,
+            ),
           );
           setCutEntity(null);
         },
         () => {
           props.setValue(
             props.fullUnknowStatementValues.map((item) =>
-              item.id === itemToCut.id ? removeKeys(item, ["isCut"]) : item
-            )
+              item.id === itemToCut.id ? removeKeys(item, ["isCut"]) : item,
+            ),
           );
           setCutEntity(null);
         },
-        fieldIdentifier
+        fieldIdentifier,
       );
       const updatedVal = props.fullUnknowStatementValues.map((item) =>
-        item.id === itemToCut.id ? { ...item, isCut: true } : item
+        item.id === itemToCut.id ? { ...item, isCut: true } : item,
       );
       props.setValue(updatedVal);
     } else {
@@ -388,22 +388,22 @@ const EditRelationToEntityInput: Component = (props) => {
         itemToCut,
         () => {
           props.setValue(
-            props.value.filter((item) => item.id !== itemToCut.id)
+            props.value.filter((item) => item.id !== itemToCut.id),
           );
           setCutEntity(null);
         },
         () => {
           props.setValue(
             props.value.map((item) =>
-              item.id === itemToCut.id ? removeKeys(item, ["isCut"]) : item
-            )
+              item.id === itemToCut.id ? removeKeys(item, ["isCut"]) : item,
+            ),
           );
           setCutEntity(null);
         },
-        fieldIdentifier
+        fieldIdentifier,
       );
       const updatedVal = props.value.map((item) =>
-        item.id === itemToCut.id ? { ...item, isCut: true } : item
+        item.id === itemToCut.id ? { ...item, isCut: true } : item,
       );
       props.setValue(updatedVal);
     }
@@ -684,7 +684,7 @@ const EditRelationToEntityInput: Component = (props) => {
                               doCutEntity(
                                 props.inUnknownStatementType
                                   ? item.index
-                                  : index()
+                                  : index(),
                               )
                             }
                           >
@@ -705,7 +705,7 @@ const EditRelationToEntityInput: Component = (props) => {
                         class="join-item btn btn-secondary btn-sm btn-square"
                         onclick={() =>
                           removeSelection(
-                            props.inUnknownStatementType ? item.index : index()
+                            props.inUnknownStatementType ? item.index : index(),
                           )
                         }
                         disabled={item.isCut === true}
@@ -805,7 +805,7 @@ const EditRelationToEntityInput: Component = (props) => {
                             doCutEntity(
                               props.inUnknownStatementType
                                 ? item.index
-                                : index()
+                                : index(),
                             )
                           }
                         >
@@ -840,12 +840,12 @@ const EditRelationToEntityInput: Component = (props) => {
               cutEntity() &&
               cutEntity().currentCutEntity &&
               (possibleTypeNames.includes(
-                cutEntity().currentCutEntity.__object_type__
+                cutEntity().currentCutEntity.__object_type__,
               ) ||
                 (cutEntity().currentCutEntity.__object_type__ ===
                   "unreconciled" &&
                   possibleTypeNames.includes(
-                    cutEntity().currentCutEntity.unreconciled_type
+                    cutEntity().currentCutEntity.unreconciled_type,
                   ))) &&
               cutEntity().fieldIdentifier !== fieldIdentifier
             }
@@ -1071,7 +1071,7 @@ const EditRelationToEntityInput: Component = (props) => {
                         oninput={(e) =>
                           props.selectOtherReconcileOption(
                             unreconciled_id,
-                            e.target.checked
+                            e.target.checked,
                           )
                         }
                       />
@@ -1094,7 +1094,7 @@ const EditRelationToEntityInput: Component = (props) => {
                 props.setReconcileSelection(
                   reconcileSelected(),
                   props.reconcileValue,
-                  props.index
+                  props.index,
                 )
               }
               disabled={

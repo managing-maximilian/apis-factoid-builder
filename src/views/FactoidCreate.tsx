@@ -11,6 +11,7 @@ const FactoidCreate = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = createStore({
     name: "",
+    factoid_text: "",
     source: null,
     has_statements: [{}],
   });
@@ -19,7 +20,7 @@ const FactoidCreate = () => {
     const data = await fetchRoute(
       "manmax/factoids/create",
       "post",
-      unwrap(formData)
+      unwrap(formData),
     );
     if (data) {
       navigate(`${basePath}/edit/${data["id"]}`, { replace: true });

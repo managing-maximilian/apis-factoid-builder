@@ -8,17 +8,17 @@ const groupBySubproject = R.groupBy(function ([modelName, modelDefinition]) {
 export const statementTypes = (
   selectBy = null,
   group = false,
-  textFilter = null
+  textFilter = null,
 ) => {
   let statementDefinitions = Object.entries(modelConfig).filter(
     ([modelName, modelDefinition]) =>
-      modelDefinition.entity_type == "Statements"
+      modelDefinition.entity_type == "Statements",
   );
 
   if (selectBy) {
     const selectBySet = new Set(selectBy);
     statementDefinitions = statementDefinitions.filter(
-      ([modelName, modelDefinition]) => selectBySet.has(modelName)
+      ([modelName, modelDefinition]) => selectBySet.has(modelName),
     );
   }
   if (textFilter && textFilter.length > 0) {
@@ -29,7 +29,7 @@ export const statementTypes = (
           .includes(textFilter.toLowerCase()) ||
         modelDefinition.description
           .toLowerCase()
-          .includes(textFilter.toLowerCase())
+          .includes(textFilter.toLowerCase()),
     );
   }
   statementDefinitions = statementDefinitions.sort(function (a, b) {
@@ -75,7 +75,7 @@ const FIELDS_TO_EXCLUDE = new Set([
 
 export const getFields = (modelName) => {
   return Object.entries(modelConfig[modelName].fields).filter(
-    ([fieldName, fieldDefinition]) => !FIELDS_TO_EXCLUDE.has(fieldName)
+    ([fieldName, fieldDefinition]) => !FIELDS_TO_EXCLUDE.has(fieldName),
   );
 };
 
@@ -88,7 +88,7 @@ const ENTITY_FIELDS_TO_EXCLUDE = new Set([
 
 export const getFieldsForEntities = (modelName) => {
   return Object.entries(modelConfig[modelName].fields).filter(
-    ([fieldName, fieldDefinition]) => !ENTITY_FIELDS_TO_EXCLUDE.has(fieldName)
+    ([fieldName, fieldDefinition]) => !ENTITY_FIELDS_TO_EXCLUDE.has(fieldName),
   );
 };
 
@@ -122,7 +122,7 @@ const noCertaintyFieldNames = new Set([
 export const buildCertaintyValues = (modelName) => {
   const field_names = [
     ...Object.keys(modelConfig[modelName].fields).filter(
-      (fieldName) => !noCertaintyFieldNames.has(fieldName)
+      (fieldName) => !noCertaintyFieldNames.has(fieldName),
     ),
     ...Object.keys(modelConfig[modelName].relations_to_entities),
   ];
@@ -139,7 +139,7 @@ export const getBlankModel = (modelName) => {
   const blankModel = Object.fromEntries([
     ...getFields(modelName).map(([fieldName, fieldDefinition]) => [
       fieldName,
-      null,
+      fieldDefinition.field_type === "bool" ? fieldDefinition.default : null,
     ]),
     ...getRelationsToEntities(modelName).map(([relName, relDefinition]) => [
       relName,

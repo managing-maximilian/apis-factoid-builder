@@ -243,7 +243,11 @@ const FactoidList: Component = () => {
                       href={`${basePath}/edit/${factoid.id}`}
                       class="grid grid-cols-12 bg-primary hover:bg-primary-focus text-primary-content p-2 mt-2 rounded-md cursor-pointer"
                     >
-                      <div class="col-span-6 text-sm">{factoid.name}</div>
+                      <div class="col-span-6 text-sm">
+                        {factoid.name.length > 300
+                          ? factoid.name.substring(0, 300) + " ... "
+                          : factoid.name}
+                      </div>
                       <Switch
                         fallback={
                           <div class="col-span-1">
