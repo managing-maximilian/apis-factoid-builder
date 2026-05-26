@@ -25,7 +25,105 @@ import {
   ClipboardText,
   ArrowCounterClockwise,
 } from "phosphor-solid";
-import { getVerboseName, modelConfig } from "../modelConfig";
+import {
+  getRelationsToStatements,
+  getVerboseName,
+  modelConfig,
+} from "../modelConfig";
+
+function findObjectPaths(obj, criteria) {
+  const results = [];
+
+  function matchesCriteria(candidate) {
+    return (
+      candidate !== null &&
+      typeof candidate === "object" &&
+      Object.entries(criteria).every(([key, value]) => candidate[key] === value)
+    );
+  }
+
+  function recurse(current, path = []) {
+    if (matchesCriteria(current)) {
+      results.push(path);
+    }
+
+    if (Array.isArray(current)) {
+      current.forEach((item, index) => {
+        recurse(item, [...path, index]);
+      });
+      return;
+    }
+
+    if (current !== null && typeof current === "object") {
+      for (const [key, value] of Object.entries(current)) {
+        if (value !== null && typeof value === "object") {
+          recurse(value, [...path, key]);
+        }
+      }
+    }
+  }
+
+  recurse(obj);
+  return results;
+}
+
+const IterateNestedStatementsForOutline = (props) => {
+  const relationsToStatements = getRelationsToStatements(
+    props.obj.__object_type__,
+  );
+
+  return (
+    <For each={relationsToStatements}>
+      {([fieldName, fieldDefinition]) => (
+        <Show when={props.obj[fieldName]}>
+          <div class="col-span-12 mt-1 ml-6">
+            <div class="font-semibold text-xs flex items-center mr-2">
+              {fieldName.toUpperCase().replaceAll("_", " ")}
+            </div>
+            <div class="grid-cols-12">
+              <For each={props.obj[fieldName]}>
+                {(statement) => (
+                  <Show when={statement.__object_type__}>
+                    <div
+                      class="col-span-12 mt-1 flex cursor-pointer select-none"
+                      onClick={() => {
+                        const st = document.querySelector(
+                          `#statement-${statement.id}`,
+                        );
+                        if (st) {
+                          st.scrollIntoView();
+                        }
+                      }}
+                    >
+                      <div class="bg-primary font-semibold text-xs text-primary-content p-2 rounded-l-md flex items-center">
+                        {statement.__object_type__ &&
+                          getVerboseName(
+                            statement.__object_type__,
+                          ).toUpperCase()}
+                      </div>
+                      <div class="overflow-clip flex items-center bg-white text-xs rounded-r-md px-2">
+                        <Show
+                          when={statement.name.length > 100}
+                          fallback={statement.name}
+                        >
+                          {statement.name.substring(0, 100)}...
+                        </Show>
+                      </div>
+                    </div>
+                    <IterateNestedStatementsForOutline
+                      obj={statement}
+                      indent={props.indent + 1}
+                    />
+                  </Show>
+                )}
+              </For>
+            </div>
+          </div>
+        </Show>
+      )}
+    </For>
+  );
+};
 
 export const recursiveDeleteId = (obj) => {
   if (obj.id) {
@@ -108,23 +206,11 @@ const FactoidForm: Component = (props) => {
 
   const [nameTooLong, setNameTooLong] = createSignal(false);
 
-  const onSetFactoidText = (e: KeyboardEvent, text: string) => {
-    let short_text;
-
-    if (text.length > 997) {
-      if (e.key !== "Backspace") {
-        e.preventDefault();
-      }
-      setNameTooLong(true);
-      short_text = text.substring(0, 997) + "...";
-    } else {
-      setNameTooLong(false);
-      short_text = text;
-    }
-
-    setFormData({ ...formData, name: short_text });
+  const onSetFactoidText = (text: string) => {
     if (text.length > 997 && formData.factoid_text.length === 0) {
-      setFormData({ ...formData, factoid_text: text });
+      setFormData({ ...formData, name: text, factoid_text: text });
+    } else {
+      setFormData({ ...formData, name: text });
     }
   };
 
@@ -167,6 +253,27 @@ const FactoidForm: Component = (props) => {
 
     setFormData({ ...formData, has_statements: updatedStatements });
     console.log("Updated data", unwrap(formData));
+  };
+
+  const [showOutline, setShowOutline] = createSignal(false);
+
+  const replaceAllReconciled = (
+    unreconciledType: string,
+    unreconciledName: string,
+    newItem: object,
+  ) => {
+    console.log(
+      "calling replaceAllReconciled",
+      unreconciledType,
+      unreconciledName,
+    );
+    const paths = findObjectPaths(unwrap(formData), {
+      label: unreconciledName,
+      unreconciled_type: unreconciledType,
+    });
+    for (let path of paths) {
+      setFormData(...path, newItem);
+    }
   };
 
   return (
@@ -328,6 +435,56 @@ const FactoidForm: Component = (props) => {
           </div>
         </div>
       </Show>
+      <Show when={props.editing && formData["has_statements"]}>
+        <div class="mt-16 mb-10 mx-3 bg-slate-200 relative rounded-md p-3 transition-transform ease-in-out delay-150">
+          <h1
+            onclick={() => setShowOutline(!showOutline())}
+            class="mb-3 absolute text-sm bg-accent text-accent-content px-3 py-2 uppercase font-semibold rounded-t-md -top-9 left-3 hover:bg-accent-focus hover:cursor-pointer"
+          >
+            View Outline
+            {showOutline() ? (
+              <CaretUp size="14" weight="fill" class="inline-block" />
+            ) : (
+              <CaretDown size="14" weight="fill" class="inline-block" />
+            )}
+          </h1>
+
+          <div class="grid grid-cols-12">
+            <Show when={showOutline()} fallback={<p>...</p>}>
+              <For each={formData["has_statements"]}>
+                {(statement) => (
+                  <Show when={statement.__object_type__}>
+                    <div
+                      class="col-span-12 flex mt-2 cursor-pointer select-none"
+                      onClick={() => {
+                        const st = document.querySelector(
+                          `#statement-${statement.id}`,
+                        );
+                        if (st) {
+                          st.scrollIntoView();
+                        }
+                      }}
+                    >
+                      <div class="bg-primary font-semibold text-xs text-primary-content p-2 rounded-l-md flex items-center">
+                        {getVerboseName(
+                          statement.__object_type__,
+                        ).toUpperCase()}
+                      </div>
+                      <div class="overflow-clip flex items-center bg-white text-xs rounded-r-md px-2">
+                        {statement.name}
+                      </div>
+                    </div>
+                    <IterateNestedStatementsForOutline
+                      obj={statement}
+                      indent={1}
+                    />
+                  </Show>
+                )}
+              </For>
+            </Show>
+          </div>
+        </div>
+      </Show>
       <div class="mb-20 w-full"> </div>
       <div class="grid grid-cols-12 gap-y-12 mx-3 ">
         <div class="mb-12 col-span-1 uppercase font-semibold flex items-center">
@@ -342,7 +499,7 @@ const FactoidForm: Component = (props) => {
 
           <textarea
             rows="1"
-            onkeydown={(e) => onSetFactoidText(e, e.currentTarget.value)}
+            oninput={(e) => onSetFactoidText(e.currentTarget.value)}
             class="input input-bordered w-full flex flex-col items-center align-middle"
             classList={{ "border border-red-500": nameTooLong() }}
             value={formData.name}
@@ -446,6 +603,7 @@ const FactoidForm: Component = (props) => {
                         ...path,
                       )
                     }
+                    replaceAllReconciled={replaceAllReconciled}
                   />
                 </div>
               )}

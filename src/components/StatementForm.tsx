@@ -78,7 +78,7 @@ const StatementForm: Component<{
     props.statementData.suggested_statement &&
       props.statementData.suggested_statement?.length > 0
       ? true
-      : false
+      : false,
   );
 
   const onDeselectStatementType = () => {
@@ -104,13 +104,13 @@ const StatementForm: Component<{
   const deleteStatement = (fieldName, index) => {
     if (props.statementData[fieldName].length === 1) {
       const newStatements = props.statementData[fieldName].map((item, idx) =>
-        idx === index ? {} : item
+        idx === index ? {} : item,
       );
       props.setStatementData(newStatements, fieldName);
       ///setFormData({ ...formData, has_statements: newStatements });
     } else {
       const newStatements = props.statementData[fieldName].filter(
-        (item, idx) => idx !== index
+        (item, idx) => idx !== index,
       );
       props.setStatementData(newStatements, fieldName);
     }
@@ -141,11 +141,11 @@ const StatementForm: Component<{
     props.setStatementData(
       [
         ...props.statementData[fieldName].filter(
-          (i) => Object.keys(i).length > 0
+          (i) => Object.keys(i).length > 0,
         ),
         cu,
       ],
-      fieldName
+      fieldName,
     );
     cutObject().onPasteFunction();
     setCutObject(null);
@@ -154,14 +154,14 @@ const StatementForm: Component<{
   const statementFormReplaceUnknownStatement = (
     newStatements,
     fieldName: string,
-    index: number
+    index: number,
   ) => {
     const update = unwrap(props.statementData[fieldName])
       .slice(0, index)
       .concat(
         unwrap(newStatements).concat(
-          unwrap(props.statementData[fieldName].slice(index + 1))
-        )
+          unwrap(props.statementData[fieldName].slice(index + 1)),
+        ),
       );
     props.setStatementData(update, fieldName);
   };
@@ -302,7 +302,7 @@ const StatementForm: Component<{
       <Show
         when={props.statementData.__object_type__ === "unknownstatementtype"}
         fallback={
-          <div class="relative">
+          <div class="relative" id={`statement-${props.statementData.id}`}>
             <div class="absolute right-0">
               <Show when={!props.isInUnknown}>
                 <button
@@ -362,7 +362,6 @@ const StatementForm: Component<{
                 <X color="white" weight="bold" />
               </button>
             </div>
-
             <div
               class="uppercase font-semibold mb-2 bg-accent p-3 text-accent-content rounded-t-md"
               classList={{
@@ -383,7 +382,7 @@ const StatementForm: Component<{
                 <div class="col-span-12 grid grid-cols-12 bg-slate-200 mb-12 p-6 rounded-md">
                   <For
                     each={getFields(props.statementData.__object_type__).filter(
-                      ([k, v]) => k === "certainty"
+                      ([k, v]) => k === "certainty",
                     )}
                   >
                     {([fieldName, fieldDefinition]) => (
@@ -417,7 +416,7 @@ const StatementForm: Component<{
                         }
                         setCertaintyValues={(
                           certaintyPart: "certainty_score" | "certainty_notes",
-                          value
+                          value,
                         ) =>
                           setCertaintyValues(fieldName, certaintyPart, value)
                         }
@@ -429,7 +428,7 @@ const StatementForm: Component<{
                 <div class=" border-b mt-3 mb-4 col-span-12" />
                 <For
                   each={getRelationsToEntities(
-                    props.statementData.__object_type__
+                    props.statementData.__object_type__,
                   )}
                 >
                   {([fieldName, fieldDefinition]) => (
@@ -449,11 +448,12 @@ const StatementForm: Component<{
                         }
                         setCertaintyValues={(
                           certaintyPart: "certainty_score" | "certainty_notes",
-                          value
+                          value,
                         ) =>
                           setCertaintyValues(fieldName, certaintyPart, value)
                         }
                         currentFactoidId={props.currentFactoidId}
+                        replaceAllReconciled={props.replaceAllReconciled}
                       />
                       <div class=" border-b mt-3 mb-4 col-span-12" />
                     </>
@@ -462,7 +462,7 @@ const StatementForm: Component<{
                 <div class=" border-b mt-3 mb-4 col-span-12" />
                 <For
                   each={getRelationsToStatements(
-                    props.statementData.__object_type__
+                    props.statementData.__object_type__,
                   )}
                 >
                   {([fieldName, fieldDefinition]) => (
@@ -474,7 +474,7 @@ const StatementForm: Component<{
                           when={
                             cutObject() !== null &&
                             fieldDefinition.allowed_types.includes(
-                              cutObject().cutObj.__object_type__
+                              cutObject().cutObj.__object_type__,
                             ) &&
                             !props.statementData[fieldName].some((s) => s.isCut)
                           }
@@ -492,14 +492,14 @@ const StatementForm: Component<{
                                   class="join-item flex items-center flex-1 justify-center bg-accent text-accent-content p-2 rounded-t-md"
                                   innerHTML={hyphenateText(
                                     getVerboseName(
-                                      cutObject().cutObj.__object_type__
-                                    ).toUpperCase()
+                                      cutObject().cutObj.__object_type__,
+                                    ).toUpperCase(),
                                   )}
                                 ></div>
                                 <div
                                   class="w-full bg-white font-normal normal-case text-black p-2 rounded-b-md"
                                   innerHTML={hyphenateText(
-                                    cutObject().cutObj.name
+                                    cutObject().cutObj.name,
                                   )}
                                 ></div>
                               </div>
@@ -530,11 +530,11 @@ const StatementForm: Component<{
                                     value,
                                     fieldName,
                                     index(),
-                                    ...path
+                                    ...path,
                                   )
                                 }
                                 factoidLabel={`←[${getVerboseName(
-                                  props.statementData.__object_type__
+                                  props.statementData.__object_type__,
                                 ).toUpperCase()}] ${props.factoidLabel}`}
                                 startDate={
                                   props.statementData.start_date_written
@@ -549,9 +549,13 @@ const StatementForm: Component<{
                                     /// HERE!!!!!
                                     newStatements,
                                     fieldName,
-                                    index()
+                                    index(),
                                   )
                                 }
+                                replaceAllReconciled={
+                                  props.replaceAllReconciled
+                                }
+                                currentFactoidId={props.currentFactoidId}
                               />
                             </div>
                           )}
@@ -593,7 +597,7 @@ const StatementForm: Component<{
                 props.statementData.corrected_statements.map((cs) => ({
                   ...cs,
                   id: null,
-                }))
+                })),
               )
             }
           >
@@ -619,7 +623,7 @@ const StatementForm: Component<{
             <div class="col-span-11">
               {props.statementData.name.replace(
                 "[UNKNOWN STATEMENT TYPE] ",
-                ""
+                "",
               )}
             </div>
 
@@ -641,7 +645,7 @@ const StatementForm: Component<{
                 >
                   <For
                     each={Object.entries(
-                      unknownGroupByType(props.statementData.unknown_relation)
+                      unknownGroupByType(props.statementData.unknown_relation),
                     )}
                   >
                     {([groupName, items]) => (
@@ -739,7 +743,7 @@ const StatementForm: Component<{
                       oninput={(e) =>
                         props.setStatementData(
                           e.currentTarget.value,
-                          "suggested_statement"
+                          "suggested_statement",
                         )
                       }
                       class="input h-36 input-bordered w-full px-2 text-md"
@@ -785,7 +789,7 @@ const StatementForm: Component<{
                           value,
                           "corrected_statements",
                           index(),
-                          ...path
+                          ...path,
                         )
                       }
                       factoidLabel={`${props.factoidLabel}`}

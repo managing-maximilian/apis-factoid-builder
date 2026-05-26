@@ -27,6 +27,7 @@
     "@solidjs/router": "^0.8.3",
     "@thisbeyond/solid-select": "^0.14.0",
     "phosphor-solid": "^1.1.5",
+    "prettier": "^3.8.3",
     "ramda": "^0.29.0",
     "showdown": "^2.1.0",
     "solid-js": "^1.7.6",

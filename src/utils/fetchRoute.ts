@@ -33,7 +33,13 @@ export const fetchRoute = async (route, method, data) => {
     const return_data = await request.json();
     console.log("RETURN DATA", { return_data });
     return return_data;
-  } else {
+  }
+  else if (request.status === 504 || request.status === 408) {
+    toastMessage("The request timed out", true);
+    return false;
+
+  }
+  else {
     const error_data = await request.json();
     console.error("Create error:", error_data.message);
     toastMessage(error_data.message, true);

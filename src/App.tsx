@@ -42,7 +42,7 @@ const fetchLeaderboardData = async () => {
 const existingFactoidData = ({ params, location, navigate, data }) => {
   const [existingFactoid] = createResource(
     () => params.id,
-    fetchExistingFactoid
+    fetchExistingFactoid,
   );
   //existingFactoid["source"] = {id: existingFactoid["id"], text: }
   return existingFactoid;
@@ -83,7 +83,7 @@ const fetchExistingExample = async (id) => {
 const existingExampleData = ({ params, location, navigate, data }) => {
   const [existingFactoid] = createResource(
     () => params.id,
-    fetchExistingExample
+    fetchExistingExample,
   );
   //existingFactoid["source"] = {id: existingFactoid["id"], text: }
   return existingFactoid;
@@ -119,7 +119,7 @@ const App: Component = () => {
   return (
     <>
       <div class="pr-4 pb-6 pt-2 mb-24  mt-0 border-b border-b-gray-400 shadow-2xl">
-        <h6 class=" ml-4 text-xs  text-gray-500">Verison 12: 14/10/2025</h6>
+        <h6 class=" ml-4 text-xs  text-gray-500">Verison 13: 12/05/2026</h6>
         <div class="mt-4 ml-4 flex flex-row items-center h-fit ">
           <h1 class="uppercase text-2xl mr-2 font-semibold">
             <A

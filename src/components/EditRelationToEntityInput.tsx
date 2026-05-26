@@ -82,6 +82,9 @@ const EditRelationToEntityInput: Component = (props) => {
       data,
     );
 
+    const original_label = props.value[index].label;
+    const original_type = props.value[index].unreconciled_type;
+
     if (request) {
       const updatedData = [];
       for (let i = 0; i < props.value.length; i++) {
@@ -90,6 +93,7 @@ const EditRelationToEntityInput: Component = (props) => {
         } else {
           updatedData.push(props.value[i]);
         }
+        props.replaceAllReconciled(original_type, original_label, newItem);
       }
 
       props.setValue(updatedData);
@@ -310,13 +314,14 @@ const EditRelationToEntityInput: Component = (props) => {
   const [otherReconcilable, setOtherReconcilable] = createSignal({});
 
   const openReconcileModalDialogFor = async (i) => {
+    console.log("CURRENT FACTOID ID", props.currentFactoidId);
     setReconcileModalIndex(i);
     reconcileModalDialog.showModal();
 
     const item = props.value[i];
 
     const data = await fetchRoute(
-      `manmax/api/unreconciled?source=${props.currentSource.id}&id=${item.id}`,
+      `manmax/api/unreconciled?source=${props.currentSource.id}&id=${item.id}&currentFactoidId=${props.currentFactoidId}`,
     );
 
     const dataWithCurrentFactoidSelected = Object.fromEntries(
@@ -1001,7 +1006,7 @@ const EditRelationToEntityInput: Component = (props) => {
             </>
           }
         >
-          <div class="mb-6 flex flex-row justify-center">
+          <div class="mb-6 flex flex-row justify-center w-fit">
             <div>
               Reconcile &ldquo;<i>{props.reconcileValue}</i>&rdquo; as
               <span class="join mt-2 mb-2 w-full max-w-full ">
@@ -1045,43 +1050,85 @@ const EditRelationToEntityInput: Component = (props) => {
               other Factoids from the same source. Check the box next to each to
               also reconcile these automatically.
             </p>
-            <div class="mt-6">
+            <div class="mt-6 max-w-full">
               <For each={Object.entries(props.otherReconcileOptions)}>
                 {([unreconciled_id, factoid]) => (
-                  <div class="flex justify-start">
-                    <div class="join  mb-4">
-                      <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
-                        Factoid
-                      </div>
-                      <div class="max-w-fit join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap w-fit pr-2">
-                        {factoid.name}
-                      </div>
+                  <Show when={factoid.id === props.currentFactoidId}>
+                    <div class="flex justify-start w-ull">
+                      <div class="join mb-4 w-full">
+                        <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
+                          Factoid
+                        </div>
+                        <div class="join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap pr-2">
+                          <Show
+                            when={factoid.id === props.currentFactoidId}
+                            fallback={factoid.name}
+                          >
+                            THIS FACTOID
+                          </Show>
+                        </div>
 
-                      <input
-                        type="checkbox"
-                        disabled={
-                          factoid.id === props.currentFactoidId ||
-                          props.loadingSetUnreconcileds
-                        }
-                        checked={
-                          factoid.id === props.currentFactoidId ||
-                          factoid.isSelected
-                        }
-                        class="checkbox checkbox-secondary relative  join-item  h-8  bg-secondary px-4"
-                        oninput={(e) =>
-                          props.selectOtherReconcileOption(
-                            unreconciled_id,
-                            e.target.checked,
-                          )
-                        }
-                      />
-                    </div>
-                    <Show when={factoid.id === props.currentFactoidId}>
-                      <div class="ml-4">
-                        <ArrowLeft class="mr-1 inline-block" /> this Factoid
+                        <input
+                          type="checkbox"
+                          disabled={
+                            factoid.id === props.currentFactoidId ||
+                            props.loadingSetUnreconcileds
+                          }
+                          checked={
+                            factoid.id === props.currentFactoidId ||
+                            factoid.isSelected
+                          }
+                          class="checkbox checkbox-secondary relative  join-item  h-8  bg-secondary px-4"
+                          oninput={(e) =>
+                            props.selectOtherReconcileOption(
+                              unreconciled_id,
+                              e.target.checked,
+                            )
+                          }
+                        />
                       </div>
-                    </Show>
-                  </div>
+                    </div>
+                  </Show>
+                )}
+              </For>
+              <For each={Object.entries(props.otherReconcileOptions)}>
+                {([unreconciled_id, factoid]) => (
+                  <Show when={factoid.id !== props.currentFactoidId}>
+                    <div class="flex justify-start w-ull">
+                      <div class="join mb-4 w-full">
+                        <div class="join-item btn btn-accent btn-sm hover:bg-accent text-xs min-w-fit">
+                          Factoid
+                        </div>
+                        <div class="join-item flex items-center text-primary-content btn-primary btn-sm hover:bg-primary text-ellipsis overflow-hidden whitespace-nowrap pr-2 text-xs">
+                          <Show
+                            when={factoid.id === props.currentFactoidId}
+                            fallback={factoid.name}
+                          >
+                            THIS FACTOID
+                          </Show>
+                        </div>
+
+                        <input
+                          type="checkbox"
+                          disabled={
+                            factoid.id === props.currentFactoidId ||
+                            props.loadingSetUnreconcileds
+                          }
+                          checked={
+                            factoid.id === props.currentFactoidId ||
+                            factoid.isSelected
+                          }
+                          class="checkbox checkbox-secondary relative  join-item  h-8  bg-secondary px-4"
+                          oninput={(e) =>
+                            props.selectOtherReconcileOption(
+                              unreconciled_id,
+                              e.target.checked,
+                            )
+                          }
+                        />
+                      </div>
+                    </div>
+                  </Show>
                 )}
               </For>
             </div>
@@ -1122,9 +1169,6 @@ const EditRelationToEntityInput: Component = (props) => {
               Reconciling &ldquo;<i>{props.reconcileValue}</i>&rdquo; in{" "}
               {Object.keys(props.otherReconcileOptions).length} Factoids. Please
               wait...
-            </div>
-            <div class="text-xs">
-              If this takes longer than 30 seconds, please refresh the page
             </div>
           </Show>
         </Show>

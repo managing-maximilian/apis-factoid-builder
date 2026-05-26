@@ -55,8 +55,8 @@ const EditFieldInput: Component = (props) => {
               class="toggle toggle-primary toggle-lg mt-1"
               checked={
                 props.value === false || props.value === true
-                  ? props.fieldDefinition.default
-                  : props.value
+                  ? props.value
+                  : props.fieldDefinition.default
               }
               onInput={(e) => props.setValue(e.target.checked)}
             />

@@ -27,6 +27,7 @@ const EditRelationRow: Component = (props) => {
           }
           currentSource={props.currentSource}
           currentFactoidId={props.currentFactoidId}
+          replaceAllReconciled={props.replaceAllReconciled}
         />
       </div>
     </>
