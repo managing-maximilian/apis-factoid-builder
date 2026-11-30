@@ -14,7 +14,7 @@ Built with [SolidJS](https://www.solidjs.com/) and [DaisyUI](https://daisyui.com
 ![List of Factoids](FactoidListScreenshot.png)
 
 # Full structured Factoid
-![Full Structured Factoid](FactoidListScreenshot.png)
+![Full Structured Factoid](FullFactoidScreenshot.png)
 
 # Reconciliation interface
 ![Full Structured Factoid](ReconciliationScreenshot.png)
