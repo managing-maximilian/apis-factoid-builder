@@ -2,6 +2,8 @@
 
 ## Decoupled frontend for building Factoids with APIS factoid builder API
 
+See [APIS](https://www.oeaw.ac.at/acdh/research/dh-research-infrastructure/resources/software-services/apis)
+
 Built with [SolidJS](https://www.solidjs.com/) and [DaisyUI](https://daisyui.com/)
 
 - Allows creation of structured Factoids as single entities
